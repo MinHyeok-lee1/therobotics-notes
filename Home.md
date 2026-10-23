@@ -55,7 +55,17 @@ SORT file.name ASC
 
 ---
 
-## 4. 마감 임박 할 일 (Tasks)
+## 4. 진행 중 마일스톤
+
+```dataview
+TABLE project AS "프로젝트", status AS "상태", priority AS "우선순위", start_date AS "시작", end_date AS "종료", progress AS "진행률(%)"
+WHERE type = "milestone" AND status != "Done"
+SORT end_date ASC
+```
+
+---
+
+## 5. 마감 임박 할 일 (Tasks)
 
 ```tasks
 not done
@@ -67,7 +77,7 @@ sort by due
 
 ---
 
-## 5. 이번 주 회의록
+## 6. 이번 주 회의록
 
 ```dataview
 TABLE WITHOUT ID
@@ -82,7 +92,7 @@ SORT created DESC
 
 ---
 
-## 6. 진행 중 특허 아이디어
+## 7. 진행 중 특허 아이디어
 
 ```dataview
 TABLE WITHOUT ID

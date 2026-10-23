@@ -3,3 +3,9 @@
 .trash/
 Thumbs.db
 .DS_Store
+_scripts/.env
+_scripts/.sync_state.json
+_scripts/.sync.lock
+_scripts/sync.log
+__pycache__/
+

@@ -28,6 +28,10 @@
     {
       "folder": "01_본부운영/02_조직인사/1on1",
       "template": "99_시스템/Templates/1-1 미팅.md"
+    },
+    {
+      "folder": "02_프로젝트/_마일스톤",
+      "template": "99_시스템/Templates/마일스톤.md"
     }
   ],
   "file_templates": [],
