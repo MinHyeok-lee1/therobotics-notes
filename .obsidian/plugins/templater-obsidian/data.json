@@ -1,0 +1,42 @@
+{
+  "data_version": 2,
+  "command_timeout": 5,
+  "templates_folder": "99_시스템/Templates",
+  "templates_pairs": [],
+  "trigger_on_file_creation_mode": "folder",
+  "auto_jump_to_cursor": false,
+  "jump_to_cursor_after_file_name": false,
+  "shell_path": "",
+  "user_scripts_folder": "",
+  "folder_templates": [
+    {
+      "folder": "07_기록/회의록",
+      "template": "99_시스템/Templates/회의록.md"
+    },
+    {
+      "folder": "07_기록/데일리",
+      "template": "99_시스템/Templates/데일리.md"
+    },
+    {
+      "folder": "04_특허/01_아이디어",
+      "template": "99_시스템/Templates/특허 아이디어.md"
+    },
+    {
+      "folder": "03_개발/기술의사결정",
+      "template": "99_시스템/Templates/ADR.md"
+    },
+    {
+      "folder": "01_본부운영/02_조직인사/1on1",
+      "template": "99_시스템/Templates/1-1 미팅.md"
+    }
+  ],
+  "file_templates": [],
+  "syntax_highlighting": true,
+  "syntax_highlighting_mobile": false,
+  "enabled_templates_hotkeys": [],
+  "startup_templates": [],
+  "intellisense_render": "1",
+  "ignore_folders_on_creation": [],
+  "trigger_on_file_creation": true,
+  "enable_folder_templates": true
+}
