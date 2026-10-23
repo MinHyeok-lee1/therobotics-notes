@@ -30,7 +30,7 @@
       "template": "99_시스템/Templates/1-1 미팅.md"
     },
     {
-      "folder": "02_프로젝트/_마일스톤",
+      "folder": "02_프로젝트/00_마일스톤",
       "template": "99_시스템/Templates/마일스톤.md"
     }
   ],

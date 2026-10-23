@@ -579,6 +579,8 @@ def sync_file(notion, ds_id, path, state, dry=False, force=False):
             notion.replace_children(page_id, blocks)
             result = "updated"
 
+    for old in [k for k, v in state.items() if k != rel and v.get("page_id") == page_id]:
+        state.pop(old)   # 파일 이름/폴더를 바꾼 경우 예전 경로 기록 제거
     state[rel] = {"page_id": page_id, "props": hp, "body": hb}
     if result != "unchanged":
         log(f"  {result}: {rel}")
@@ -627,8 +629,13 @@ def cmd_prune(args):
     token, _ = load_env()
     notion = Notion(token)
     state = load_state()
-    gone = [rel for rel in state if not (VAULT / rel).exists()]
+    alive_ids = {v.get("page_id") for k, v in state.items() if (VAULT / k).exists()}
+    gone = [rel for rel, v in state.items()
+            if not (VAULT / rel).exists() and v.get("page_id") not in alive_ids]
+    for rel in [k for k in state if not (VAULT / k).exists() and k not in gone]:
+        state.pop(rel)   # 이름만 바뀐 노트: 페이지는 살리고 예전 기록만 정리
     if not gone:
+        save_state(state)
         log("정리할 항목 없음")
         return
     for rel in gone:

@@ -10,7 +10,7 @@
 
 ## 1. 주요 동작 방식
 
-- 보관함 내 모든 마크다운 노트 중 프론트매터에 `type: milestone`이 있는 노트만 동기화합니다 (`99_시스템/Templates/` 하위 템플릿은 제외).
+- 보관함 내 모든 마크다운 노트 중 프론트매터에 `type: milestone`이 있는 노트(기본 위치: `02_프로젝트/00_마일스톤/`)만 동기화합니다 (`99_시스템/Templates/` 하위 템플릿은 제외).
 - 노트의 YAML 프론트매터(`title`, `project`, `status`, `priority`, `start_date`~`end_date`, `progress`, 파일 경로)는 Notion 데이터베이스 속성(컬럼)으로, 마크다운 본문은 Notion 블록으로 변환하여 생성·업데이트(Upsert)합니다.
 - 최초 동기화로 Notion 페이지가 생성되면 해당 페이지의 ID를 노트의 `notion_page_id` 속성에 자동으로 기록합니다.
 

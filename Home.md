@@ -57,11 +57,8 @@ SORT file.name ASC
 
 ## 4. 진행 중 마일스톤
 
-```dataview
-TABLE project AS "프로젝트", status AS "상태", priority AS "우선순위", start_date AS "시작", end_date AS "종료", progress AS "진행률(%)"
-WHERE type = "milestone" AND status != "Done"
-SORT end_date ASC
-```
+[[마일스톤 대시보드|→ 전체 대시보드 열기]]
+![[마일스톤 대시보드]]
 
 ---
 
