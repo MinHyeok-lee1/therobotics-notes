@@ -7,7 +7,7 @@ priority: "High"
 start_date: 2026-10-19
 end_date: 2026-11-06
 progress: 30
-notion_page_id: ""
+notion_page_id: "4056575314bb81489f68d8a3f5421f0e"
 created: 2026-10-26
 tags: [milestone, 일정확인]
 ---
