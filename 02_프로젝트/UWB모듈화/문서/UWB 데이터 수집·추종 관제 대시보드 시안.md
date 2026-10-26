@@ -1,5 +1,5 @@
 ---
-type: 문서
+type: doc
 project: UWB모듈화
 doc_kind: 기타
 doc_date: 2026-10-13
