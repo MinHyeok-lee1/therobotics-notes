@@ -3,5 +3,6 @@
   "newFileFolderPath": "00_Inbox",
   "attachmentFolderPath": "99_시스템/Attachments",
   "useMarkdownLinks": false,
-  "alwaysUpdateLinks": true
+  "alwaysUpdateLinks": true,
+  "showUnsupportedFiles": true
 }

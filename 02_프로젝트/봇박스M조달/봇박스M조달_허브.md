@@ -50,4 +50,7 @@ sort by due
 ```
 
 ## 8. 관련 문서 링크
+```dataview
+TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_프로젝트/봇박스M조달/문서" WHERE type = "doc" AND status = "현행" SORT doc_date DESC
+```
 - 관련 문서: 261-10. 보병분대급 전투보조용 자율주행 물자수송로봇.hwp, [별첨1] 수요자제안형 혁신시제품제안서_최종_더로보틱스(주)_260831.hwpx, 개발본부_추가작성내용_봇박스-M_보강안.docx

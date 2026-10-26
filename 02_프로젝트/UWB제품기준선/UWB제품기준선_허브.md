@@ -50,4 +50,7 @@ sort by due
 ```
 
 ## 8. 관련 문서 링크
+```dataview
+TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_프로젝트/UWB제품기준선/문서" WHERE type = "doc" AND status = "현행" SORT doc_date DESC
+```
 - 재개 진입점: docs/UWB_SYSTEM_MASTER_GUIDE.md (사람), docs/AI_ENGINEERING_HANDOVER.md (AI).

@@ -49,4 +49,8 @@ sort by due
 ```
 
 ## 8. 관련 문서 링크
+```dataview
+TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_프로젝트/ESS운반차/문서" WHERE type = "doc" AND status = "현행" SORT doc_date DESC
+```
 - 관련 문서: 농촌형_UPS_ESS_운반차_현장점검_결과보고서_20261014-15.pdf, ESS_배터리_이슈_확인_요청_퀀텀솔루션.pdf, ESS_사용후배터리_운반차_데이터_개선_요청_플렉싱크.pdf, BMS 사양서_SAFYON.pdf
+- 원시 데이터: C:\Users\ryan\Desktop\Notepad\_데이터\ESS\robotics_data_20261013_015920.csv (92.8MB, 플렉싱크 수집분)

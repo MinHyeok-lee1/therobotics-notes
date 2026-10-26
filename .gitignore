@@ -8,4 +8,5 @@ _scripts/.sync_state.json
 _scripts/.sync.lock
 _scripts/sync.log
 __pycache__/
+**/문서/원본/
 

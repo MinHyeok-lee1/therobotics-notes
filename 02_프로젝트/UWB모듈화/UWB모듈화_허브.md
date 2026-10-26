@@ -51,4 +51,7 @@ sort by due
 ```
 
 ## 8. 관련 문서 링크
+```dataview
+TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_프로젝트/UWB모듈화/문서" WHERE type = "doc" AND status = "현행" SORT doc_date DESC
+```
 - 관련 문서: 01_UWB_추종_모듈화_레벨구조도_개정4.pdf, 02_UWB_추종_모듈_통신_인터페이스_명세서_v0_9.pdf, 2026-10-07_UWB_통합_기술_기준서_총합본_v1.0.docx
