@@ -621,7 +621,7 @@ def cmd_sync(args):
             log(f"  실패: {p.name}: {e}")
         counts[r] = counts.get(r, 0) + 1
         save_state(state)
-    log("결과: " + ", ".join(f"{k} {v}" for k, v in counts.items() if k != "skip")
+    log("결과: " + (", ".join(f"{k} {v}" for k, v in counts.items() if k != "skip") or "변경 없음")
         + (f" (마일스톤 아닌 파일 {counts['skip']}개 제외)" if counts.get("skip") else ""))
 
 
