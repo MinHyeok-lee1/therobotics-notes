@@ -16,7 +16,7 @@ tags: []
 
 ## 2. 범위 (Scope)
 - 출하 기준: 태그 1 + 앵커 3 DS-TWR, CH9 5 Hz, 공식 출하 태그 v1.0.2-shipping-build-stabilization (firmware_product_ch9.bin).
-- 측정 근거(제품 보증값 아님): DS-TWR 앵커당 약 178~180 Hz, 표준편차 7~8 mm. CH9 안정화(7월): 펌웨어 결함 2건 수정, 4보드 699/699, 저전력 225/225.
+- 측정 근거(제품 보증값 아님): DS-TWR 앵커당 약 178~180 Hz, 표준편차 7~8 mm. CH9 안정화(7월): 펌웨어 결함 2건 수정, 4보드 699/699, 저전력 225/225. SN 000D 포함 4보드 정상 확인, 하드웨어 불량 아님(2026-10-27 확정).
 - 상태표: Physical Multi-Node CAN 보류 / DriveScale 미승인 / Encoder D1 결정 대기 / 정확도 Stage-A 보류 / PDoA 동결 / L4 실모터 차단 / 신규 출하 미승인.
 
 ## 3. 일정 및 마일스톤
