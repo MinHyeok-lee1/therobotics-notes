@@ -2,11 +2,11 @@
 type: milestone
 title: "샘플 - Jetson 인식 파이프라인 정리"
 project: "Jetson"
-status: Backlog
+status: In Progress
 priority: "Medium"
 start_date: 2026-11-02
 end_date: 2026-11-27
-progress: 0
+progress: 20
 notion_page_id: "4026575314bb81a7a33feae45a74b17f"
 created: 2026-10-23
 tags: [milestone, 샘플]
