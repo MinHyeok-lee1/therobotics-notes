@@ -1,0 +1,54 @@
+---
+type: project
+status: 진행
+project: "[[UWB모듈화_허브]]"
+team:
+  - HW
+  - SW
+  - 영업
+created: 2026-10-26
+tags: []
+---
+
+# UWB모듈화_허브
+
+## 1. 개요 및 목표
+- 개요: UWB 추종 기술을 L1~L4 누적 모듈로 나눠 자사 로봇과 타사 주행부에 공급. 기본 라인업 4종(L1 연동, L1~L2 연동, L1~L3 일체, L1~L4 일체) + 특수 솔루션 2종(L1 직결형, L4 이식형). 현행 봇박스 v1·v2는 피드백을 끈 L1~L3 일체형.
+
+## 2. 범위 (Scope)
+- 현황: 레벨구조도 개정4(2026-10-26), 통신 인터페이스 명세서 v0.9(2026-10-26, CAN 3버스 250 kbps, 0x240 UWB_RESULT 배치 v0.6 이후 고정). 신규 UWB 수집 보드(CAN 2채널) 설계 중. 컴퓨팅 보드는 수집 보드와 직결하지 않고 컨트롤 보드를 경유.
+- 관문: 관문1 = L1 결과 송신 확인 + CH9·PA KC 인증 + 제품 수치 단일화 / 관문2 = 실제 속도 피드백(D1).
+- 대표 결정 대기: D1 속도 피드백(① D3PC 자체 기능 확인 ② 엔코더 추가 ③ 피드백 MD 교체), D2 BMS 배터리, D3 운용 필드 범위·출력 주기, D4 확장 통신(CAN / +RS-485 / +USB-CDC).
+
+## 3. 일정 및 마일스톤
+```dataview
+TABLE status AS "상태", priority AS "우선순위", start_date AS "시작", end_date AS "종료", progress AS "진행률(%)"
+FROM "02_프로젝트/00_마일스톤" WHERE type = "milestone" AND project = "UWB모듈화" SORT end_date ASC
+```
+
+## 4. 담당 (팀별 역할)
+- 외부: 이브이텍 — 봇박스 내장 회로를 통째로 공급한 이력, 패키징 모듈 설계 중. 가격 협상은 이사 담당(9/16 경영회의).
+
+## 5. 주요 리스크 및 대응 방안
+- 리스크: 명세 v0.5와 코드(WP29-A) 간 방향 enum·주기 차이(타사 배포 전 정합 필요), 실차 CAN 검증 보류(메인보드·ACK 노드 없음).
+
+## 6. 관련 회의록
+```dataview
+TABLE WITHOUT ID
+  file.link AS "회의록",
+  created AS "일자",
+  team AS "참여팀"
+FROM "07_기록/회의록"
+WHERE type = "meeting" AND (contains(string(project), this.file.name) OR contains(file.outlinks, this.file.link))
+SORT created DESC
+```
+
+## 7. 할 일 (Tasks)
+```tasks
+not done
+(path includes {{query.file.folder}}) OR (description includes {{query.file.filenameWithoutExtension}})
+sort by due
+```
+
+## 8. 관련 문서 링크
+- 관련 문서: 01_UWB_추종_모듈화_레벨구조도_개정4.pdf, 02_UWB_추종_모듈_통신_인터페이스_명세서_v0_9.pdf, 2026-10-07_UWB_통합_기술_기준서_총합본_v1.0.docx
