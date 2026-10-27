@@ -62,7 +62,6 @@ Address：21/F,building7,Tian'anYungu,No.14,GongyeSouthRoad,SongshanhuDistrict,D
 |     |     |     |     | 第 1 页 | 共 17 页 |     |     |
 | --- | --- | --- | --- | ----- | ------ | --- | --- |
 
-东莞市达锂电子有限公司
 DongguanDalyElectronicsCo.,Ltd
 目录
 1. 简介 (Introduction)...........................................................................................................................................................3
@@ -102,7 +101,6 @@ DongguanDalyElectronicsCo.,Ltd
 Address：21/F,building7,Tian'anYungu,No.14,GongyeSouthRoad,SongshanhuDistrict,Dongguan TEL：0769-82822953
 第 2 页 共 17 页
 
-东莞市达锂电子有限公司
 DongguanDalyElectronicsCo.,Ltd
 1. 简介 (Introduction)
 随着锂电池在锂电行业的广泛应用，对电池管理系统也提出了高性能、高可靠性及高性价比等要求。本产品
@@ -157,7 +155,6 @@ Note:Regularvoltageandnoperipheralaccessories； averagepowerconsumption
 Address：21/F,building7,Tian'anYungu,No.14,GongyeSouthRoad,SongshanhuDistrict,Dongguan TEL：0769-82822953
 第 3 页 共 17 页
 
-东莞市达锂电子有限公司
 DongguanDalyElectronicsCo.,Ltd
 <100uA；
 空载状态
@@ -218,7 +215,6 @@ Address：21/F,building7,Tian'anYungu,No.14,GongyeSouthRoad,SongshanhuDistrict,D
 |     |     |     |     | 第 4 | 页 共 17 | 页   |     |     |     |
 | --- | --- | --- | --- | --- | ------ | --- | --- | --- | --- |
 
-东莞市达锂电子有限公司
 DongguanDalyElectronicsCo.,Ltd
 |     | Voltage | Protection |     | parameters |     |        |     |       |     |        |
 | --- | ------- | ---------- | --- | ---------- | --- | ------ | --- | ----- | --- | ------ |
@@ -326,7 +322,6 @@ Over-ChargingLevel2delay
 Address：21/F,building7,Tian'anYungu,No.14,GongyeSouthRoad,SongshanhuDistrict,Dongguan TEL：0769-82822953
 第 5 页 共 17 页
 
-东莞市达锂电子有限公司
 DongguanDalyElectronicsCo.,Ltd
 过充保护电压（三级）Over-ChargingProtection(Level3) （4.3-0.05）*N （3.8-0.05）*N （2.85-0.05）*N
 过充保护解除电压（三级）Over-ChargingProtectionRecover(Level3) （4.2-0.05）*N （3.7-0.05）*N （2.80-0.05）*N
@@ -398,7 +393,6 @@ Remark
 Address：21/F,building7,Tian'anYungu,No.14,GongyeSouthRoad,SongshanhuDistrict,Dongguan TEL：0769-82822953
 第 6 页 共 17 页
 
-东莞市达锂电子有限公司
 DongguanDalyElectronicsCo.,Ltd
 保护解除延迟
 只告警不保护
@@ -458,7 +452,6 @@ Discharging 放电低温告警释放温度（一级）DischargingLowTemperatureA
 Address：21/F,building7,Tian'anYungu,No.14,GongyeSouthRoad,SongshanhuDistrict,Dongguan TEL：0769-82822953
 第 7 页 共 17 页
 
-东莞市达锂电子有限公司
 DongguanDalyElectronicsCo.,Ltd
 Low 放电低温保护（二级）DischargingLowTemperatureProtection (Level2) -35±3 ℃
 Temperature 放电低温保护释放温度（二级）DischargingLowTemperatureProtectionRecover(Level2) -30±3 ℃
@@ -526,7 +519,6 @@ Delay
 Address：21/F,building7,Tian'anYungu,No.14,GongyeSouthRoad,SongshanhuDistrict,Dongguan TEL：0769-82822953
 第 8 页 共 17 页
 
-东莞市达锂电子有限公司
 DongguanDalyElectronicsCo.,Ltd
 注：1、以上参数可设置；Note:1,theaboveparameterscanbeset;
 4.10. 温差告警TemperatureDifferenceAlarm
@@ -602,7 +594,6 @@ RunawayFailure
 Address：21/F,building7,Tian'anYungu,No.14,GongyeSouthRoad,SongshanhuDistrict,Dongguan TEL：0769-82822953
 第 9 页 共 17 页
 
-东莞市达锂电子有限公司
 DongguanDalyElectronicsCo.,Ltd
 电流检测精度：≤3%FSR（常温下）
 CurrentDetectionAccuracy: ≤3%FSR(normaltemperature)
@@ -659,7 +650,6 @@ informationofthebatterycanbeviewedonthehostcomputer,includingbatteryvoltage,curr
 Address：21/F,building7,Tian'anYungu,No.14,GongyeSouthRoad,SongshanhuDistrict,Dongguan TEL：0769-82822953
 第 10 页 共 17 页
 
-东莞市达锂电子有限公司
 DongguanDalyElectronicsCo.,Ltd
 productioninformation,etc.,parametersettingsandcorrespondingcontroloperationscanbeperformedafterlogin,andtheprogram
 upgradefunctioncanbesupported.(ThishostcomputerissuitableforPCsofWindowsseriesplatforms).
@@ -719,7 +709,6 @@ voltage,thesmallerthecurrent
 Address：21/F,building7,Tian'anYungu,No.14,GongyeSouthRoad,SongshanhuDistrict,Dongguan TEL：0769-82822953
 第 11 页 共 17 页
 
-东莞市达锂电子有限公司
 DongguanDalyElectronicsCo.,Ltd
 5A外挂 如需大电流限流，需选择外挂并联模块；
 否no
@@ -752,7 +741,6 @@ shallprevail
 Address：21/F,building7,Tian'anYungu,No.14,GongyeSouthRoad,SongshanhuDistrict,Dongguan TEL：0769-82822953
 第 12 页 共 17 页
 
-东莞市达锂电子有限公司
 DongguanDalyElectronicsCo.,Ltd
 9. 接口定义(InterfaceDefinition)
 | 9.1. 接口引脚说明 | Interfacepininstructions |     |     |      |     |     |
@@ -785,7 +773,6 @@ Address：21/F,building7,Tian'anYungu,No.14,GongyeSouthRoad,SongshanhuDistrict,D
 |     |     | 第   | 13 页 共 17 页 |     |     |     |
 | --- | --- | --- | ----------- | --- | --- | --- |
 
-东莞市达锂电子有限公司
 DongguanDalyElectronicsCo.,Ltd
 |     | ...    | ... 接最后1节电池正级Connectthepositiveterminalofthelastbattery |     |
 | --- | ------ | ------------------------------------------------------- | --- |
@@ -873,7 +860,6 @@ KEYinterface
 Address：21/F,building7,Tian'anYungu,No.14,GongyeSouthRoad,SongshanhuDistrict,Dongguan TEL：0769-82822953
 第 14 页 共 17 页
 
-东莞市达锂电子有限公司
 DongguanDalyElectronicsCo.,Ltd
 线材名称Linename 默认规格Defaultspecification 选配规格Optionalspecifications
 |     | NTC线 NTCline    |     | 28AWGL=250mmDL1.25 |     |     | L=500mm、L=700mm、L=900mm |     |     |
@@ -921,7 +907,6 @@ Address：21/F,building7,Tian'anYungu,No.14,GongyeSouthRoad,SongshanhuDistrict,D
 |     |     |     |     | 第   | 15 页 共 17 页 |     |     |     |
 | --- | --- | --- | --- | --- | ----------- | --- | --- | --- |
 
-东莞市达锂电子有限公司
 DongguanDalyElectronicsCo.,Ltd
 12.2.产品出厂时默认为最大串数，初次上电使用时会自动识别串数，如识别失败，可用APP或者上位机进行设
 置；Theproductdefaultstothemaximumnumberofstringswhentheproductisshippedfromthefactory,and
@@ -958,7 +943,6 @@ withacertainredundancycapability.
 Address：21/F,building7,Tian'anYungu,No.14,GongyeSouthRoad,SongshanhuDistrict,Dongguan TEL：0769-82822953
 第 16 页 共 17 页
 
-东莞市达锂电子有限公司
 DongguanDalyElectronicsCo.,Ltd
 产品更改说明
 Product change Instructions

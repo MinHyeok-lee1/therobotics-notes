@@ -116,7 +116,6 @@ Top View
 DWM3000 Data Sheet Rev B, May 2021
 Subject to change without notice | All rights reserved  1 of 27  www.qorvo.com
 
-DWM3000
 IEEE 802.15.4-z UWB Transceiver Module
 DWM3000 Data Sheet Rev B, May 2021
 2 of 27 www.qorvo.com
@@ -181,7 +180,6 @@ Table 5: DWM3000 DC Characteristics ....................... 13 Table 12: Glossar
 Table 6: DWM3000 Receiver AC Characteristics ........ 14
 Table 7: Reference Clock AC Characteristics ............. 14
 
-DWM3000
 IEEE 802.15.4-z UWB Transceiver Module
 DWM3000 Data Sheet Rev B, May 2021
 3 of 27 www.qorvo.com
@@ -215,7 +213,6 @@ wakes up and enters the INIT_RC state, (see Figure 1 and Figure 2). Then once th
 restored (into the configuration registers) the device will enter IDLE_RC. Then the host can set the AINIT2IDLE configuration bit in
 SEQ_CTRL and the IC will enable the CLKPLL and wait for it to lock before entering the IDLE_PLL state.
 
-DWM3000
 IEEE 802.15.4-z UWB Transceiver Module
 DWM3000 Data Sheet Rev B, May 2021
 4 of 27 www.qorvo.com
@@ -301,7 +298,6 @@ AON Power up
 (INIT_RC, IDLE_RC, IDLE_PLL, TX, RX)
 Figure 2: Timing diagram for warm start
 
-DWM3000
 IEEE 802.15.4-z UWB Transceiver Module
 DWM3000 Data Sheet Rev B, May 2021
 5 of 27 www.qorvo.com
@@ -384,7 +380,6 @@ t3 t4
 t1 t2
 Figure 4: SPI Detailed Timing Diagram
 
-DWM3000
 |     |     | ®   |     |     | IEEE 802.15.4-z UWB Transceiver Module  |     |     |     |     |
 | --- | --- | --- | --- | --- | --------------------------------------- | --- | --- | --- | --- |
 Table 1: SPI Timing Parameters
@@ -426,7 +421,6 @@ Figure 5: DW3000 SPIPHA=0 Transfer Protocol
 DWM3000 Data Sheet Rev B, May 2021
 Subject to change without notice | All rights reserved  6 of 27  www.qorvo.com
 
-DWM3000
 |     |          |               |        |     | ®   |     |     | IEEE 802.15.4-z UWB Transceiver Module  |     |     |     |     |                |
 | --- | -------- | ------------- | ------ | --- | --- | --- | --- | --------------------------------------- | --- | --- | --- | --- | -------------- |
 |     | CN ycle  |               |        | 1   | 2   | 3   | 4   | 5                                       | 6   | 7 8 | 9   |     | 8*N um ber of  |
@@ -506,7 +500,6 @@ Subject to change without notice | All rights reserved  7 of 27  www.qorvo.com
 |     |     |     |     |     |     |     |     |     |     |     |     |     |     |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
-DWM3000
 IEEE 802.15.4-z UWB Transceiver Module
 DWM3000 Data Sheet Rev B, May 2021
 8 of 27 www.qorvo.com
@@ -531,7 +524,6 @@ description of system interrupts and their configuration and of status registers
 A number of MAC features are implemented including CRC generation, CRC checking and receive frame filtering. See the DW3000
 datasheet and DW3000 user manual for full details.
 
-DWM3000
 IEEE 802.15.4-z UWB Transceiver Module
 DWM3000 Data Sheet Rev B, May 2021
 9 of 27 www.qorvo.com
@@ -564,7 +556,6 @@ the known distance and reported range agree. The antenna delay can be stored in 
 Antenna delay calibration must be carried out as a once-off measurement for each DWM3000 design implementation. If required, for greater
 accuracy, antenna delay calibration should be carried out on a per DWM3000 module basis, see DW3000 user manual for full details.
 
-DWM3000
 IEEE 802.15.4-z UWB Transceiver Module
 DWM3000 Data Sheet Rev B, May 2021
 10 of 27 www.qorvo.com
@@ -604,7 +595,6 @@ SPIMISO
 SPIMOSI
 SPICSn
 
-DWM3000
 ® IEEE 802.15.4-z UWB Transceiver Module
 3.2  Pin Descriptions
 
@@ -694,7 +684,6 @@ Subject to change without notice | All rights reserved  11 of 27  www.qorvo.com
 |     |     |     |
 | --- | --- | --- |
 
-DWM3000
 ® IEEE 802.15.4-z UWB Transceiver Module
 | Signal  |     | I/O  |
 | ------- | --- | ---- |
@@ -749,7 +738,6 @@ Subject to change without notice | All rights reserved  12 of 27  www.qorvo.com
 |     |     |     |
 | --- | --- | --- |
 
-DWM3000
 ® IEEE 802.15.4-z UWB Transceiver Module
 4  Electrical Specifications
 4.1  Nominal Operating Conditions
@@ -810,7 +798,6 @@ Subject to change without notice | All rights reserved  13 of 27  www.qorvo.com
 |     |     |     |     |     |     |     |
 | --- | --- | --- | --- | --- | --- | --- |
 
-DWM3000
 ® IEEE 802.15.4-z UWB Transceiver Module
 
 4.3  Receiver AC Characteristics
@@ -854,7 +841,6 @@ Subject to change without notice | All rights reserved  14 of 27  www.qorvo.com
 |     |     |     |     |     |     |
 | --- | --- | --- | --- | --- | --- |
 
-DWM3000
 ® IEEE 802.15.4-z UWB Transceiver Module
 4.6  Absolute Maximum Ratings
 
@@ -879,7 +865,6 @@ Exposure to the absolute maximum rating conditions for extended periods may affe
 DWM3000 Data Sheet Rev B, May 2021
 Subject to change without notice | All rights reserved  15 of 27  www.qorvo.com
 
-DWM3000
 IEEE 802.15.4-z UWB Transceiver Module
 DWM3000 Data Sheet Rev B, May 2021
 16 of 27 www.qorvo.com
@@ -902,7 +887,6 @@ y
 B0BWU
 x
 
-DWM3000
 |     |     |     | ®   |     |     | IEEE 802.15.4-z UWB Transceiver Module  |     |     |     |     |
 | --- | --- | --- | --- | --- | --- | --------------------------------------- | --- | --- | --- | --- |
 Table 10: Antenna Radiation Patterns - Channel 5
@@ -1015,7 +999,6 @@ Subject to change without notice | All rights reserved  17 of 27  www.qorvo.com
 |     |     |     |     |     |     |     |     |     |     |     |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
-DWM3000
 |     |     |     |     | ®   |     | IEEE 802.15.4-z UWB Transceiver Module  |     |     |     |     |     |     |
 | --- | --- | --- | --- | --- | --- | --------------------------------------- | --- | --- | --- | --- | --- | --- |
 Table 11: Antenna Radiation Patterns - Channel 9
@@ -1128,7 +1111,6 @@ Subject to change without notice | All rights reserved  18 of 27  www.qorvo.com
 |     |     |     |     |     |     |     |     |     |     |     |     |     |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
-DWM3000
 IEEE 802.15.4-z UWB Transceiver Module
 DWM3000 Data Sheet Rev B, May 2021
 19 of 27 www.qorvo.com
@@ -1175,7 +1157,6 @@ M 3 0 0 0
 a tio n B o a rd
 d
 
-DWM3000
 |     | ®   | IEEE 802.15.4-z UWB Transceiver Module  |     |     |
 | --- | --- | --------------------------------------- | --- | --- |
 6.2  Application Circuit Diagram
@@ -1247,7 +1228,6 @@ Figure 12: SPI and GPIO Pull Up / Down
 DWM3000 Data Sheet Rev B, May 2021
 Subject to change without notice | All rights reserved  20 of 27  www.qorvo.com
 
-DWM3000
 IEEE 802.15.4-z UWB Transceiver Module
 DWM3000 Data Sheet Rev B, May 2021
 21 of 27 www.qorvo.com
@@ -1257,7 +1237,6 @@ Subject to change without notice | All rights reserved
 7.1 Module Drawings
 Figure 13: Module Package Size (mm)
 
-DWM3000
 IEEE 802.15.4-z UWB Transceiver Module
 DWM3000 Data Sheet Rev B, May 2021
 22 of 27 www.qorvo.com
@@ -1277,7 +1256,6 @@ m
 .7 9.00 mm
 Figure 15: Module Marking Information
 
-DWM3000
 IEEE 802.15.4-z UWB Transceiver Module
 DWM3000 Data Sheet Rev B, May 2021
 23 of 27 www.qorvo.com
@@ -1286,7 +1264,6 @@ Subject to change without notice | All rights reserved
 7.4 Module Solder Profile
 Figure 16: DWM3000 Module Solder Profile
 
-DWM3000
 IEEE 802.15.4-z UWB Transceiver Module
 DWM3000 Data Sheet Rev B, May 2021
 24 of 27 www.qorvo.com
@@ -1296,7 +1273,6 @@ Subject to change without notice | All rights reserved
 Figure 17: Module Carrier Dimension (mm)
 Figure 18: Module Tape Carrier Dimension (mm)
 
-DWM3000
 IEEE 802.15.4-z UWB Transceiver Module
 DWM3000 Data Sheet Rev B, May 2021
 25 of 27 www.qorvo.com
@@ -1368,7 +1344,6 @@ Wireless Sensor A network of wireless nodes intended to enable the monitoring an
 WSN
 Network environment.
 
-DWM3000
 IEEE 802.15.4-z UWB Transceiver Module
 DWM3000 Data Sheet Rev B, May 2021
 26 of 27 www.qorvo.com
@@ -1403,7 +1378,6 @@ This product also has the following attributes:
 • TBBP-A (C15H12Br402) Free
 • SVHC Free
 
-DWM3000
 IEEE 802.15.4-z UWB Transceiver Module
 DWM3000 Data Sheet Rev B, May 2021
 27 of 27 www.qorvo.com

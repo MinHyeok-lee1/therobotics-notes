@@ -45,7 +45,6 @@ CPU TAG 1 : ANCHOR 1 실측, 120초 × 2회, CAN 비활성
 측정 기준 CPU 사용률은 DW3000 대기 시간을 제외한 실제 처리 시간(Busy)을 기준으로 판단했다.
 PAGE 1 / 4
 
-UWB ENGINEERING REPORT STM32G474 RESOURCE UTILIZATION
   메모리 사용 현황
 01
 Flash, 설정 저장 영역, RAM을 보수적 기준으로 정리했다.
@@ -105,7 +104,6 @@ CPU 가동률
 결론  현재 보드의 병목은 메모리가 아니라 고속 운용 시의 CPU와 RF 타이밍이다.
 PAGE 3 / 4
 
-UWB ENGINEERING REPORT STM32G474 RESOURCE UTILIZATION
 미측정 항목 및 근거 자료
 03
 이번 결과를 적용할 때 함께 고려해야 할 검증 공백과 원본 로그 위치다.

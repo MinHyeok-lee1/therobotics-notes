@@ -32,7 +32,6 @@ BotBox UWB 추종 시스템 · Product Firmware · Mainboard · Diagnostic · Re
 기준일: 2026-10-12
 1
 
-UWB_STM32 프로젝트 총정리 및 인수인계 보고서
 1. Executive Summary - 지금 프로젝트는 어떤 상태인가
 최종 상태
 기본 UWB Product 기준선과 사람/AI 인수인계 문서는 정리 완료 상태입니다. 완료된 WP를 재오픈할 이유는 없으며, 현재
@@ -73,7 +72,6 @@ steering authority가 아닙니다.
 다.
 2
 
-UWB_STM32 프로젝트 총정리 및 인수인계 보고서
 3.1 UWB_STM32 루트 내 주요 4개 폴더
 폴더 역할 수정 원칙 언제 보는가
 EVB / upstream / DW3000 실험·알 DW3000 드라이버/실험 원형, EVB
@@ -129,7 +127,6 @@ CAN3: UWB observation bus
 PDoA는 관측·진단 경로가 구현되어 있지만 물리 AoA/절대 방위각이 확립된 steering authority로 취급하지 않습니다.
 3
 
-UWB_STM32 프로젝트 총정리 및 인수인계 보고서
 5. 현재 Product 추종 로직
 구분 현재 기준
 거리 입력 Anchor A1/A2/A3의 거리 관측
@@ -181,7 +178,6 @@ Release profile
 profile
 4
 
-UWB_STM32 프로젝트 총정리 및 인수인계 보고서
 항목 현재 기준
 | Formal Shipping tag |     |     | v1.0.2-shipping-build-stabilization      |     |     |
 | ------------------- | --- | --- | ---------------------------------------- | --- | --- |
@@ -226,7 +222,6 @@ CAN3
 V2 0x211..0x213, optional modular 0x240
 5
 
-UWB_STM32 프로젝트 총정리 및 인수인계 보고서
 9.2 주요 ID와 상태
 |     | CAN ID |     | 기능  |     | 상태  |
 | --- | ------ | --- | --- | --- | --- |
@@ -279,7 +274,6 @@ COM5에 과거 synthetic Page126 값(C=12000, L=-25000, R=30000)이 남아 있�
 TEST_SYNTHETIC_NOT_QUALIFIED로 취급합니다.
 6
 
-UWB_STM32 프로젝트 총정리 및 인수인계 보고서
 11. 완료된 작업과 현재 Gate
 11.1 완료 / 동결된 큰 작업
 영역 상태 설명
@@ -330,7 +324,6 @@ regression/approval
 canonical 문서를 덮어쓰지 않습니다.
 7
 
-UWB_STM32 프로젝트 총정리 및 인수인계 보고서
 |     | 우선순위 |     | 문서 위치 |     | 내용 / 언제 읽는가 |
 | --- | ---- | --- | ----- | --- | ----------- |
 사람용 최상위 진입점. 프로젝트 구조, 현재 상태,
@@ -394,7 +387,6 @@ Standby/Wake 문제 Product-HIL-LowPower-CH9 원인 확인 후 필요 시 Releas
 | --------- | --- | ----------------------------- | --- | -------------------- | --- |
 8
 
-UWB_STM32 프로젝트 총정리 및 인수인계 보고서
 |     | 상황  |                                    | 첫 진입점 |                                      | 주의  |
 | --- | --- | ---------------------------------- | ----- | ------------------------------------ | --- |
 |     |     | Frozen baseline 확인 → Product-PDoA- |       | 새 defect가 없으면 calibration/tuning 재개  |     |
@@ -426,7 +418,6 @@ CLOSED/ACCEPTED WP를 단지 시간이 지났다는 이유로 다시 검증하�
 
 9
 
-UWB_STM32 프로젝트 총정리 및 인수인계 보고서
 15. 한 페이지 상태 요약
 CURRENT BASELINE
 - 기본 UWB Product 구조: PRESERVED
