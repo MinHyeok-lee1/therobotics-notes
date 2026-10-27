@@ -21,6 +21,8 @@ converted_chars: 15940
 
 ## 본문
 
+> [!note] 그림 속 글자를 OCR로 추출한 내용입니다. 원본 그림을 함께 보세요.
+
 UGV 시스템 아키텍처 및 제어 인터페이스 설계서
 Architecture Baseline v1.3
 목적
