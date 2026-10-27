@@ -9,7 +9,7 @@ end_date: 2026-12-31
 progress: 20
 notion_page_id: "4056575314bb8178ae4beff9496d57e6"
 created: 2026-10-26
-tags: [milestone, 일정확인]
+tags: [milestone]
 ---
 
 ## 일정 개요
@@ -33,6 +33,7 @@ gantt
 
 ## 세부 체크리스트
 
+- [ ] 기테키 외주 견적 비교·업체 선정
 - [ ] 외주 견적 비교
 - [ ] 인증 기관 견적
 
