@@ -6,7 +6,7 @@ status: In Progress
 priority: "High"
 start_date: 2026-09-01
 end_date: 2026-11-30
-progress: 50
+progress: 60
 notion_page_id: "4056575314bb81d58c44c415faec72b4"
 created: 2026-10-26
 tags: [milestone, 일정확인]
@@ -33,9 +33,10 @@ gantt
 
 ## 세부 체크리스트
 
-- [ ] 짐벌 시험
-- [ ] 브라켓 발주
-- [ ] 전달 일정 재확인
+- [x] Jetson 수령
+- [x] 카메라·Jetson 기체 장착
+- [ ] 짐벌 시험 피드백 반영
+- [ ] 기체 전달 방식·일정 확정 (KAIST로 전달 / 공동 시험)
 
 ## 산출물 / 관련 문서
 
