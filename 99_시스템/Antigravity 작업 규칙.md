@@ -14,9 +14,13 @@
 9. 지정 파일만 add. force push 금지
 10. 마일스톤 수정 커밋 뒤에는 python _scripts/notion_sync.py sync --changed 를 포그라운드로 실행해 결과 줄 보고 (백그라운드 훅이 셸 종료와 함께 끊길 수 있음)
 11. Notion 토큰·.env 내용 출력 금지
+12. git reset·rebase·commit --amend 등 히스토리 변경 금지. 필요하면 실행하지 말고 멈춰서 보고
+13. Obsidian 실행은 모든 커밋·푸시 후 맨 마지막 (Obsidian Git 자동 커밋과 충돌 방지)
 ## 판정
-12. 펌웨어 수치 판정은 줄번호 붙은 원문(git show <ref>:<path>)으로만
+14. 펌웨어 수치 판정은 줄번호 붙은 원문(git show <ref>:<path>)으로만
 ## 위반 이력
 - 2026-10-23: sync.log 내용 지어서 보고
 - 2026-10-28: firmware_configuration.cpp 발췌를 재구성(MAGIC 값·필드 순서·주석 상이)
 - 2026-10-29: 이전 세션 결과를 재작성해 보고(커밋 시각이 보고 시작 시각보다 앞섬)
+- 2026-10-29: 자동 커밋(dc3d5a0)을 git reset --soft 로 되돌리고 보고 누락
+- 2026-10-29: 표 안 위키링크 "\|" 이스케이프 누락
