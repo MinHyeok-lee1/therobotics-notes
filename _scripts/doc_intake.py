@@ -26,10 +26,17 @@ EXCLUDE_DIRS = {".git", ".obsidian", ".trash", "_scripts", "node_modules"}
 EXCLUDE_RULE_PATTERNS = re.compile(r"이력서|사직서|재무제표|사업자등록증|영수증|거래명세서|거래내역")
 
 PRIVACY_PATTERNS = [
-    re.compile(r"\d{6}-?[1-4]\d{6}"),                              # 주민번호
-    re.compile(r"01[016789][-. ]?\d{3,4}[-. ]?\d{4}"),             # 휴대전화
+    re.compile(r"(?<!\d)\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])-?[1-4]\d{6}(?!\d)"),    # 주민번호
+    re.compile(r"(?<!\d)01[016789][-. ]?\d{3,4}[-. ]?\d{4}(?!\d)"),                       # 휴대전화
     re.compile(r"[a-zA-Z0-9_.+-]+@(gmail|naver|daum|hanmail|kakao|nate)\.[a-zA-Z0-9-.]+"), # 개인 메일
 ]
+
+
+def yaml_str(s):
+    if s is None:
+        return '""'
+    escaped = str(s).replace("\\", "\\\\").replace('"', '\\"')
+    return f'"{escaped}"'
 
 
 def get_sha256(filepath):
@@ -72,6 +79,7 @@ def extract_text(file_path):
     ext = file_path.suffix.lower()
     tool = "markitdown"
     text = ""
+    error = None
 
     if ext in [".pdf", ".docx", ".pptx", ".xlsx", ".html", ".htm"]:
         try:
@@ -80,6 +88,7 @@ def extract_text(file_path):
             res = md.convert(str(file_path))
             text = res.text_content or ""
         except Exception as e:
+            error = f"markitdown 오류: {e}"[:200]
             text = ""
         
         # PDF OCR fallback if text < 300 chars
@@ -99,18 +108,30 @@ def extract_text(file_path):
                     if len(ocr_combined.strip()) > len(text.strip()):
                         text = ocr_combined
                         tool = "tesseract kor+eng"
-            except Exception:
-                pass
+                        error = None
+            except Exception as e:
+                ocr_err = f"OCR 오류: {e}"[:200]
+                error = f"{error}; {ocr_err}" if error else ocr_err
 
     elif ext == ".hwp":
         tool = "pyhwp(hwp5txt)"
-        try:
-            import subprocess
-            res = subprocess.run(["hwp5txt", str(file_path)], capture_output=True, text=True, encoding="utf-8")
-            if res.returncode == 0:
-                text = res.stdout
-        except Exception:
-            text = ""
+        hwp_cmd = shutil.which("hwp5txt")
+        if not hwp_cmd:
+            candidate = Path(sys.executable).parent / "Scripts" / "hwp5txt.exe"
+            if candidate.exists():
+                hwp_cmd = str(candidate)
+        if not hwp_cmd:
+            error = "hwp5txt 없음(PATH)"
+        else:
+            try:
+                import subprocess
+                res = subprocess.run([hwp_cmd, str(file_path)], capture_output=True, text=True, encoding="utf-8", errors="replace")
+                if res.returncode == 0:
+                    text = res.stdout
+                else:
+                    error = (res.stderr[:200].strip() or f"hwp5txt 오류(code {res.returncode})")
+            except Exception as e:
+                error = f"hwp5txt 실행 오류: {e}"[:200]
 
     elif ext == ".hwpx":
         tool = "hwpx_xml"
@@ -126,7 +147,8 @@ def extract_text(file_path):
                             if elem.text:
                                 parts.append(elem.text)
             text = " ".join(parts)
-        except Exception:
+        except Exception as e:
+            error = f"hwpx 추출 오류: {e}"[:200]
             text = ""
 
     elif ext in [".png", ".jpg", ".jpeg", ".bmp", ".tiff"]:
@@ -135,24 +157,26 @@ def extract_text(file_path):
             from PIL import Image
             import pytesseract
             text = pytesseract.image_to_string(Image.open(file_path), lang="kor+eng")
-        except Exception:
+        except Exception as e:
+            error = f"tesseract 오류: {e}"[:200]
             text = ""
 
     else:
         tool = "text"
         try:
             text = file_path.read_text(encoding="utf-8", errors="replace")
-        except Exception:
+        except Exception as e:
+            error = f"텍스트 읽기 오류: {e}"[:200]
             text = ""
 
-    return text, tool
+    return text, tool, error
 
 
 def mask_privacy(text):
     total_count = 0
     masked_text = text
     for pat in PRIVACY_PATTERNS:
-        matches = pat.findall(masked_text)
+        matches = list(pat.finditer(masked_text))
         total_count += len(matches)
         masked_text = pat.sub("[가림]", masked_text)
     return masked_text, total_count
@@ -176,11 +200,18 @@ def process_file(file_path, args, sha_map):
     doc_dir = target_to_dir / "문서"
     orig_dir = doc_dir / "원본"
 
-    # Destination paths
+    # Destination paths with collision avoidance
+    orig_stem = file_path.stem
+    orig_suffix = file_path.suffix
     target_orig_file = orig_dir / fname
+    idx = 2
+    while target_orig_file.exists():
+        chosen_fname = f"{orig_stem} ({idx}){orig_suffix}"
+        target_orig_file = orig_dir / chosen_fname
+        idx += 1
     
     # Text extraction & privacy masking
-    raw_text, tool = extract_text(file_path)
+    raw_text, tool, error = extract_text(file_path)
     clean_text, masked_count = mask_privacy(raw_text)
     char_count = len(clean_text.strip())
 
@@ -197,14 +228,14 @@ def process_file(file_path, args, sha_map):
     base_stem = file_path.stem
     card_title = base_stem
     card_file = doc_dir / f"{card_title}.md"
-    idx = 2
+    c_idx = 2
     while card_file.exists():
-        card_title = f"{base_stem} ({idx})"
+        card_title = f"{base_stem} ({c_idx})"
         card_file = doc_dir / f"{card_title}.md"
-        idx += 1
+        c_idx += 1
 
     card_rel = card_file.relative_to(VAULT).as_posix()
-    orig_rel = (orig_dir / fname).relative_to(VAULT).as_posix()
+    orig_rel = target_orig_file.relative_to(VAULT).as_posix()
 
     # Project link determination
     to_parts = to_rel.parts
@@ -217,13 +248,18 @@ def process_file(file_path, args, sha_map):
     doc_date = datetime.now().strftime("%Y-%m-%d")
     size_mb = file_path.stat().st_size / (1024 * 1024)
     doc_kind = args.kind or "보고서"
+    err_suffix = f" 오류={error}" if error else ""
 
     if args.dry_run:
-        print(f"생성 예정: {card_rel} (변환={tool}, {char_count}자, 가림 {masked_count}건)")
+        print(f"생성 예정: {card_rel} / 원본: {orig_rel} (변환={tool}, {char_count}자, 가림 {masked_count}건){err_suffix}")
         return
 
-    # Actual file operations
+    # Actual file operations: ensure directory and double check destination does not exist
     orig_dir.mkdir(parents=True, exist_ok=True)
+    if target_orig_file.exists():
+        print(f"오류: 대상 원본 파일이 이미 존재합니다 (덮어쓰기 방지): {target_orig_file}", file=sys.stderr)
+        return
+
     inbox_dir = (VAULT / "00_수신함" / "문서").resolve()
     is_inbox = file_path.parent.resolve() == inbox_dir
 
@@ -233,23 +269,24 @@ def process_file(file_path, args, sha_map):
         shutil.copy2(str(file_path), str(target_orig_file))
 
     # Generate Card
+    err_line = f"conversion_error: {yaml_str(error)}\n" if error else ""
     card_content = f"""---
 type: doc
-title: "{card_title}"
+title: {yaml_str(card_title)}
 doc_kind: {doc_kind}
 version: ""
 doc_date: {doc_date}
 status: 현행
 project: {project_link}
-original_path: "{orig_rel}"
+original_path: {yaml_str(orig_rel)}
 sha256: "{sha12}"
 size_mb: {size_mb:.2f}
 tags: [문서]
 conversion: {conversion}
-conversion_tool: "{tool}"
+conversion_tool: {yaml_str(tool)}
 converted_chars: {char_count}
 masked_count: {masked_count}
----
+{err_line}---
 # {card_title}
 
 > [!info] 원본 파일
@@ -263,7 +300,7 @@ masked_count: {masked_count}
         f.write(card_content)
 
     sha_map[sha12] = card_rel
-    print(f"생성: {card_rel} (변환={tool}, {char_count}자, 가림 {masked_count}건)")
+    print(f"생성: {card_rel} / 원본: {orig_rel} (변환={tool}, {char_count}자, 가림 {masked_count}건){err_suffix}")
 
 
 def main():
