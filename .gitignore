@@ -10,3 +10,5 @@ _scripts/sync.log
 __pycache__/
 **/문서/원본/
 
+00_수신함/문서/*
+!00_수신함/문서/.gitkeep
