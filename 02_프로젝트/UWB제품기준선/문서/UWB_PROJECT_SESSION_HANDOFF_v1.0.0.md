@@ -2,6 +2,7 @@
 type: doc
 doc_date: 2026-08-24
 status: 현행
+project: "[[UWB제품기준선_허브]]"
 original_path: "C:\\Users\\ryan\\Desktop\\0. 개발 문서\\봇박스\\UWB_PROJECT_SESSION_HANDOFF_v1.0.0(3).md"
 tags: [문서]
 ---
@@ -70,6 +71,7 @@ Current main:
 Status:
 
 ```text
+project: "[[UWB제품기준선_허브]]"
 main and origin/main synchronized
 working tree clean
 review/product-v1.0.0-upstream-candidates merged and cleaned up
@@ -140,6 +142,7 @@ https://github.com/MinHyeok-lee1/stm32-dw3000-g474re.git
 Status:
 
 ```text
+project: "[[UWB제품기준선_허브]]"
 Product main pushed
 v1.0.0-product-accepted tag pushed
 Product release gate all PASS
@@ -211,6 +214,7 @@ SHA256SUMS.txt
 Status:
 
 ```text
+project: "[[UWB제품기준선_허브]]"
 Customer main pushed
 v1.0.0 tag pushed
 GitHub Release complete

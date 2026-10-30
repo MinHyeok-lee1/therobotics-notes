@@ -2,6 +2,7 @@
 type: doc
 doc_date: 2026-10-22
 status: 현행
+project: "[[UWB제품기준선_허브]]"
 original_path: "C:\\Users\\ryan\\Downloads\\UWB_STM32 문서 사용 및 작업 재개 가이드 (2).md"
 tags: [문서]
 ---

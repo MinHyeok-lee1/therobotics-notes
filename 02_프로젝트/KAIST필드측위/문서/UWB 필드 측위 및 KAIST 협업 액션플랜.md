@@ -2,6 +2,7 @@
 type: doc
 doc_date: 2026-10-22
 status: 현행
+project: "[[KAIST필드측위_허브]]"
 original_path: "C:\\Users\\ryan\\Downloads\\UWB 필드 측위 및 KAIST 협업 액션플랜 (1).md"
 tags: [문서]
 ---

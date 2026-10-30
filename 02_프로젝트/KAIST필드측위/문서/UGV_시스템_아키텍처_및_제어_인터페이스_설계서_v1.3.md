@@ -2,6 +2,7 @@
 type: doc
 doc_date: 2026-07-24
 status: 현행
+project: "[[KAIST필드측위_허브]]"
 original_path: "C:\\Users\\ryan\\Desktop\\0. 개발 문서\\카이스트\\UGV_시스템_아키텍처_및_제어_인터페이스_설계서_v1.3.md"
 tags: [문서]
 ---

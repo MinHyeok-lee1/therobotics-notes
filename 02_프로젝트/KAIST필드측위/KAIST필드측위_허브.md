@@ -57,3 +57,13 @@ sort by due
 TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_프로젝트/KAIST필드측위/문서" WHERE type = "doc" AND status = "현행" SORT doc_date DESC
 ```
 - 관련: [[DP2026-0472]] 특허와 병행. 관련 문서: UWB 필드 측위 및 KAIST 협업 액션플랜, UGV_시스템_아키텍처_및_제어_인터페이스_설계서_v1.3, 애로기술(최경환)_농업용UGV_연구제안서_v4
+
+## 9. 노트 목록
+
+> Dataview(제8절)에 안 잡히는 노트·비교표까지 포함한 전체 목록입니다. (2026-10-30 정리)
+
+- [[KAIST 카메라 고정 구조물 사진]]
+- [[UGV_Architecture_Baseline_v1.3_compatible]]
+- [[UGV_시스템_아키텍처_및_제어_인터페이스_설계서_v1.3]]
+- [[UWB 필드 측위 및 KAIST 협업 액션플랜]]
+- [[애로기술(최경환)_농업용UGV_연구제안서_v4]]
