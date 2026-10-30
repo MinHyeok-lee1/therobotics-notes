@@ -9,6 +9,7 @@ end_date: 2026-11-10
 progress: 60
 notion_page_id: "4066575314bb81be93b7daaba294ed7b"
 created: 2026-10-27
+updated: 2026-10-30
 tags: [milestone, 일정확인]
 ---
 
