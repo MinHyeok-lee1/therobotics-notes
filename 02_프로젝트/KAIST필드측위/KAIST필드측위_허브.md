@@ -33,7 +33,7 @@ tags: []
 - 참고(구 기록): 올해 데이터 수집·내년 6~7월 시험 목표는 9/16 경영회의 기준이었으나, 현 프로세스 일정으로 재확정되지 않음.
 - 기체: Jetson 수령·카메라/Jetson 장착 완료(10/27). RealSense 프레임 간격 검증 결과 공유(10/29) 후 ROS2 경로로 전환 합의.
 
-`dataview
+``dataview
 TABLE status AS "상태", priority AS "우선순위", start_date AS "시작", end_date AS "종료", progress AS "진행률(%)"
 FROM "02_프로젝트/00_마일스톤" WHERE type = "milestone" AND project = "KAIST필드측위" SORT end_date ASC
 `
@@ -51,7 +51,7 @@ FROM "02_프로젝트/00_마일스톤" WHERE type = "milestone" AND project = "K
 - 제품 UWB 기준선 동결 유지. 연구 경로를 제품에 넣는 결정은 별도.
 
 ## 6. 관련 회의록
-`dataview
+``dataview
 TABLE WITHOUT ID
   file.link AS "회의록",
   created AS "일자",
@@ -62,21 +62,21 @@ SORT created DESC
 `
 
 ## 7. 할 일 (Tasks)
-`	asks
+```tasks
 not done
 (path includes {{query.file.folder}}) OR (description includes {{query.file.filenameWithoutExtension}})
 sort by due
-`
-- [ ] ROS2 RealSense Wrapper + rosbag2 구현·프레임/저장 안정성 검증 후 결과 공유 ? 담당: SW ?? 
-- [ ] KAIST(김지윤) — 초기 수집에 필요한 작물 환경 수준 회신 대기 ? 담당: 이민혁
-- [ ] 회신·테스트 결과 바탕으로 테스트 필드 장소·일정 대표와 확정 ? 담당: 이민혁/대표
+```
+- [ ] RealSense ROS2 Wrapper + rosbag2 구현·프레임/저장 안정성 검증 후 결과 공유 — 담당: SW
+- [ ] KAIST(김지윤) — 초기 수집에 필요한 작물 환경 수준 회신 대기 — 담당: 이민혁
+- [ ] 회신·테스트 결과 바탕으로 테스트 필드 장소·일정 대표와 확정 — 담당: 이민혁/대표
 - [ ] SSD 지원 여부 KAIST 회신 대기
 
 ## 8. 관련 문서 링크
-`dataview
+``dataview
 TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_프로젝트/KAIST필드측위/문서" WHERE type = "doc" AND status = "현행" SORT doc_date DESC
-`
-- 관련: [[DP2026-0472]] 특허와 병행. [[UWB 필드 측위 및 KAIST 협업 액션플랜]], [[UGV_시스템_아키텍처_및_제어_인터페이스_설계서_v1.3]], [[애로기술(최경환)_농업용UGV_연구제안서_v4]]
+```
+- 관련: [[DP2026-0472_추가설명_회신_총합본|DP2026-0472]] 특허와 병행. [[UWB 필드 측위 및 KAIST 협업 액션플랜]], [[UGV_시스템_아키텍처_및_제어_인터페이스_설계서_v1.3]], [[애로기술(최경환)_농업용UGV_연구제안서_v4]]
 - 최신 대외 회신 요지(2026-10-29 발송): ROS2 경로 합의, 농경지 일정은 테스트 후 구체화, 초기 내륙 필드 선호·작물 환경 문의, SSD 감사.
 
 ## 9. 노트 목록

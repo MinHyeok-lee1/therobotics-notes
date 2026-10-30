@@ -55,6 +55,10 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 ```
 - 재개 진입점: docs/UWB_SYSTEM_MASTER_GUIDE.md (사람), docs/AI_ENGINEERING_HANDOVER.md (AI).
 
+## 현재 상황 (2026-10-30)
+
+- 연결 마일스톤: [[UWB제품기준선 동결 유지]] (의도적 동결·필수 WP 없음).
+
 ## 9. 노트 목록
 
 > Dataview(제8절)에 안 잡히는 노트·비교표까지 포함한 전체 목록입니다. (2026-10-30 정리)
