@@ -5,8 +5,8 @@ project: "일본수출"
 status: In Progress
 priority: "High"
 start_date: 2026-07-01
-end_date: 2026-11-30
-progress: 0
+end_date: 2026-11-10
+progress: 60
 notion_page_id: "4066575314bb81be93b7daaba294ed7b"
 created: 2026-10-27
 tags: [milestone, 일정확인]
@@ -22,17 +22,19 @@ gantt
     dateFormat YYYY-MM-DD
     axisFormat %m/%d
     section 진행 단계
-    진행            :a1, 2026-07-01, 2026-11-30
-    마무리          :milestone, m1, 2026-11-30, 0d
+    진행            :a1, 2026-07-01, 2026-11-10
+    나고야 실증      :milestone, m1, 2026-11-10, 0d
 ```
 
 ## 목표와 완료 기준
 
-- 목표: 당초 8월 납기에서 지연된 JR 납품 완료 (진행률·종료일은 임시값)
-- 완료 기준(Definition of Done): JR 납품 완료
+- 목표: JR 실증·납품. **2026-11-10 나고야 실증** (배송 발송 완료, 2026-10-30)
+- 완료 기준(Definition of Done): 나고야 실증 수행 및 납품/실증 후속 정리
 
 ## 세부 체크리스트
 
+- [x] 실증용 기체 배송 발송 (나고야 11/10)
+- [ ] 2026-11-10 나고야 실증
 - [ ] 
 
 ## 산출물 / 관련 문서
