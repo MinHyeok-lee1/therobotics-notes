@@ -10,6 +10,7 @@ progress: 100
 created: 2026-10-30
 updated: 2026-10-30
 tags: [milestone, 동결]
+notion_page_id: "4096575314bb81748dcce2f00fbd9fdd"
 ---
 
 ## 일정 개요
