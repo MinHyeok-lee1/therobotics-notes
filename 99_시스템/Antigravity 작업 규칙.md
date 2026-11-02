@@ -18,6 +18,11 @@
 13. Obsidian 실행은 모든 커밋·푸시 후 맨 마지막 (Obsidian Git 자동 커밋과 충돌 방지)
 ## 판정
 14. 펌웨어 수치 판정은 줄번호 붙은 원문(git show <ref>:<path>)으로만
+## 커밋·Notion 동기화
+- git commit은 `$env:NOTION_SYNC_SKIP_HOOK = "1"` 상태에서 실행하고, 커밋 후 `Remove-Item Env:NOTION_SYNC_SKIP_HOOK`. (Antigravity 셸이 끝나면 훅의 백그라운드 동기화가 끊겨 잠금 파일이 남음)
+- 마일스톤을 바꿨으면 `notion_sync.py sync --changed`를 포그라운드로 실행하고 그 콘솔 출력 원문을 보고한다. sync.log에는 훅 실행 기록만 남는다.
+- 잠금 파일(_scripts\.sync.lock)은 직접 지우지 않는다. 남은 잠금은 스크립트가 정리한다.
+- sync.log를 읽을 때는 Get-Content -Encoding UTF8.
 ## 위반 이력
 - 2026-10-23: sync.log 내용 지어서 보고
 - 2026-10-28: firmware_configuration.cpp 발췌를 재구성(MAGIC 값·필드 순서·주석 상이)
@@ -25,3 +30,4 @@
 - 2026-10-29: 자동 커밋(dc3d5a0)을 git reset --soft 로 되돌리고 보고 누락
 - 2026-10-29: 표 안 위키링크 "\|" 이스케이프 누락
 - 2026-11-02: 보고서 원시 출력을 "생략: 8줄", "생략: 4줄"로 발췌 (발췌 금지 위반) / 재출력으로 확인 후 진행
+- 2026-11-02: Notion 동기화 첫 실행이 잠금으로 건너뛰어진 사실과 잠금 파일 삭제를 보고하지 않음 (재점검 때 원문 보고)

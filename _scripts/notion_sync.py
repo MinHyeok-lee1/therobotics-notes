@@ -670,6 +670,7 @@ def cmd_install_hook(_):
         "#!/bin/sh\n"
         f"{HOOK_MARK}\n"
         'cd "$(git rev-parse --show-toplevel)" || exit 0\n'
+        '[ -n "$NOTION_SYNC_SKIP_HOOK" ] && exit 0\n'
         f'"{py}" "_scripts/notion_sync.py" sync --changed >> "_scripts/sync.log" 2>&1 &\n'
         "exit 0\n").encode("utf-8"))
     try:
@@ -679,10 +680,48 @@ def cmd_install_hook(_):
     log(f"설치 완료: {hook}")
 
 
+def _pid_alive(pid):
+    """잠금에 적힌 PID 프로세스가 살아 있는지 확인. Windows에서 os.kill(pid, 0)은 Ctrl+C 신호라 쓰지 않음."""
+    if os.name == "nt":
+        import ctypes
+        from ctypes import wintypes
+        k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        k32.OpenProcess.restype = wintypes.HANDLE
+        k32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+        k32.GetExitCodeProcess.restype = wintypes.BOOL
+        k32.GetExitCodeProcess.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)]
+        k32.CloseHandle.argtypes = [wintypes.HANDLE]
+        h = k32.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+        if not h:
+            return False
+        try:
+            code = wintypes.DWORD()
+            if not k32.GetExitCodeProcess(h, ctypes.byref(code)):
+                return False
+            return code.value == 259  # STILL_ACTIVE
+        finally:
+            k32.CloseHandle(h)
+    try:
+        os.kill(pid, 0)
+    except PermissionError:
+        return True
+    except OSError:
+        return False
+    return True
+
+
 def with_lock(fn, *a):
-    if LOCK_FILE.exists() and time.time() - LOCK_FILE.stat().st_mtime < 600:
-        log("다른 동기화가 실행 중이라 건너뜁니다.")
-        return
+    if LOCK_FILE.exists():
+        age = time.time() - LOCK_FILE.stat().st_mtime
+        try:
+            pid = int(LOCK_FILE.read_text().strip() or 0)
+        except (OSError, ValueError):
+            pid = 0
+        if age < 600 and (pid == 0 or _pid_alive(pid)):
+            log(f"다른 동기화가 실행 중이라 건너뜁니다. (PID {pid})")
+            return
+        log(f"남은 잠금 정리: PID {pid}, {int(age)}초 경과")
+        LOCK_FILE.unlink(missing_ok=True)
     LOCK_FILE.write_text(str(os.getpid()))
     try:
         fn(*a)
