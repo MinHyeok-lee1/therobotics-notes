@@ -2,11 +2,11 @@
 type: milestone
 title: "KAIST 필드 테스트 준비 (테스트 환경·자동화)"
 project: "KAIST필드측위"
-status: Backlog
+status: In Progress
 priority: "High"
 start_date: 2026-11-02
 end_date: 2027-05-31
-progress: 5
+progress: 25
 notion_page_id: "4066575314bb81128044e546d9164381"
 created: 2026-10-27
 updated: 2026-11-03
@@ -44,8 +44,8 @@ gantt
 
 ## 세부 체크리스트
 
-- [ ] RealSense ROS2 Wrapper + rosbag2 구현
-- [ ] 테스트 환경에서 프레임 간격·저장 안정성 검증 및 KAIST 결과 공유
+- [x] RealSense ROS2 Wrapper + rosbag2 구현
+- [x] 테스트 환경에서 프레임 간격·저장 안정성 검증 및 KAIST 결과 공유 (2026-11-02 발송 완료)
 - [ ] **게이트: 김지윤 회신 대기** (오면 프로세스 시작)
 - [ ] KAIST — 초기 수집에 필요한 작물 환경 수준 회신
 - [ ] 테스트 필드 확보(초기 내륙 기존 필드 우선안 / 제주·실농지 확대는 이후)
@@ -58,8 +58,11 @@ gantt
 
 - [[KAIST필드측위_허브]]
 - 김지윤 회신 반영 메일(2026-10-29 발송) 요지: ROS2 경로, 일정은 테스트 후 구체화
+- [[RealSense_D455_KAIST_외부공유용_2026-11-02]]
+- [[RealSense_D455_ROS2_수집환경_검증현황_2026-11-02]]
+- [[UWB_STM32_Orin_연동작업_2026-11-03]]
 ## 감사(Audit) 로그
 
 | 일자 | 검토자 | 결과 | 메모 |
 | --- | --- | --- | --- |
-|  |  |  |  |
+| 2026-11-03 | 이민혁·Gemini | status In Progress 전환, progress 5→25 | ROS 2 수집 검증 문서 등록·메일 발송(11/02) 및 UWB_STM32 × Orin 원격 연동(11/03) 반영 |
