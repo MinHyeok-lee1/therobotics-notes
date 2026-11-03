@@ -13,3 +13,4 @@ __pycache__/
 00_수신함/문서/*
 !00_수신함/문서/.gitkeep
 _scripts/snapshot.md
+_scripts/download_sort.log
