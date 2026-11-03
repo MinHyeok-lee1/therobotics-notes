@@ -7,7 +7,7 @@ team:
   - HW
   - SW
 created: 2026-10-26
-updated: 2026-10-30
+updated: 2026-11-03
 tags: []
 ---
 
@@ -76,19 +76,24 @@ sort by due
 ``dataview
 TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_프로젝트/KAIST필드측위/문서" WHERE type = "doc" AND status = "현행" SORT doc_date DESC
 ```
+- [[RealSense_D455_KAIST_외부공유용_2026-11-02]]
+- [[RealSense_D455_ROS2_수집환경_검증현황_2026-11-02]]
+- [[UWB_STM32_Orin_연동작업_2026-11-03]]
 - 관련: [[DP2026-0472_추가설명_회신_총합본|DP2026-0472]] 특허와 병행. [[UWB 필드 측위 및 KAIST 협업 액션플랜]], [[UGV_시스템_아키텍처_및_제어_인터페이스_설계서_v1.3]], [[애로기술(최경환)_농업용UGV_연구제안서_v4]]
 - 최신 대외 회신 요지(2026-10-29 발송): ROS2 경로 합의, 농경지 일정은 테스트 후 구체화, 초기 내륙 필드 선호·작물 환경 문의, SSD 감사.
 
 ## 9. 노트 목록
 
-> Dataview(제8절)에 안 잡히는 노트·비교표까지 포함한 전체 목록입니다. (2026-10-30 정리)
+> Dataview(제8절)에 안 잡히는 노트·비교표까지 포함한 전체 목록입니다. (2026-11-03 정리)
 
 - [[KAIST 카메라 고정 구조물 사진]]
+- [[RealSense_D455_KAIST_외부공유용_2026-11-02]]
+- [[RealSense_D455_ROS2_수집환경_검증현황_2026-11-02]]
 - [[UGV_Architecture_Baseline_v1.3_compatible]]
 - [[UGV_시스템_아키텍처_및_제어_인터페이스_설계서_v1.3]]
 - [[UWB 필드 측위 및 KAIST 협업 액션플랜]]
+- [[UWB_STM32_Orin_연동작업_2026-11-03]]
 - [[애로기술(최경환)_농업용UGV_연구제안서_v4]]
-
 
 ## 게이트 (2026-10-30)
 
