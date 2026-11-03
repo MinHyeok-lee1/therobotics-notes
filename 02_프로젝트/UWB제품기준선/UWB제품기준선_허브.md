@@ -6,6 +6,7 @@ team:
   - HW
   - SW
 created: 2026-10-26
+updated: 2026-11-03
 tags: []
 ---
 
@@ -53,21 +54,24 @@ sort by due
 ```dataview
 TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_프로젝트/UWB제품기준선/문서" WHERE type = "doc" AND status = "현행" SORT doc_date DESC
 ```
-- 재개 진입점: docs/UWB_SYSTEM_MASTER_GUIDE.md (사람), docs/AI_ENGINEERING_HANDOVER.md (AI).
+- 재개 진입점: [[UWB_SYSTEM_MASTER_GUIDE]] (사람), [[AI_ENGINEERING_HANDOVER]] (AI).
 
-## 현재 상황 (2026-10-30)
+## 현재 상황 (2026-11-03)
 
 - 연결 마일스톤: [[UWB제품기준선 동결 유지]] (의도적 동결·필수 WP 없음).
+- 2026-11-03: 로컬 UWB_STM32(커밋 4a7cacd) 마스터 가이드 및 AI 핸드오버 최종본 볼트 등록 완료.
 
 ## 9. 노트 목록
 
-> Dataview(제8절)에 안 잡히는 노트·비교표까지 포함한 전체 목록입니다. (2026-10-30 정리)
+> Dataview(제8절)에 안 잡히는 노트·비교표까지 포함한 전체 목록입니다. (2026-11-03 정리)
 
+- [[AI_ENGINEERING_HANDOVER]]
 - [[CH9 최종 통합 조사 보고서 (2026-07-15)]]
 - [[CH9_통신실패_조사보고서]]
 - [[Harness_Engineering_Automation_Report]]
 - [[UWB_PROJECT_SESSION_HANDOFF_v1.0.0]]
 - [[UWB_STM32 문서 사용 및 작업 재개 가이드]]
 - [[UWB_STM32_프로젝트_총정리_및_인수인계_보고서]]
+- [[UWB_SYSTEM_MASTER_GUIDE]]
 - [[코드_UWB_고도화_로드맵]]
 - [[코드_UWB_프로젝트_종합정리_및_다음계획]]
