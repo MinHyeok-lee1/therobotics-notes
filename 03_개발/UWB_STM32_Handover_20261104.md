@@ -1,7 +1,18 @@
 ---
-tags: [UWB, STM32, handover, 2026-11-04]
+type: doc
+title: "UWB_STM32_Handover_20261104"
+date: 2026-11-04
+status: 참고
 project: UWB_STM32
+tags: [UWB, STM32, handover, 2026-11-04, 인수인계]
+related:
+  - "[[UWB_STM32_인수인계_20261104]]"
+  - "[[UWB제품기준선_허브]]"
+  - "[[AI_ENGINEERING_HANDOVER]]"
+  - "[[UWB_SYSTEM_MASTER_GUIDE]]"
 ---
+
+> **문서 역할**: 본 파일은 2026-11-04 UWB_STM32 인수인계 **원문(상세)**. 관제용 축약·보존본은 [[UWB_STM32_인수인계_20261104]](`99_시스템/AI관제/`). 출하 기준선(`v1.0.2-shipping-build-stabilization` → `e49567af`)과 연구 경로(`codex/pdoa-calibration-impl`, 지시 R `052857fb`, Product main tip `ff5e3da`)는 분리 해석한다.
 
 # [실행 상태 스탬프 — UWB 에이전트 2026-11-04 18:10 KST]
 

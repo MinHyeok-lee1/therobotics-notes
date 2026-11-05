@@ -55,6 +55,7 @@ sort by due
 TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_프로젝트/UWB제품기준선/문서" WHERE type = "doc" AND status = "현행" SORT doc_date DESC
 ```
 - 재개 진입점: [[UWB_SYSTEM_MASTER_GUIDE]] (사람), [[AI_ENGINEERING_HANDOVER]] (AI).
+- 2026-11-04 인수인계: [[UWB_STM32_Handover_20261104]] (원문) · [[UWB_STM32_인수인계_20261104]] (관제 축약).
 
 ## 현재 상황 (2026-11-05 정정)
 
@@ -81,7 +82,7 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 
 ### 4. 볼트 문서 연결
 - 2026-11-03: 루트 `4a7cacd` 기준 [[UWB_SYSTEM_MASTER_GUIDE]]·[[AI_ENGINEERING_HANDOVER]] 볼트 등록 (문서 동기화. 빌드 tip ≠ `4a7cacd`).
-- 11/04 Handover 원문(미커밋·배치 P1): `03_개발/UWB_STM32_Handover_20261104.md` — 출하 SHA 보존 원칙 재확인용 참고.
+- 2026-11-04 Handover: 원문 [[UWB_STM32_Handover_20261104]](`03_개발/`) · 관제 축약 [[UWB_STM32_인수인계_20261104]](`99_시스템/AI관제/`). 출하 SHA 보존·연구 경로(`052857fb` @ `codex/pdoa-calibration-impl`) 분리 기록.
 
 
 ## 9. 노트 목록
@@ -96,5 +97,6 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - [[UWB_STM32 문서 사용 및 작업 재개 가이드]]
 - [[UWB_STM32_프로젝트_총정리_및_인수인계_보고서]]
 - [[UWB_SYSTEM_MASTER_GUIDE]]
+- [[UWB_STM32_Handover_20261104]]
 - [[코드_UWB_고도화_로드맵]]
 - [[코드_UWB_프로젝트_종합정리_및_다음계획]]
