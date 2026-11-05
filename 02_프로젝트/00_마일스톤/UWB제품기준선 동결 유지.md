@@ -2,13 +2,13 @@
 type: milestone
 title: "UWB제품기준선 동결 유지"
 project: "UWB제품기준선"
-status: Backlog
+status: Done
 priority: "Low"
 start_date: 2026-10-12
 end_date: 2026-12-31
 progress: 100
 created: 2026-10-30
-updated: 2026-10-30
+updated: 2026-11-05
 tags: [milestone, 동결]
 notion_page_id: "4096575314bb81748dcce2f00fbd9fdd"
 ---
@@ -29,7 +29,7 @@ gantt
 ## 목표와 완료 기준
 
 - 목표: 출하 기준선(CH9 5 Hz, v1.0.2-shipping…)을 동결 상태로 유지하고, 재개 진입점만 명확히 둔다.
-- 완료 기준: 동결 유지(재개 시 본 마일스톤을 In Progress로 전환하고 과제 분리).
+- 완료 기준: 출하 기준선 동결 유지 목표·동결 체크리스트 완료. (연구/PDoA/유지보수 신규는 본 마일스톤 완료 범위 아님. 재개 판단 체크는 미완료로 유지.)
 
 ## 세부 체크리스트
 
