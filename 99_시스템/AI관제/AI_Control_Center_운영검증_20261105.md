@@ -4,7 +4,7 @@ status: 진행
 team:
   - 공통
 created: 2026-11-05
-updated: 2026-11-05T13:30:00+09:00
+updated: 2026-11-05T17:24:00+09:00
 tags:
   - 시스템/AI관제
   - 운영검증
@@ -16,8 +16,8 @@ tags:
 > - **검증 일시**: `2026-11-05T09:05:00+09:00`
 > - **대상 저장소**: `C:\Users\ryan\dev\ai-control-center`
 > - **동결 기준선 태그**: `v2.6.0-phase2f` (커밋 `c65227d`)
-> - **현재 작업 브랜치**: `master` (HEAD `8ab6994`, Working Tree `CLEAN`) — 동결 태그 대상은 계속 `c65227d`
-> - **P0 재조회**: 2026-11-05 13:30 KST. Soak 프로세스 생존·목표 17:05:30 이전 → 판정 **`NOT_VERIFIED` 유지**
+> - **현재 작업 브랜치**: `master` (마지막 확인 HEAD `fbf3919`; 동결 태그 대상은 계속 `c65227d`). Working Tree에 Phase 2G 미커밋 Dirty 관측(본 Soak 판정과 별개).
+> - **P0 재조회**: 2026-11-05 17:24 KST. Soak 최종 JSON 확인 → 판정 **`VERIFIED`**. Exit Code JSON 필드 없음 → **[미확인]**.
 > - **전제 조건**: 신규 기능 개발 일체 금지, Phase 3 미착수, 외부 프로젝트/Git 임의 수정 금지
 
 ---
@@ -32,7 +32,7 @@ tags:
 | **Git 실제 변경 감지** | 8개 감시 대상 외부 저장소 | **`NOT_OBSERVED`** | 밤 사이 실제 외부 커밋 발생 없음, 모의 커밋 미투입 원칙 준수 |
 | **STATUS.md 감지** | `KAIST/STATUS.md`, `봇박스/STATUS.md` | **`NOT_OBSERVED`** | 밤 사이 실제 파일 수정 없음, 모의 수정 미투입 원칙 준수 |
 | **Ibo 인계 상태** | Grokbot/Ibo 총괄 관제 연계 | **`VERIFIED`** | 개발본부장 사용자 확인 기반 `COMPLETED` 정합성 확립 |
-| **8시간 연속 시험** | `scripts/run_soak_test.py` | **`IN_PROGRESS`**<br>(판정: **`NOT_VERIFIED`**) | 2026-11-05 09:05:30 계측 시작 (목표 17:05:30), 실측 완료 전 미검증 유지 |
+| **8시간 연속 시험** | `scripts/run_soak_test.py` | **`VERIFIED`** | 최종 JSON `soak_test_report_20261105_090530.json`: 09:05:30.96~17:05:39.70 KST, probes 959/959, 가용률 100.0%, 실패 0. commit `fbf3919`. Exit Code **[미확인]** |
 
 ---
 
@@ -68,18 +68,19 @@ tags:
 - **정정 내용**: 직전 보고서의 `PENDING_DELIVERY` 표기를 개발본부장의 사전 승인 사실에 의거하여 **`COMPLETED` (완료)**로 일치 정정.
 - **근거**: Antigravity와 Grokbot 간 직접 소켓 통신 API는 부재하나, 개발본부장의 확인 및 세션 공유를 통해 인계서([[Ibo_인계문서]]) 내용이 정상 수신되었음을 공식 인정함.
 
-### 5) 8시간 연속 무중단 안정성 시험 (`IN_PROGRESS` / `NOT_VERIFIED`)
-- **실행 상태**: **`IN_PROGRESS` (정상 가동 중 — 중단 또는 재시작 없음)**
-- **프로세스 정보**: PID `17884` / `27260` (`python.exe scripts\run_soak_test.py --backend-url http://127.0.0.1:8765 --duration-hours 8.0 --interval-seconds 30.0`)
-- **시작 시각**: `2026-11-05T09:05:30+09:00`
-- **목표 종료 시각**: `2026-11-05T17:05:30+09:00` (총 8.0시간, 30초 간격 960회 프로브)
-- **최근 실측 샘플 (41회차, 09:25:32)**:
-  - `Health API`: HTTP 200 (응답 지연 `13.2ms`)
-  - `Overview API`: HTTP 200 (응답 지연 `15.7ms`)
-  - `Collector Health`: `H=4, D=0, E=0, OFFLINE=0` (4종 전원 HEALTHY 유지)
-- **실측 로그 위치**: `C:\Users\ryan\.gemini\antigravity\brain\6349a1b7-d3b6-4b3a-9e38-650b6d33c58c\.system_generated\tasks\task-3341.log`
-- **최종 판정**: 실측 완료 전까지 공식 상태는 **`NOT_VERIFIED`**로 엄격 유지.
-- **시험 도구의 측정 한계**: 본 시험은 API 가용성, 지연 시간, 수집기 헬스 상태, 메모리 누수, WAL 팽창을 계측하며, 실제 Git 커밋이나 STATUS.md 파일 변경 감지 여부는 계측 대상이 아님.
+### 5) 8시간 연속 무중단 안정성 시험 (`VERIFIED`)
+- **실행 상태**: 종료 완료 (최종 보고서 생성됨).
+- **최종 보고서**: `C:\Users\ryan\dev\ai-control-center\docs\soak_test_results\soak_test_report_20261105_090530.json`
+- **보고 commit**: `fbf3919` (`docs: complete 8-hour continuous soak test with 100% availability`)
+- **JSON 핵심 필드**(2026-11-05 17:24 KST 재확인):
+  - `test_name`=`8h_collector_soak_test`
+  - `started_at`=`2026-11-05T09:05:30.960643+09:00`
+  - `ended_at`=`2026-11-05T17:05:39.707028+09:00`
+  - `planned_duration_hours`=8.0 · `actual_duration_seconds`=28808.75
+  - `total_probes`=959 · `successful_probes`=959 · `availability_rate_pct`=100.0 · 실패 0
+  - Exit Code: JSON 상위 필드 없음 → **[미확인]**
+- **UX 개선(별개 사실)**: commit `8a25981` 완료. 본 Soak 판정과 분리 기록.
+- **1단계 통합 지시·보고**: 진행 중/미검증 — 본 표에서 IMPLEMENTED/VERIFIED로 올리지 않음.
 
 ### 6) KPI 수치 차이 원인 정밀 분석 (`정상 확인 / 보고서 기재 오기 정정`)
 이전 대시보드 표시값(활성 8, 진행 4, 승인대기 5, 차단 5)과 직전 보고서 텍스트(활성 10, 진행 0, 승인대기 5, 차단 5) 간의 차이를 정밀 추적한 결과는 다음과 같습니다:
@@ -97,7 +98,7 @@ tags:
    - 소스 코드 수정이나 DB 변경은 전혀 불필요합니다.
 
 ### 7) 남은 위험 및 제한사항
-1. **8시간 시험 실측 미완료**: 17:05:30까지 무중단 시험이 완료되고 최종 보고서가 정상 생성되기 전까지는 장시간 안정성을 완료(`VERIFIED`)로 간주하지 않습니다.
+1. **8시간 시험**: 최종 JSON 확인으로 **`VERIFIED`**. Exit Code는 JSON 미기재로 **[미확인]** 유지.
 2. **실제 변경 감지 미관측**: 개발 작업이 없는 동안의 무변경 안정성은 입증되었으나, 실제 외부 Git 커밋 및 STATUS.md 수정 시의 End-to-End 수집 경로는 개발 작업 발생 시 추가 관측이 필요합니다.
 3. **Phase 3 사전 착수 금지**: 개발본부장의 명시적 지시가 있을 때까지 변경 영향도 분석 기능 개발은 일체 착수하지 않습니다.
 

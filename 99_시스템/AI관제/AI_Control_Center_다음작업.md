@@ -4,7 +4,7 @@ status: 진행
 team:
   - 공통
 created: 2026-11-04
-updated: 2026-11-04T18:25:00+09:00
+updated: 2026-11-05T17:24:00+09:00
 tags:
   - 시스템/AI관제
   - 다음작업
@@ -24,7 +24,9 @@ tags:
 | **완료** | Phase 2F 전면 개선 및 실동작 경로 E2E 검증 | **`VERIFIED`** | 커밋 `c65227d` (`88b8bcb`), 전체 70개 테스트 통과 |
 | **완료** | Phase 2F 최종 기준선 동결 (`v2.6.0-phase2f`) | **`LOCAL_TAGGED`** | 2026-11-04 로컬 태그 생성(`c65227d`). 원격 push 보류 |
 | **완료** | Ibo (Grokbot 총괄) 정보 인계 | **`COMPLETED`** | 2026-11-04 Ibo 수령·실측 검증·승인 반영 ([[Ibo_인계문서]]) |
-| **미검증** | 8시간 연속 무중단 실측 시험 (Soak Test) | **`NOT_VERIFIED`** (`IN_PROGRESS`) | 2026-11-05 09:05:30 시작·목표 17:05:30. 13:30 재조회 시 프로세스 생존. 완료 전 통과 단정 금지. 동결=`c65227d`, HEAD=`8ab6994` |
+| **완료** | 사용자 중심 UX 개선 (검토 모달·명시 보고 분리) | **`COMPLETED`** | commit `8a25981` (2026-11-05). 회귀 69 passed는 CC 문서 기록 기준(재실행 안 함) |
+| **완료** | 8시간 연속 무중단 실측 시험 (Soak Test) | **`VERIFIED`** | JSON `soak_test_report_20261105_090530.json`: 959/959, 100.0%, 09:05:30~17:05:39 KST. commit `fbf3919`. Exit Code **[미확인]**. 동결=`c65227d`, 확인 HEAD=`fbf3919` |
+| **진행 중** | 1단계 통합 지시·보고 (Phase 2G 작업트리 관측) | **`IN_PROGRESS` / 미검증** | 미커밋 파일 관측만. **IMPLEMENTED/VERIFIED 금지** |
 | **미착수** | Phase 3: 변경 영향도 분석 및 AI 연계 | **`UNSTARTED`** | 개발본부장 별도 승인 전 사전 착수 엄격 금지 |
 
 ---
@@ -41,19 +43,18 @@ tags:
 
 ---
 
-## 3. 미검증 및 장기 관제 시험 계획 (`NOT_VERIFIED`)
+## 3. 검증 완료·진행 중 구분
 
-### 8시간 무중단 관제 실측 시험 (Soak Test)
-- **현황**:
-  - `scripts/run_soak_test.py` 스크립트 작성 완료.
-  - 8대 수집 장애 주입/복구 단위 테스트 통과 완료.
-  - 실제 개발본부 야간 운영 또는 8시간 연속 실측은 미수행.
-- **수행 계획**:
-  - 야간 또는 장시간 세션 가동 시 `python scripts/run_soak_test.py --duration-hours 8` 실행.
-  - 메모리 릭(FastAPI/Uvicorn), SQLite WAL 체크포인트 비대화 여부, Windows 절전 복귀 시 타이머 오차 실측.
-  - 실측 완료 후 `NOT_VERIFIED` $\rightarrow$ `VERIFIED` 상태로 전이.
+### 8시간 무중단 관제 실측 시험 (Soak Test) — **`VERIFIED`**
+- 최종 JSON: `docs/soak_test_results/soak_test_report_20261105_090530.json`
+- 기간: 2026-11-05 09:05:30.960643+09:00 ~ 17:05:39.707028+09:00 · probes 959/959 · 가용률 100.0% · 실패 0
+- 보고 commit: `fbf3919`. Exit Code: JSON 미기재 → **[미확인]**
 
----
+### UX 개선 — **완료** (Soak과 별개)
+- commit `8a25981` · 문서화 `dbff8a2`
+
+### 1단계 통합 지시·보고 — **진행 중 / 미검증**
+- CC working tree Dirty 관측(`test_phase2g_instructions_reports.py` 등). IMPLEMENTED/VERIFIED로 기록하지 않음.
 
 ## 4. 향후 로드맵 (Phase 3: 변경 영향도 분석 — 미착수)
 

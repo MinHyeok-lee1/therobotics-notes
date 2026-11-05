@@ -4,7 +4,7 @@ status: 완료
 team:
   - 공통
 created: 2026-11-04
-updated: 2026-11-04T18:05:00+09:00
+updated: 2026-11-05T17:24:00+09:00
 tags:
   - 시스템/AI관제
   - 개발이력
@@ -121,5 +121,8 @@ tags:
     6. 일반 IN_PROGRESS: Action Required 전면 배제
   - **장애 복구 시나리오 검증**: 8대 수집 장애 주입/복구 자동화 테스트 100% 통과 (`e786a93`).
 - **최종 기준 커밋**: `c65227d` (검증 커밋: `88b8bcb`, `test_phase2f_e2e_verification.py` 포함 전체 70개 테스트 통과).
-- **동결 상태**: `v2.6.0-phase2f` 로컬 Annotated Tag 생성 완료(대상 `c65227d`, push 보류). 이후 docs HEAD `8ab6994`.
-- **Soak Test**: 실측 `IN_PROGRESS`/`NOT_VERIFIED` (완료 전 `VERIFIED` 금지).
+- **동결 상태**: `v2.6.0-phase2f` 로컬 Annotated Tag 생성 완료(대상 `c65227d`, push 보류).
+- **동결 이후 완료(별개 사실)**:
+  - UX 개선 `8a25981` (검토 모달·명시 보고 분리). CC 문서 기준 회귀 69 passed(재실행 안 함).
+  - Soak Test **`VERIFIED`**: JSON `soak_test_report_20261105_090530.json` — 09:05:30~17:05:39 KST, 959/959, 가용률 100.0%, 실패 0. 보고 commit `fbf3919`. Exit Code **[미확인]**.
+- **진행 중(미검증)**: 1단계 통합 지시·보고(Phase 2G 작업트리 관측) — IMPLEMENTED/VERIFIED 금지. 확인 HEAD `fbf3919`.

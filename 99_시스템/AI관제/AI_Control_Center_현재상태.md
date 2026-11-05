@@ -3,11 +3,11 @@ type: note
 status: 진행
 doc_role: ssot
 ssot_registry: "[[문서관리_SSOT]]"
-last_checked: 2026-11-05T14:36:00+09:00
+last_checked: 2026-11-05T17:24:00+09:00
 team:
   - 공통
 created: 2026-11-04
-updated: 2026-11-05T14:36:00+09:00
+updated: 2026-11-05T17:24:00+09:00
 tags:
   - 시스템/AI관제
 ---
@@ -16,14 +16,14 @@ tags:
 
 > [!IMPORTANT] 기준선 및 동결 관리 (항목 분리 표기)
 > - **기준 Git 저장소**: `C:\Users\ryan\dev\ai-control-center` (읽기 전용 조회)
-> - **최신 기능 커밋(확인 시점)**: `3f9de3c` (feat(ui) 사용자 중심 대시보드 개편, 2026-11-05 14:25 KST)
-> - **Git 동결 태그**: `v2.6.0-phase2f` (로컬 Annotated, push 보류) · 이전 보존: `v2.2.1-phase2a-frozen`(`c17a093`), `v2.3.0-phase2b`(`69e5432`), `v2.4.0-phase2d`(`3f84632`), `v2.5.0-phase2e`(`f6f6ee0`)
+> - **Git 동결 태그**: `v2.6.0-phase2f` (로컬 Annotated, push 보류) · 이전 보존: `v2.2.1-phase2a-frozen`, `v2.3.0-phase2b`, `v2.4.0-phase2d`, `v2.5.0-phase2e`
 > - **동결 태그 대상 Commit**: `c65227d` (`git rev-parse v2.6.0-phase2f^{commit}`, 2026-11-04 18:06 KST)
-> - **마지막 확인 HEAD**: `d9ff54f` (`master`, Working Tree `CLEAN`, `git describe` = `v2.6.0-phase2f-5-gd9ff54f`) — `docs: document user-centric dashboard redesign in task board and walkthrough` (2026-11-05 14:26 KST). 직전 `3f9de3c` feat(ui) 대시보드 개편. **이 HEAD는 확인 시점 값이며 현재 HEAD로 단정하지 않는다.**
-> - **마지막 확인 시각**: `2026-11-05T14:36:00+09:00` (KST, MD봇 Git·프로세스 재조회)
-> - **실행 중인 검증**: 8시간 Soak Test `IN_PROGRESS` — 시작 `2026-11-05T09:05:30+09:00`, 목표 종료 `17:05:30 KST`, 14:36 KST 기준 `run_soak_test.py` 프로세스 생존(PID 17884·27260·래퍼 29244)
-> - **검증 완료 결과**: 자동화 테스트 70 passed(기록 기준, 이번에 재실행 안 함) · Soak **`NOT_VERIFIED`** (금일 최종 실측 보고서 미확인)
-> - **현재 개발 Phase**: Phase 2F 완료·로컬 동결. 동결 이후 HEAD는 docs·UI 커밋 5개 진행(HEAD ≠ 동결 커밋).
+> - **마지막 확인 HEAD**: `fbf3919` (`master`, `git describe` = `v2.6.0-phase2f-8-gfbf3919`) — `docs: complete 8-hour continuous soak test with 100% availability` (2026-11-05 17:06 KST). **확인 시점 값이며 이후 변할 수 있음.** Working Tree는 동결 이후 UI/docs 커밋 위에 **미커밋 Phase 2G 변경 Dirty** 관측(완료 작업과 구분).
+> - **마지막 확인 시각**: `2026-11-05T17:24:00+09:00` (KST, MD봇 Git·Soak JSON 재조회)
+> - **(a) UX 개선 완료** (별개 사실): commit `8a25981` (2026-11-05 14:41 KST). CC 문서 기록 기준 회귀 69 passed(단위/통합; 본 문서화 재실행 안 함).
+> - **(b) 검증 완료 결과 — Soak**: 최종 JSON `docs/soak_test_results/soak_test_report_20261105_090530.json` 확인 → **`VERIFIED`**. `started_at` 09:05:30.960643+09:00 ~ `ended_at` 17:05:39.707028+09:00, `total_probes`=959, `successful_probes`=959, `availability_rate_pct`=100.0, 실패 0. Exit Code JSON 필드 없음 → **[미확인]**. 보고 commit `fbf3919`.
+> - **실행 중인 검증**: Soak 실측은 종료. **1단계 통합 지시·보고(Phase 2G 추정 작업트리)는 진행 중 / 미검증** — IMPLEMENTED·VERIFIED로 기록하지 않음.
+> - **현재 개발 Phase**: Phase 2F 로컬 동결 유지. 동결 이후 완료: UX(`8a25981`)·Soak 보고(`fbf3919`). 신규 개발(통합 지시·보고)은 별도 진행 중.
 
 ---
 
@@ -72,26 +72,24 @@ AI Development Control Center는 복수의 AI(Codex, Grokbot/Ibo, Antigravity)�
   - 트랜잭션 동시성: `WAL` 모드, `isolation_level="IMMEDIATE"`, `busy_timeout=15000ms`, `RLock` 이중 보호
   - 외래키 정합성: `PRAGMA foreign_key_check` 결과 **0건 오류**
   - 활동 이벤트: 총 **76건** 원본 데이터 무결 보존
-- **자동화 테스트 현황**: **총 70개 전원 통과** (`70 passed, 1 warning in 54.08s`)
-  - 단위 및 통합 테스트: 69개 전원 합격
-  - Chrome 브라우저 Playwright E2E: 1개 실구동 합격
+- **자동화 테스트 현황**(문서 기록 기준, 본 확인에서 재실행 안 함): Phase 2F 동결 시점 **70** passed(단위/통합 69 + E2E 1). UX 검증 시점 CC 문서 기록 **69** 단위/통합 통과(+ E2E 별도).
 
 ---
 
 ## 4. 미검증 및 주의 사항
 
-1. **8시간 장시간 운영 시험 (Soak Test)**: **`NOT_VERIFIED` (유지)** · 실행 상태 **`IN_PROGRESS`**
-   - 실측 시작: `2026-11-05T09:05:30+09:00`, 목표 종료: `2026-11-05T17:05:30+09:00` ([[AI_Control_Center_운영검증_20261105]]).
-   - 2026-11-05 14:36 KST 재조회: `run_soak_test.py` 프로세스 생존 관측(PID 17884·27260). `docs/soak_test_results/`에는 11-04 night 로그만 있고 11-05 최종 보고서 없음. **완료·통과로 단정하지 않음.**
-   - HEAD `8ab6994`에 soak 관련 docs 기록이 있어도, 최종 8시간 실측 완료 근거 없이 `VERIFIED`로 올리지 않는다.
-2. **Phase 3(변경 영향도 분석)**: **`미착수 (UNSTARTED)`**
+1. **8시간 장시간 운영 시험 (Soak Test)**: **`VERIFIED`** (2026-11-05 17:24 KST JSON 재확인)
+   - 기간: `2026-11-05T09:05:30.960643+09:00` ~ `2026-11-05T17:05:39.707028+09:00`
+   - 결과: probes 959/959 성공, 가용률 100.0%, 실패 0. 보고서 `docs/soak_test_results/soak_test_report_20261105_090530.json`, commit `fbf3919`.
+   - Exit Code: JSON 필드 없음 → **[미확인]**.
+2. **UX 개선 (`8a25981`)**: 완료(별개 사실). 회귀 69 passed는 CC 문서 기록 기준(본 문서화 재실행 안 함).
+3. **1단계 통합 지시·보고**: **진행 중 / 미검증** — IMPLEMENTED·VERIFIED 금지. CC working tree에 `test_phase2g_instructions_reports.py` 등 미커밋 관측.
+4. **Phase 3(변경 영향도 분석)**: **`미착수 (UNSTARTED)`**
    - 개발본부장의 명시적 사전 승인 없이 Phase 3 관련 기능 개발은 일체 착수하지 않습니다.
-
----
 
 ## 5. 다음 작업 및 권고
 
-1. **Phase 2F 최종 기준선 동결 완료**: `v2.6.0-phase2f` Annotated Tag 생성 완료 (대상 커밋: `c65227d`, Git Push 보류). 동결 이후 HEAD는 `8ab6994`(docs).
+1. **Phase 2F 최종 기준선 동결 완료**: `v2.6.0-phase2f` Annotated Tag 생성 완료 (대상 커밋: `c65227d`, Git Push 보류). 동결 이후 확인 HEAD `fbf3919`(Soak 보고 docs). UX `8a25981`·Soak `fbf3919`는 동결 이후 완료 작업.
 2. **운영 검증 단계 착수**: 신규 기능 개발 없이 실사용 환경 관제 점검 및 수집기 동작 상태 유지.
 3. **Ibo(Grokbot 총괄) 인계 완료**: 사용자 확인 기반 `COMPLETED` 상태 확정 ([[Ibo_인계문서]]).
 4. 관련 문서: [[AI_Control_Center_개발이력]], [[AI_Control_Center_운영가이드]], [[AI_Control_Center_다음작업]].
