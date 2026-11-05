@@ -6,7 +6,7 @@ team:
   - HW
   - SW
 created: 2026-10-26
-updated: 2026-11-03
+updated: 2026-11-05
 tags: []
 ---
 
@@ -56,10 +56,33 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 ```
 - 재개 진입점: [[UWB_SYSTEM_MASTER_GUIDE]] (사람), [[AI_ENGINEERING_HANDOVER]] (AI).
 
-## 현재 상황 (2026-11-03)
+## 현재 상황 (2026-11-05 정정)
 
-- 연결 마일스톤: [[UWB제품기준선 동결 유지]] (의도적 동결·필수 WP 없음).
-- 2026-11-03: 로컬 UWB_STM32(커밋 4a7cacd) 마스터 가이드 및 AI 핸드오버 최종본 볼트 등록 완료.
+- 연결 마일스톤: [[UWB제품기준선 동결 유지]] (의도적 동결·필수 WP 없음). Formal Shipping 기준선은 아래 1항이며, 연구 커밋으로 해석·변경하지 않는다.
+
+### 1. 출하 기준선 (Formal Shipping · 불변)
+- Git 태그: `v1.0.2-shipping-build-stabilization` (저장소 `02_stm32-dw3000-g474re`)
+- 태그 대상 커밋: `e49567af815828538b7d748a85ac608f0041fba2` (`docs: update task board for Phase J clean provenance delivery rebuild`, 2026-10-02)
+- 산출물: `delivery/firmware_product_ch9.bin`
+- 문서 기준 바이트·SHA-256: [[AI_ENGINEERING_HANDOVER]] 기재값 (58,160 B / `615EEC2487330845A293BAAB1A435BC91434361B0F7265AC12AFE434E1505980`). 본 허브 수정으로 태그·바이너리를 변경하지 않음.
+- 검증: 출하 기준선 **동결 유지**. 아래 연구 경로와 독립.
+
+### 2. 현재 Product 개발 기준선 (`02` main)
+- HEAD: `ff5e3da` — `feat: 연구용 RAM XTAL trim 비교와 상대 클럭 원시값 기록 추가` (2026-11-03 09:04 KST)
+- `git describe`: `v1.0.2-shipping-build-stabilization-48-gff5e3da` (출하 태그 이후 main 위 커밋 존재)
+- 의미: Product 저장소 **현재 개발 tip**. 출하 태그 교체가 아님. 출하 승인·Shipping Gate 변경 아님.
+
+### 3. 연구 커밋 (출하 기준선과 독립 · main 미병합 포함)
+| 구분 | 커밋 | 위치 | 관측 사실 (메시지·ancestry만) | 검증 |
+|---|---|---|---|---|
+| 루트 문서 저장소 | `4a7cacd` | `UWB_STM32` 루트 `main` HEAD | `docs: correct frozen baseline status and unsupported figures` (2026-10-20). 마스터 가이드·핸드오버 문서 커밋. **펌웨어 빌드 커밋 아님** | 문서 등록 근거로만 사용 |
+| Product main 연구 | `0b09938` (11-02), `1e81aa5` (11-02), `ff5e3da` (11-03) | `02` `main` | PDoA 재생/필터·부팅 configure 계측·RAM XTAL trim 연구 커밋 | 성능 수치 미기재. 출하 불변 |
+| PDoA 연구 브랜치 | `052857fb` → `2f7365c` → `4cd6af7` | `02` 브랜치 `codex/pdoa-calibration-impl` (**main 조상 아님**, `merge-base --is-ancestor` 실패 확인) | ADC warning 플래그(default-off)·재개 검증 기록·세션 S 측면 명령 실패/복구 기록 | **진행/연구**. 출하 기준선 변경으로 해석 금지 |
+
+### 4. 볼트 문서 연결
+- 2026-11-03: 루트 `4a7cacd` 기준 [[UWB_SYSTEM_MASTER_GUIDE]]·[[AI_ENGINEERING_HANDOVER]] 볼트 등록 (문서 동기화. 빌드 tip ≠ `4a7cacd`).
+- 11/04 Handover 원문(미커밋·배치 P1): `03_개발/UWB_STM32_Handover_20261104.md` — 출하 SHA 보존 원칙 재확인용 참고.
+
 
 ## 9. 노트 목록
 
