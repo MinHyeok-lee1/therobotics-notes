@@ -3,6 +3,8 @@ type: doc
 title: "UWB_STM32_Handover_20261104"
 date: 2026-11-04
 status: 참고
+doc_role: ssot
+ssot_registry: "[[문서관리_SSOT]]"
 project: UWB_STM32
 tags: [UWB, STM32, handover, 2026-11-04, 인수인계]
 related:

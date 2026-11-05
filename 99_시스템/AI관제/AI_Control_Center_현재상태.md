@@ -1,24 +1,29 @@
 ---
 type: note
 status: 진행
+doc_role: ssot
+ssot_registry: "[[문서관리_SSOT]]"
+last_checked: 2026-11-05T14:36:00+09:00
 team:
   - 공통
 created: 2026-11-04
-updated: 2026-11-05T13:30:00+09:00
+updated: 2026-11-05T14:36:00+09:00
 tags:
   - 시스템/AI관제
 ---
 
 # AI Development Control Center — 시스템 현재 상태 보고서
 
-> [!IMPORTANT] 기준선 및 동결 관리
-> - **동기화 시각**: `2026-11-05T13:30:00+09:00` (P0 문서 정합 · Git 재조회)
-> - **기준 Git 저장소**: `C:\Users\ryan\dev\ai-control-center`
-> - **현재 Git HEAD**: `8ab6994` (`master` branch, Working Tree `CLEAN`) — `docs: record Step 2F-10 soak test survival, KPI consistency, and scheduler automation`
-> - **Phase 2F 동결 태그 대상 커밋**: `c65227d` (`v2.6.0-phase2f`, 2026-11-04 18:06 KST). HEAD ≠ 동결 커밋(동결 이후 docs 커밋).
-> - **최신 기능 커밋**: `88b8bcb` (`feat(collector): persist parent event id in status_md collection and refine action required criteria`)
-> - **현재 개발 Phase**: **Phase 2F 전면 개선 완료 · `v2.6.0-phase2f` 로컬 동결 (push 보류)**
-> - **동결 상태**: `v2.2.1-phase2a-frozen` (`c17a093`), `v2.3.0-phase2b` (`69e5432`), `v2.4.0-phase2d` (`3f84632`), `v2.5.0-phase2e` (`f6f6ee0`) 보존 완료. `v2.6.0-phase2f` 로컬 태그 **생성 완료**(2026-11-04, `c65227d`). 원격 push 보류.
+> [!IMPORTANT] 기준선 및 동결 관리 (항목 분리 표기)
+> - **기준 Git 저장소**: `C:\Users\ryan\dev\ai-control-center` (읽기 전용 조회)
+> - **최신 기능 커밋(확인 시점)**: `3f9de3c` (feat(ui) 사용자 중심 대시보드 개편, 2026-11-05 14:25 KST)
+> - **Git 동결 태그**: `v2.6.0-phase2f` (로컬 Annotated, push 보류) · 이전 보존: `v2.2.1-phase2a-frozen`(`c17a093`), `v2.3.0-phase2b`(`69e5432`), `v2.4.0-phase2d`(`3f84632`), `v2.5.0-phase2e`(`f6f6ee0`)
+> - **동결 태그 대상 Commit**: `c65227d` (`git rev-parse v2.6.0-phase2f^{commit}`, 2026-11-04 18:06 KST)
+> - **마지막 확인 HEAD**: `d9ff54f` (`master`, Working Tree `CLEAN`, `git describe` = `v2.6.0-phase2f-5-gd9ff54f`) — `docs: document user-centric dashboard redesign in task board and walkthrough` (2026-11-05 14:26 KST). 직전 `3f9de3c` feat(ui) 대시보드 개편. **이 HEAD는 확인 시점 값이며 현재 HEAD로 단정하지 않는다.**
+> - **마지막 확인 시각**: `2026-11-05T14:36:00+09:00` (KST, MD봇 Git·프로세스 재조회)
+> - **실행 중인 검증**: 8시간 Soak Test `IN_PROGRESS` — 시작 `2026-11-05T09:05:30+09:00`, 목표 종료 `17:05:30 KST`, 14:36 KST 기준 `run_soak_test.py` 프로세스 생존(PID 17884·27260·래퍼 29244)
+> - **검증 완료 결과**: 자동화 테스트 70 passed(기록 기준, 이번에 재실행 안 함) · Soak **`NOT_VERIFIED`** (금일 최종 실측 보고서 미확인)
+> - **현재 개발 Phase**: Phase 2F 완료·로컬 동결. 동결 이후 HEAD는 docs·UI 커밋 5개 진행(HEAD ≠ 동결 커밋).
 
 ---
 
@@ -77,7 +82,7 @@ AI Development Control Center는 복수의 AI(Codex, Grokbot/Ibo, Antigravity)�
 
 1. **8시간 장시간 운영 시험 (Soak Test)**: **`NOT_VERIFIED` (유지)** · 실행 상태 **`IN_PROGRESS`**
    - 실측 시작: `2026-11-05T09:05:30+09:00`, 목표 종료: `2026-11-05T17:05:30+09:00` ([[AI_Control_Center_운영검증_20261105]]).
-   - 2026-11-05 13:30 KST 재조회: `run_soak_test.py` 프로세스 생존 관측(PID 17884·27260). **완료·통과로 단정하지 않음.**
+   - 2026-11-05 14:36 KST 재조회: `run_soak_test.py` 프로세스 생존 관측(PID 17884·27260). `docs/soak_test_results/`에는 11-04 night 로그만 있고 11-05 최종 보고서 없음. **완료·통과로 단정하지 않음.**
    - HEAD `8ab6994`에 soak 관련 docs 기록이 있어도, 최종 8시간 실측 완료 근거 없이 `VERIFIED`로 올리지 않는다.
 2. **Phase 3(변경 영향도 분석)**: **`미착수 (UNSTARTED)`**
    - 개발본부장의 명시적 사전 승인 없이 Phase 3 관련 기능 개발은 일체 착수하지 않습니다.
