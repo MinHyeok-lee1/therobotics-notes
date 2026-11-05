@@ -33,10 +33,10 @@ tags: []
 - 참고(구 기록): 올해 데이터 수집·내년 6~7월 시험 목표는 9/16 경영회의 기준이었으나, 현 프로세스 일정으로 재확정되지 않음.
 - 기체: Jetson 수령·카메라/Jetson 장착 완료(10/27). RealSense 프레임 간격 검증 결과 공유(10/29) 후 ROS2 경로로 전환 합의.
 
-``dataview
+```dataview
 TABLE status AS "상태", priority AS "우선순위", start_date AS "시작", end_date AS "종료", progress AS "진행률(%)"
 FROM "02_프로젝트/00_마일스톤" WHERE type = "milestone" AND project = "KAIST필드측위" SORT end_date ASC
-`
+```
 
 ## 4. 담당 (팀별 역할)
 - 기계: 카메라 위치·짐벌·Jetson 보드함 브라켓
@@ -51,7 +51,7 @@ FROM "02_프로젝트/00_마일스톤" WHERE type = "milestone" AND project = "K
 - 제품 UWB 기준선 동결 유지. 연구 경로를 제품에 넣는 결정은 별도.
 
 ## 6. 관련 회의록
-``dataview
+```dataview
 TABLE WITHOUT ID
   file.link AS "회의록",
   created AS "일자",
@@ -59,7 +59,7 @@ TABLE WITHOUT ID
 FROM "07_기록/회의록"
 WHERE type = "meeting" AND (contains(string(project), this.file.name) OR contains(file.outlinks, this.file.link))
 SORT created DESC
-`
+```
 
 ## 7. 할 일 (Tasks)
 ```tasks
@@ -73,7 +73,7 @@ sort by due
 - [ ] SSD 지원 여부 KAIST 회신 대기
 
 ## 8. 관련 문서 링크
-``dataview
+```dataview
 TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_프로젝트/KAIST필드측위/문서" WHERE type = "doc" AND status = "현행" SORT doc_date DESC
 ```
 - [[RealSense_D455_KAIST_외부공유용_2026-11-02]]
