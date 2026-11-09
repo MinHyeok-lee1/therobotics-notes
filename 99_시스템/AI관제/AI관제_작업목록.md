@@ -3,15 +3,15 @@ type: note
 status: 진행
 team:
   - 공통
-created: 2026-11-05
-updated: 2026-11-05T09:01:50+09:00
+created: 2026-11-06
+updated: 2026-11-06T09:37:10+09:00
 tags:
   - 시스템/AI관제
 ---
 
 # AI관제 — 통합 작업 및 출처(초기 시드 vs 실제 AI 보고 vs 수동 등록) 분리 목록
 
-- **최종 동기화 시각**: `2026-11-05T09:01:50+09:00`
+- **최종 동기화 시각**: `2026-11-06T09:37:10+09:00`
 - **구분 원칙**:
   - `AI_REPORTED_FILE`: AI가 기록한 로컬 `STATUS.md`에서 실제 확인된 보고 항목
   - `INITIAL_SEED`: 관제 시스템 초기 구축 시 기준선/배경 추적을 위해 시드로 넣은 스냅샷 항목 (실제 AI 실시간 작업 중으로 오인 금지)
@@ -34,3 +34,5 @@ tags:
 | `TSK-20261104-0011` | `PRJ-KAIST-LOC` | **`USER_MANUAL_UI`** | `AG-GROKBOT` (KAIST) | [브라우저 E2E 검증] 자동 갱신 중에도 손실되지 않는 입력 텍스트 시험 | **`COMPLETED`** | NO | `NOT_RUN` / `UNVERIFIED` | `APPROVED` | `NONE` | `OK` / `FRESH` | 보고:`2026-11-04T18:27`<br>수집:`2026-11-04T18:27`<br>Web Dashboard (User Manual Update) (`USER_MANUAL`) |
 | `TSK-20261104-0012` | `PRJ-KAIST-LOC` | **`USER_MANUAL_UI`** | `AG-GROKBOT` (KAIST) | [브라우저 E2E 검증] 자동 갱신 중에도 손실되지 않는 입력 텍스트 시험 | **`TODO`** | NO | `NOT_RUN` / `UNVERIFIED` | `NOT_REQUIRED` | `NONE` | `OK` / `FRESH` | 보고:`2026-11-04T18:28`<br>수집:`2026-11-04T18:28`<br>Web Dashboard (User Manual Input) (`USER_MANUAL`) |
 | `TSK-20261104-0013` | `PRJ-KAIST-LOC` | **`USER_MANUAL_UI`** | `AG-GROKBOT` (KAIST) | [브라우저 E2E 검증] 자동 갱신 중에도 손실되지 않는 입력 텍스트 시험 | **`TODO`** | NO | `NOT_RUN` / `UNVERIFIED` | `NOT_REQUIRED` | `NONE` | `OK` / `FRESH` | 보고:`2026-11-04T18:29`<br>수집:`2026-11-04T18:29`<br>Web Dashboard (User Manual Input) (`USER_MANUAL`) |
+| `TSK-20261105-0014` | `PRJ-KAIST-LOC` | **`USER_MANUAL_UI`** | `AG-GROKBOT` (KAIST) | [브라우저 E2E 검증] 자동 갱신 중에도 손실되지 않는 입력 텍스트 시험 | **`TODO`** | NO | `NOT_RUN` / `UNVERIFIED` | `NOT_REQUIRED` | `NONE` | `OK` / `FRESH` | 보고:`2026-11-05T17:47`<br>수집:`2026-11-05T17:47`<br>Web Dashboard (User Manual Input) (`USER_MANUAL`) |
+| `TSK-20261105-0015` | `PRJ-KAIST-LOC` | **`USER_MANUAL_UI`** | `AG-GROKBOT` (KAIST) | [브라우저 E2E 검증] 자동 갱신 중에도 손실되지 않는 입력 텍스트 시험 1793868498 | **`COMPLETED`** | NO | `NOT_RUN` / `UNVERIFIED` | `APPROVED` | `NONE` | `OK` / `FRESH` | 보고:`2026-11-05T17:48`<br>수집:`2026-11-05T17:48`<br>Web Dashboard (User Manual Update) (`USER_MANUAL`) |
