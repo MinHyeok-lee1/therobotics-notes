@@ -4,14 +4,14 @@ status: 진행
 team:
   - 공통
 created: 2026-11-09
-updated: 2026-11-09T13:57:44+09:00
+updated: 2026-11-09T14:07:48+09:00
 tags:
   - 시스템/AI관제
 ---
 
 # AI Development Control Center — 통합 관제 대시보드 (Obsidian View v2.3 Phase 2B)
 
-- **최종 동기화 시각**: `2026-11-09T13:57:44+09:00`
+- **최종 동기화 시각**: `2026-11-09T14:07:48+09:00`
 - **데이터 원본(SSOT)**: `C:\Users\ryan\dev\ai-control-center\database\projects.db`
 - **자동 수집 주기**: Git 저장소 `5분(300초)` · `STATUS.md` 파일 변경 실시간 감지(Watchdog) · Codex 세션 메타데이터(비식별화) · 웹 대시보드 `30초` 자동 갱신
 - **보호 규칙**: `PRJ-UWB-BASE` 운영 상태 `MAINTENANCE` / 기준선 상태 `FROZEN` 분리 · Shipping Gate 자동 변경 영구 차단 (`PROTECTED`)
@@ -33,14 +33,14 @@ tags:
 
 | AI 그룹 ID | 명칭 | 실행 형태 | 프로세스 상태 | 실시간 작업 상태 | 마지막 관측 활동 시각 | 수집 상태 / 최신성 | 수집 시각 | 데이터 출처 | 신뢰 수준 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :--- | :---: |
-| `AG-ANTIGRAVITY` | Antigravity + Gemini (기술문서/볼트) | `IDE_AGENT` | **`RUNNING`** | `UNKNOWN` | `2026-11-09T13:52` | `OK` / `FRESH` | `2026-11-09T13:57` | Windows tasklist (antigravity.exe); work_activity=UNKNOWN (No forced wrapper) | `OBSERVED_PROCESS` |
-| `AG-CODEX` | Codex + Claude (임베디드/UWB) | `DESKTOP_APP` | **`RUNNING`** | `UNKNOWN` | `2026-11-09T00:45` | `OK` / `FRESH` | `2026-11-09T13:57` | Windows tasklist (codex.exe); work_activity=UNKNOWN (No forced wrapper) | `OBSERVED_PROCESS` |
-| `AG-GROKBOT` | Grokbot + Claude (필드/로봇/운영) | `CLOUD_GATEWAY_APP` | **`RUNNING`** | `UNKNOWN` | `2026-11-06T09:43` | `OK` / `FRESH` | `2026-11-09T13:57` | Windows tasklist (grok bot.exe); work_activity=UNKNOWN (No forced wrapper) | `OBSERVED_PROCESS` |
+| `AG-ANTIGRAVITY` | Antigravity + Gemini (기술문서/볼트) | `IDE_AGENT` | **`RUNNING`** | `UNKNOWN` | `2026-11-09T14:02` | `OK` / `FRESH` | `2026-11-09T14:07` | Windows tasklist (antigravity.exe); work_activity=UNKNOWN (No forced wrapper) | `OBSERVED_PROCESS` |
+| `AG-CODEX` | Codex + Claude (임베디드/UWB) | `DESKTOP_APP` | **`RUNNING`** | `UNKNOWN` | `2026-11-09T00:45` | `OK` / `FRESH` | `2026-11-09T14:07` | Windows tasklist (codex.exe); work_activity=UNKNOWN (No forced wrapper) | `OBSERVED_PROCESS` |
+| `AG-GROKBOT` | Grokbot + Claude (필드/로봇/운영) | `CLOUD_GATEWAY_APP` | **`RUNNING`** | `UNKNOWN` | `2026-11-06T09:43` | `OK` / `FRESH` | `2026-11-09T14:07` | Windows tasklist (grok bot.exe); work_activity=UNKNOWN (No forced wrapper) | `OBSERVED_PROCESS` |
 
 ### AI 세션/파일 관측 메타데이터 (Codex `session_index.jsonl` 비식별 제목 및 파일 시각 분리)
 | AI 그룹 | 세션/소스 ID | 비식별 제목(`masked_thread_name`) | 세션 기록 시각(`session_updated_at`) | 파일 수정 시각(`index_file_mtime`) | 최신성 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| `AG-ANTIGRAVITY` | `ANTIGRAVITY-VAULT-` | Obsidian 99_시스템/AI관제 문서 동기화 및 통합 아키텍처 관제 *** [비식별화됨] | `2026-11-09T13:52` | `2026-11-09T13:52` | `FRESH` |
+| `AG-ANTIGRAVITY` | `ANTIGRAVITY-VAULT-` | Obsidian 99_시스템/AI관제 문서 동기화 및 통합 아키텍처 관제 *** [비식별화됨] | `2026-11-09T14:02` | `2026-11-09T14:02` | `FRESH` |
 | `AG-CODEX` | `01a1bdc4-0a9b-79c3` | Phase 2G 독립 배포 검증 *** [비식별화됨] | `2026-11-09T00:45` | `2026-11-09T09:45` | `FRESH` |
 | `AG-CODEX` | `01a162a2-e7cb-7b00` | N앵커 관측 기능 지원 *** [비식별화됨] | `2026-10-22T08:03` | `2026-11-09T09:45` | `STALE` |
 | `AG-CODEX` | `01a15bfc-4ba7-7392` | UWB NLOS 실험 근거 조사 *** [비식별화됨] | `2026-10-21T01:03` | `2026-11-09T09:45` | `STALE` |
@@ -56,15 +56,15 @@ tags:
 | 코드 | 프로젝트명 | 운영 상태 | 기준선 상태 | Shipping 잠금 | 차등 STALE 정책 / 보고 상태 | 집계 방식 | STATUS.md 파싱 (지금/다음/막힘) | 수집 상태 / 파이프라인 최신성 | 마지막 보고 / 수집 시각 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | `PRJ-BOTBOX-MCU` | **봇박스 메인보드 제어 펌웨어 (STM32F767)** | `ACTIVE` | `CANDIDATE` | 🔒 LOCKED | `INTENSIVE_24H(24h)` / **`REPORT_STALE`** | `DEDICATED_SOURCE` | `DEDICATED_SOURCE` | `OK` / `STALE` | 보고 `2026-11-03T18:30`<br>수집 `2026-11-03T18:30` |
-| `PRJ-BOTBOX-PROD` | **봇박스 제품군 (v1/v2/JR 수치기준본·안전성)** | `ACTIVE` | `CANDIDATE` | 🔒 LOCKED | `STANDARD_72H(72h)` / **`REPORT_STALE`** | `SHARED_PREFIX_PARSED` | `0 / 0 / 0` | `OK` / `FRESH` | 보고 `2026-11-06T09:45`<br>수집 `2026-11-09T13:57` |
-| `PRJ-ESS-CART` | **ESS 운반차 (배터리 이슈·플렉싱크 GPS)** | `ACTIVE` | `NOT_APPLICABLE` | OPEN | `INTENSIVE_24H(24h)` / **`REPORT_STALE`** | `SHARED_PREFIX_PARSED` | `1 / 1 / 0` | `OK` / `FRESH` | 보고 `2026-11-06T09:45`<br>수집 `2026-11-09T13:57` |
-| `PRJ-JEJU-EXPO` | **제주 감귤박람회 (재고 6대 정비)** | `ACTIVE` | `NOT_APPLICABLE` | OPEN | `STANDARD_72H(72h)` / **`REPORT_STALE`** | `SHARED_PREFIX_PARSED` | `0 / 0 / 0` | `OK` / `FRESH` | 보고 `2026-11-06T09:45`<br>수집 `2026-11-09T13:57` |
-| `PRJ-JP-EXPORT` | **일본 수출 (JR 나고야 실증·유니전자·기테키)** | `ACTIVE` | `CANDIDATE` | 🔒 LOCKED | `STANDARD_72H(72h)` / **`REPORT_STALE`** | `SHARED_PREFIX_PARSED` | `1 / 1 / 0` | `OK` / `FRESH` | 보고 `2026-11-06T09:45`<br>수집 `2026-11-09T13:57` |
-| `PRJ-KAIST-LOC` | **KAIST 필드측위 및 VLM 데이터 수집 (Orin/ROS2)** | `ACTIVE` | `DRAFT` | OPEN | `CUSTOM(36h)` / **`REPORT_STALE`** | `DEDICATED_SOURCE` | `73 / 9 / 3` | `OK` / `FRESH` | 보고 `2026-11-05T17:48`<br>수집 `2026-11-09T13:57` |
-| `PRJ-UWB-MOD` | **UWB 추종 모듈화 (L1~L4 / CAN 인터페이스)** | `ACTIVE` | `CANDIDATE` | OPEN | `INTENSIVE_24H(24h)` / **`REPORT_STALE`** | `SHARED_PREFIX_PARSED` | `0 / 1 / 0` | `OK` / `FRESH` | 보고 `2026-11-06T09:45`<br>수집 `2026-11-09T13:57` |
+| `PRJ-BOTBOX-PROD` | **봇박스 제품군 (v1/v2/JR 수치기준본·안전성)** | `ACTIVE` | `CANDIDATE` | 🔒 LOCKED | `STANDARD_72H(72h)` / **`REPORT_STALE`** | `SHARED_PREFIX_PARSED` | `0 / 0 / 0` | `OK` / `FRESH` | 보고 `2026-11-06T09:45`<br>수집 `2026-11-09T14:07` |
+| `PRJ-ESS-CART` | **ESS 운반차 (배터리 이슈·플렉싱크 GPS)** | `ACTIVE` | `NOT_APPLICABLE` | OPEN | `INTENSIVE_24H(24h)` / **`REPORT_STALE`** | `SHARED_PREFIX_PARSED` | `1 / 1 / 0` | `OK` / `FRESH` | 보고 `2026-11-06T09:45`<br>수집 `2026-11-09T14:07` |
+| `PRJ-JEJU-EXPO` | **제주 감귤박람회 (재고 6대 정비)** | `ACTIVE` | `NOT_APPLICABLE` | OPEN | `STANDARD_72H(72h)` / **`REPORT_STALE`** | `SHARED_PREFIX_PARSED` | `0 / 0 / 0` | `OK` / `FRESH` | 보고 `2026-11-06T09:45`<br>수집 `2026-11-09T14:07` |
+| `PRJ-JP-EXPORT` | **일본 수출 (JR 나고야 실증·유니전자·기테키)** | `ACTIVE` | `CANDIDATE` | 🔒 LOCKED | `STANDARD_72H(72h)` / **`REPORT_STALE`** | `SHARED_PREFIX_PARSED` | `1 / 1 / 0` | `OK` / `FRESH` | 보고 `2026-11-06T09:45`<br>수집 `2026-11-09T14:07` |
+| `PRJ-KAIST-LOC` | **KAIST 필드측위 및 VLM 데이터 수집 (Orin/ROS2)** | `ACTIVE` | `DRAFT` | OPEN | `CUSTOM(36h)` / **`REPORT_STALE`** | `DEDICATED_SOURCE` | `73 / 9 / 3` | `OK` / `FRESH` | 보고 `2026-11-05T17:48`<br>수집 `2026-11-09T14:07` |
+| `PRJ-UWB-MOD` | **UWB 추종 모듈화 (L1~L4 / CAN 인터페이스)** | `ACTIVE` | `CANDIDATE` | OPEN | `INTENSIVE_24H(24h)` / **`REPORT_STALE`** | `SHARED_PREFIX_PARSED` | `0 / 1 / 0` | `OK` / `FRESH` | 보고 `2026-11-06T09:45`<br>수집 `2026-11-09T14:07` |
 | `PRJ-VAULT-DOC` | **전사 기술문서 통합 및 Obsidian/Notion 운영** | `ACTIVE` | `CANDIDATE` | OPEN | `STANDARD_72H(72h)` / **`FRESH`** | `DEDICATED_SOURCE` | `DEDICATED_SOURCE` | `OK` / `STALE` | 보고 `2026-11-03T18:30`<br>수집 `2026-11-03T18:30` |
 | `PRJ-UWB-BASE` | **UWB 제품 기준선 (STM32G474 CH9)** | `MAINTENANCE` | `FROZEN` | 🔒 LOCKED | `FROZEN_EXEMPT(0h)` / **`STATIC_FROZEN`** | `DEDICATED_SOURCE` | `DEDICATED_SOURCE` | `OK` / `STATIC_FROZEN` | 보고 `2026-11-03T18:30`<br>수집 `2026-11-03T18:30` |
-| `PRJ-BOTBOX-M` | **봇박스-M 조달 (혁신시제품·국방 261-10)** | `WAITING` | `DRAFT` | OPEN | `WAITING_STATE(0h)` / **`WAITING_STATE`** | `SHARED_UNCLASSIFIED` | `SHARED_UNCLASSIFIED` | `OK` / `FRESH` | 보고 `2026-11-03T18:30`<br>수집 `2026-11-09T13:57` |
+| `PRJ-BOTBOX-M` | **봇박스-M 조달 (혁신시제품·국방 261-10)** | `WAITING` | `DRAFT` | OPEN | `WAITING_STATE(0h)` / **`WAITING_STATE`** | `SHARED_UNCLASSIFIED` | `SHARED_UNCLASSIFIED` | `OK` / `FRESH` | 보고 `2026-11-03T18:30`<br>수집 `2026-11-09T14:07` |
 
 ---
 
@@ -87,7 +87,7 @@ tags:
 | `REPO-UWB-HOST-CORE` | uwb-host-core (Wire Harness) | `NESTED_INDEPENDENT` | `MONITORED_ACTIVE` | `master` | `779cd07` | `2026-10-06T14:39` | `CLEAN` | `OK` / `FRESH` |
 | `REPO-UWB-ROOT` | UWB_STM32 (Root Governance & Contracts) | `ROOT_GOVERNANCE` | `MONITORED_ACTIVE` | `main` | `4a7cacd` | `2026-10-20T09:25` | `CLEAN` | `OK` / `FRESH` |
 | `REPO-UWB-VIS` | uwb-visualization (Telemetry & HIL Logger) | `NESTED_INDEPENDENT` | `MONITORED_ACTIVE` | `main` | `50fdaa7` | `2026-10-23T17:20` | `DIRTY (4)` | `OK` / `FRESH` |
-| `REPO-VAULT-MAIN` | TheRobotics (Obsidian Vault) | `STANDALONE` | `MONITORED_ACTIVE` | `main` | `0338c4c` | `2026-11-09T13:47` | `DIRTY (1)` | `OK` / `FRESH` |
+| `REPO-VAULT-MAIN` | TheRobotics (Obsidian Vault) | `STANDALONE` | `MONITORED_ACTIVE` | `main` | `60c066b` | `2026-11-09T13:57` | `DIRTY (1)` | `OK` / `FRESH` |
 | `REPO-UWB-02-PROD` | 02_stm32-dw3000-g474re (Product FW SSOT) | `NESTED_INDEPENDENT` | `MONITORED_FROZEN` | `main` | `ff5e3da` | `2026-11-03T09:04` | `CLEAN` | `OK` / `STATIC_FROZEN` |
 | `REPO-UWB-03-CUST` | 03_stm32-dw3000-G474RE-customer (Export Only) | `NESTED_INDEPENDENT` | `MONITORED_FROZEN` | `main` | `6695d03` | `2026-10-06T16:16` | `CLEAN` | `OK` / `STATIC_FROZEN` |
 | `REPO-LEG-BOTBOX3000` | botbox-uwb-3000 (Legacy) | `STANDALONE` | `ARCHIVED_LEGACY` | `main` | `9e2a581` | `2025-06-18T15:21` | `DIRTY (4)` | `OK` / `STATIC_FROZEN` |
@@ -105,6 +105,7 @@ tags:
 
 | 이벤트 유형 | 프로젝트 | AI 그룹 | 제목 | 발생 시각(`occurred_at`) | 검증 수준(`verification_level`) |
 | :---: | :---: | :---: | :--- | :---: | :---: |
+| `OBSERVED_GIT_COMMIT` | `PRJ-VAULT-DOC` | `AG-ANTIGRAVITY` | [프로젝트 관련 Git 변경 관측] TheRobotics (Obsidian Vault) (main @ 60c066b): vault: 2026-11-09 13:57:47 | `2026-11-09T13:57` | `OBSERVED_GIT_ONLY_NOT_COMPLETION` |
 | `OBSERVED_GIT_COMMIT` | `PRJ-VAULT-DOC` | `AG-ANTIGRAVITY` | [프로젝트 관련 Git 변경 관측] TheRobotics (Obsidian Vault) (main @ 0338c4c): vault: 2026-11-09 13:47:41 | `2026-11-09T13:47` | `OBSERVED_GIT_ONLY_NOT_COMPLETION` |
 | `OBSERVED_GIT_COMMIT` | `PRJ-VAULT-DOC` | `AG-ANTIGRAVITY` | [프로젝트 관련 Git 변경 관측] TheRobotics (Obsidian Vault) (main @ adc02ff): vault: 2026-11-09 13:37:34 | `2026-11-09T13:37` | `OBSERVED_GIT_ONLY_NOT_COMPLETION` |
 | `OBSERVED_GIT_COMMIT` | `PRJ-VAULT-DOC` | `AG-ANTIGRAVITY` | [프로젝트 관련 Git 변경 관측] TheRobotics (Obsidian Vault) (main @ b69c4d8): vault: 2026-11-09 13:27:28 | `2026-11-09T13:27` | `OBSERVED_GIT_ONLY_NOT_COMPLETION` |
@@ -119,4 +120,3 @@ tags:
 | `USER_APPROVAL_DECISION` | `PRJ-KAIST-LOC` | `AG-GROKBOT` | [사용자 승인 결정] TSK-20261105-0015 ([브라우저 E2E 검증] 자동 갱신 중에도 손실되지 않는 입력 텍스트 시험 1793868498) -> APPROVED | `2026-11-05T17:48` | `USER_CONFIRMED` |
 | `USER_TASK_MODIFIED` | `PRJ-KAIST-LOC` | `AG-GROKBOT` | [작업 상태 변경] TSK-20261105-0015 ([브라우저 E2E 검증] 자동 갱신 중에도 손실되지 않는 입력 텍스트 시험 1793868498) -> COMPLETED | `2026-11-05T17:48` | `USER_CONFIRMED` |
 | `USER_TASK_MODIFIED` | `PRJ-KAIST-LOC` | `AG-GROKBOT` | [신규 작업 등록] TSK-20261105-0015: [브라우저 E2E 검증] 자동 갱신 중에도 손실되지 않는 입력 텍스트 시험 1793868498 | `2026-11-05T17:48` | `USER_CONFIRMED` |
-| `USER_TASK_MODIFIED` | `PRJ-KAIST-LOC` | `-` | [STALE 기준 변경] PRJ-KAIST-LOC: CUSTOM (36h) -> FRESH | `2026-11-05T17:48` | `USER_CONFIRMED` |
