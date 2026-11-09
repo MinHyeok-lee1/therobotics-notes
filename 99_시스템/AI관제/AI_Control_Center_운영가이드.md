@@ -115,3 +115,9 @@ AI Development Control Center의 기동, 화면별 관제 방법, 데이터 해�
   1. `http://127.0.0.1:8765/api/v1/health`에 브라우저로 직접 접속하여 백엔드가 살아있는지 확인합니다.
   2. 백엔드 창이 닫혔다면 `start_mvp.cmd`를 재실행합니다.
   3. `database/projects.db` 파일이 잠겨 있는지 확인합니다.
+
+---
+
+## 관련 문서
+
+- [[Ibo_루틴_및_자동화_운영가이드]] — Ibo 4대 정기 루틴·다운로드 정리·Control Center prod 분리(`ai-control-center-prod` @ `c65227d`, 8765)·로그인 자동 기동 (2026-11-09)
