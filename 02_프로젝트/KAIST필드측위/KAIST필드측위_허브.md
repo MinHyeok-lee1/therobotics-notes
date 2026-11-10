@@ -111,18 +111,18 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - 다음: 11/6 과수원 사전 답사 → SSD 60분 저장 시험(무압축, 녹화 중 zstd) → 현장 조건
 - 대기: KAIST fps 선택, SSD 배송 일정
 
-### 검토 의견 — Judge (2026-11-03 검토, 2026-11-10 소급 영수증 `RCPT-20261110-1414-JUDGE-KAIST`)
+### 검토 의견 — Judge (2026-11-03 검토, 2026-11-10 소급 작업 기록(작업 인계서) `RCPT-20261110-1414-JUDGE-KAIST`)
 - 성격: Judge red-team **검토 의견**(판정 CONCERN). 이 의견만으로 진행·완료 상태를 바꾸지 않음.
 - **지금**: 대상 KAIST 프로젝트 `systemd_auto_collect_design.md`(설계 초안). 1차 CRITICAL 1~4와 재검토 CRITICAL A(카메라 Restart가 record 재시작으로 번질 위험)는 Judge 의견상 **설계상 해소**. MD 확인(읽기 전용): 문서 변경 이력에 2026-11-03 V12 실기 확인(systemd 249.11, `PropagatesStopTo` 사용 가능)·CRITICAL A 설계 반영·§4 `ready.ok` 명시 기재 있음.
 - **다음**: V11a(stop 요청 경로)·V11b(SIGKILL→Restart 경로) 실기 시험. PASS 기록 시 Judge 재판정 대상.
 - **막힌 것**: V11a/V11b 실기 결과 없음(문서 기준) — 동작 확정 아님. V11b에서 stop 미전파 시 녹화 잔류 가능성 [추정](Judge 의견, A 범위 밖 잔여 시험).
 
 ## 지금 (2026-11-10 KST · MD 자동 문서화 J1~J4)
-- 근거: KAIST 봇 영수증 `RCPT-20261109-1645`·`RCPT-20261110-1054`·`RCPT-20261110-1240`·`RCPT-20261110-1408`(-KAIST-KAIST, OBSERVED) + MD 읽기 전용 재검증(원격 `ls-remote`, 산출물 sha256 9건 일치). 테스트 수치는 보고서·로그 원문 기준이며 MD 재실행 없음.
+- 근거: KAIST 봇 작업 기록 `RCPT-20261109-1645`·`RCPT-20261110-1054`·`RCPT-20261110-1240`·`RCPT-20261110-1408`(-KAIST-KAIST, OBSERVED) + MD 읽기 전용 재검증(원격 `ls-remote`, 산출물 sha256 9건 일치). 테스트 수치는 보고서·로그 원문 기준이며 MD 재실행 없음.
 - **J1~J1c (11/9) — 시뮬 범위 완료** (verdict DONE): `botbox-stm32` `feat/kaist-jetson-link`에 Jetson 녹화 트리거 수신 서비스·키트 v2.2. `b21f0e2` → `c3a2ee7` → `8004a97`, 원격 tip `8004a97` 일치. J1-c 보고서: 박스 pytest 94 passed / PC 71 passed·23 skipped, shellcheck error 0, visudo parsed OK. Jetson 실기 설치·메인보드 왕복은 범위 밖.
-- **J2 (11/10) — 시뮬 범위 완료** (verdict DONE): `feat/jetson-if4-rx`에 IF-4 UART 수신 모니터(`jetson/if4/`), `11a7b99` = 원격 tip 일치. J2 보고서: 박스 if4 42 passed·kaist_trigger 94 passed, PC if4 40 passed·2 skipped. 60초 socket:// 시뮬 PASS는 영수증·보고서 기재. 실기 `/dev/ttyTHS1` 수신은 범위 밖.
+- **J2 (11/10) — 시뮬 범위 완료** (verdict DONE): `feat/jetson-if4-rx`에 IF-4 UART 수신 모니터(`jetson/if4/`), `11a7b99` = 원격 tip 일치. J2 보고서: 박스 if4 42 passed·kaist_trigger 94 passed, PC if4 40 passed·2 skipped. 60초 socket:// 시뮬 PASS는 작업 기록·보고서 기재. 실기 `/dev/ttyTHS1` 수신은 범위 밖.
 - **J3 (11/10) — 진행** (verdict PARTIAL): ttyTHS1(UARTA) RX PIO 전환 오버레이 `uarta-pio.dtbo`·적용 블록 전달(12:40). 적용·재부팅은 사용자. 12:53 적용 후 점검 통과는 **사용자 보고**뿐, 원시 출력 파일 없음 [미확인]. 저장소 커밋 없음.
-- **J4 (11/10) — 진행 중, 완료 아님** (verdict PARTIAL, 영수증 `RCPT-20261110-1429-KAIST-KAIST`가 1408본 대체): 키트 v2.2·kaist_trigger Jetson 설치(서비스 유닛은 의도적 미설치). C-1 PASS(13:39, `c1_check2.out`). C-2 첫 20초 시험 `run_134207` NG(verify rc=7, miss_est 0, 이미지 98.3~98.4%) — fps 두 값은 **같은 녹화의 서로 다른 지표**: analyzer `meas_fps` 29.63/29.64(color/depth), 카메라 보고 `actual_fps` 약 29.45(29443~29458, J4 보고서 기재 · 원시 출력 파일은 작업 폴더에 없음). 조명 후 재실행 `run_140732`(14:07~14:08) verify `SUMMARY: OK`, meas_fps 30.16/30.16, 이미지 100%(`c2b_kit_test.out`·보고서 일치), 단 low_space(21→19 GB)로 정지. C-3(데몬+mb_sim, enable 없음): ① `run_141049` PASS, ② `run_142730` PASS, ③ `run_142826` 데몬 kill→이어 받기 흐름은 맞으나 검증 VERIFY_FAIL(analyzer meas_fps 29.55, actual_fps 약 29.41). C-4 정리 깨끗(14:29, eMMC 23G). 근거: 산출물 9건 sha256 일치, 테스트 MD 재실행 없음.
+- **J4 (11/10) — 진행 중, 완료 아님** (verdict PARTIAL, 작업 기록 `RCPT-20261110-1429-KAIST-KAIST`가 1408본 대체): 키트 v2.2·kaist_trigger Jetson 설치(서비스 유닛은 의도적 미설치). C-1 PASS(13:39, `c1_check2.out`). C-2 첫 20초 시험 `run_134207` NG(verify rc=7, miss_est 0, 이미지 98.3~98.4%) — fps 두 값은 **같은 녹화의 서로 다른 지표**: analyzer `meas_fps` 29.63/29.64(color/depth), 카메라 보고 `actual_fps` 약 29.45(29443~29458, J4 보고서 기재 · 원시 출력 파일은 작업 폴더에 없음). 조명 후 재실행 `run_140732`(14:07~14:08) verify `SUMMARY: OK`, meas_fps 30.16/30.16, 이미지 100%(`c2b_kit_test.out`·보고서 일치), 단 low_space(21→19 GB)로 정지. C-3(데몬+mb_sim, enable 없음): ① `run_141049` PASS, ② `run_142730` PASS, ③ `run_142826` 데몬 kill→이어 받기 흐름은 맞으나 검증 VERIFY_FAIL(analyzer meas_fps 29.55, actual_fps 약 29.41). C-4 정리 깨끗(14:29, eMMC 23G). 근거: 산출물 9건 sha256 일치, 테스트 MD 재실행 없음.
 
 ## 다음
 - J4: C-3 ③ 재시험(조명 안정 또는 auto_exposure_priority 결정 뒤). 실 UART `/dev/ttyTHS1` 연결(메인보드 0x420 이후, conf device 변경).

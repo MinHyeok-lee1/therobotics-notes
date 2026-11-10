@@ -39,7 +39,11 @@ tags: [시스템, 자동화]
 - 숨김(삭제 안 함): Cody, Volt, Scout, Pitch — 1~2주 운영 후 삭제 여부 결정
 - 대외 발송·일정 등록·발주는 모든 Bot이 승인 후에만 한다
 - 볼트는 Obsidian Git이 자동 push하므로 볼트에 쓰는 내용은 원격 공개를 전제로 한다. 코드 저장소 push·Notion 동기화·메일/메시지 발송은 사용자 승인 후
-- MD 자동 문서화 파이프라인(영수증 큐 `C:\Users\ryan\dev\tools\md_inbox\`): 2026-11-10 채택(Ibo 전달). 상세 [[Ibo_루틴_및_자동화_운영가이드]] · 원본 `README_IBO_AUTOMATION.md` 8절
+- MD 자동 문서화 파이프라인 (2026-11-10 채택, Ibo 전달): 큐 `C:\Users\ryan\dev\tools\md_inbox\`(볼트·Git 밖)의 작업 기록(작업 인계서)을 재검증 후 볼트에 반영. 상세 [[Ibo_루틴_및_자동화_운영가이드]] · 원본 `README_IBO_AUTOMATION.md` 8절
+  - 처리 대상: 신규 `WORK-*.md`(필드 `work_id`)와 기존 호환 `RCPT-*.md`(필드 `receipt_id`), Drift 리포트 `DRIFT-*.md`. 기존 `RCPT-*` 파일명·ID는 그대로 유지.
+  - 실행 경로: 평일 18:00 Ibo 루틴에 이은 연쇄 실행이 주 경로. 'MD 18:30 작업 기록 백업 루틴'은 백업이며, 작업 기록 알림 시 수시 실행도 같은 절차.
+  - 동시 처리 방지: `md_inbox\.md_auto.lock` — 시작 시 확인, 60분 이내 lock이 있으면 중단, 없거나 60분 초과면 새로 만들고(시작 시각 KST) 종료·실패 시 삭제.
+  - 근거: 18:00 연쇄 주 경로·lock 규칙은 2026-11-10 운영 지시 기준. `README_IBO_AUTOMATION.md` 8절 본문은 아직 'MD 평일 18:30 KST 루틴 + 작업 기록 알림 시'로 적혀 있음(README 미갱신, Ibo 소관).
 
 ## 역할 분담
 - Claude: 브리핑·검토·Antigravity 프롬프트 작성, 결과 로그 검토
