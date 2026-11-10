@@ -122,14 +122,14 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - **J1~J1c (11/9) — 시뮬 범위 완료** (verdict DONE): `botbox-stm32` `feat/kaist-jetson-link`에 Jetson 녹화 트리거 수신 서비스·키트 v2.2. `b21f0e2` → `c3a2ee7` → `8004a97`, 원격 tip `8004a97` 일치. J1-c 보고서: 박스 pytest 94 passed / PC 71 passed·23 skipped, shellcheck error 0, visudo parsed OK. Jetson 실기 설치·메인보드 왕복은 범위 밖.
 - **J2 (11/10) — 시뮬 범위 완료** (verdict DONE): `feat/jetson-if4-rx`에 IF-4 UART 수신 모니터(`jetson/if4/`), `11a7b99` = 원격 tip 일치. J2 보고서: 박스 if4 42 passed·kaist_trigger 94 passed, PC if4 40 passed·2 skipped. 60초 socket:// 시뮬 PASS는 영수증·보고서 기재. 실기 `/dev/ttyTHS1` 수신은 범위 밖.
 - **J3 (11/10) — 진행** (verdict PARTIAL): ttyTHS1(UARTA) RX PIO 전환 오버레이 `uarta-pio.dtbo`·적용 블록 전달(12:40). 적용·재부팅은 사용자. 12:53 적용 후 점검 통과는 **사용자 보고**뿐, 원시 출력 파일 없음 [미확인]. 저장소 커밋 없음.
-- **J4 (11/10) — 진행 중, 완료 아님** (verdict PARTIAL): 키트 v2.2·kaist_trigger Jetson 설치(서비스 유닛은 의도적 미설치). C-1 PASS(13:39 재확인, 보고서). C-2 첫 20초 시험 NG(verify rc=7, meas_fps 29.63/29.64, miss_est 0, 보고서). 조명 후 재실행 run_140732(14:07~14:08): `c2b_kit_test.out`에 `SUMMARY: OK`, meas_fps 30.16, 이미지 100% — 공식 보고서(14:02)에는 미반영. C-3 미실행(14:02 보고서 기준, 이후 [미확인]).
+- **J4 (11/10) — 진행 중, 완료 아님** (verdict PARTIAL, 영수증 `RCPT-20261110-1429-KAIST-KAIST`가 1408본 대체): 키트 v2.2·kaist_trigger Jetson 설치(서비스 유닛은 의도적 미설치). C-1 PASS(13:39, `c1_check2.out`). C-2 첫 20초 시험 `run_134207` NG(verify rc=7, miss_est 0, 이미지 98.3~98.4%) — fps 두 값은 **같은 녹화의 서로 다른 지표**: analyzer `meas_fps` 29.63/29.64(color/depth), 카메라 보고 `actual_fps` 약 29.45(29443~29458, J4 보고서 기재 · 원시 출력 파일은 작업 폴더에 없음). 조명 후 재실행 `run_140732`(14:07~14:08) verify `SUMMARY: OK`, meas_fps 30.16/30.16, 이미지 100%(`c2b_kit_test.out`·보고서 일치), 단 low_space(21→19 GB)로 정지. C-3(데몬+mb_sim, enable 없음): ① `run_141049` PASS, ② `run_142730` PASS, ③ `run_142826` 데몬 kill→이어 받기 흐름은 맞으나 검증 VERIFY_FAIL(analyzer meas_fps 29.55, actual_fps 약 29.41). C-4 정리 깨끗(14:29, eMMC 23G). 근거: 산출물 9건 sha256 일치, 테스트 MD 재실행 없음.
 
 ## 다음
-- J4: C-2 재실행 결과 공식 보고서 반영 → C-3 데몬+mb_sim 시나리오(enable 없음, test_sec 20).
+- J4: C-3 ③ 재시험(조명 안정 또는 auto_exposure_priority 결정 뒤). 실 UART `/dev/ttyTHS1` 연결(메인보드 0x420 이후, conf device 변경).
 - J3: 적용 후 점검 원문 보관 여부 결정. 메인보드 → `/dev/ttyTHS1` 실기 IF-4는 별도 단계.
-- 열린 질문: 현장 auto_exposure_priority, NTP 미동기 시 kaist-start 정책. SSD 마운트 후 장시간 시험.
+- 열린 질문: 현장 auto_exposure_priority, NTP 미동기 시 kaist-start 정책, eMMC 시험 20 GB 하한, 데몬 재시작 직후 0x430 IDLE 약 50 ms. SSD 마운트 후 SSD 모드·장시간 시험.
 
 ## 막힌 것
-- SSD `/data` 미마운트, eMMC 여유 약 21 GB → C-2 재실행이 low_space로 정지(`c2b_kit_test.out` free_gb 21→19 관측).
-- 13:56~14:01 Jetson 네트워크 패킷 손실, 원인 [미확인].
-- C-2 첫 시험 NG 원인으로 어두운 환경·자동 노출은 [추정].
+- SSD `/data` 미마운트 → eMMC 시험 녹화가 키트 20 GB 하한에 걸릴 수 있음(C-2 재실행 21→19 GB low_space 정지 관측).
+- Jetson 링크 불안정(13:56~14:01 손실, 14:11:57~14:22:54 SSH 끊김), 원인 [미확인].
+- C-3 ③ VERIFY_FAIL·C-2 첫 NG의 카메라 fps 저하(29.4~29.5) 원인으로 조명·자동 노출은 [추정].
