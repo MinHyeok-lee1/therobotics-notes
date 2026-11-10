@@ -117,19 +117,24 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - **다음**: V11a(stop 요청 경로)·V11b(SIGKILL→Restart 경로) 실기 시험. PASS 기록 시 Judge 재판정 대상.
 - **막힌 것**: V11a/V11b 실기 결과 없음(문서 기준) — 동작 확정 아님. V11b에서 stop 미전파 시 녹화 잔류 가능성 [추정](Judge 의견, A 범위 밖 잔여 시험).
 
-## 지금 (2026-11-10 KST · MD 자동 문서화 J1~J4)
+## 지금 (2026-11-10 KST · MD 자동 문서화 J1~J6-a)
 - 근거: KAIST 봇 작업 기록 `RCPT-20261109-1645`·`RCPT-20261110-1054`·`RCPT-20261110-1240`·`RCPT-20261110-1408`(-KAIST-KAIST, OBSERVED) + MD 읽기 전용 재검증(원격 `ls-remote`, 산출물 sha256 9건 일치). 테스트 수치는 보고서·로그 원문 기준이며 MD 재실행 없음.
 - **J1~J1c (11/9) — 시뮬 범위 완료** (verdict DONE): `botbox-stm32` `feat/kaist-jetson-link`에 Jetson 녹화 트리거 수신 서비스·키트 v2.2. `b21f0e2` → `c3a2ee7` → `8004a97`, 원격 tip `8004a97` 일치. J1-c 보고서: 박스 pytest 94 passed / PC 71 passed·23 skipped, shellcheck error 0, visudo parsed OK. Jetson 실기 설치·메인보드 왕복은 범위 밖.
 - **J2 (11/10) — 시뮬 범위 완료** (verdict DONE): `feat/jetson-if4-rx`에 IF-4 UART 수신 모니터(`jetson/if4/`), `11a7b99` = 원격 tip 일치. J2 보고서: 박스 if4 42 passed·kaist_trigger 94 passed, PC if4 40 passed·2 skipped. 60초 socket:// 시뮬 PASS는 작업 기록·보고서 기재. 실기 `/dev/ttyTHS1` 수신은 범위 밖.
 - **J3 (11/10) — 진행** (verdict PARTIAL): ttyTHS1(UARTA) RX PIO 전환 오버레이 `uarta-pio.dtbo`·적용 블록 전달(12:40). 적용·재부팅은 사용자. 12:53 적용 후 점검 통과는 **사용자 보고**뿐, 원시 출력 파일 없음 [미확인]. 저장소 커밋 없음.
 - **J4 (11/10) — C 단계(설치·시뮬레이터 연동 시험) 완료** (verdict DONE, 작업 기록 `RCPT-20261110-1438-KAIST-KAIST`가 1429·1408본 대체; 실 UART 연결·서비스 enable·SSD 시험은 범위 밖): C-1 설치 확인 PASS(13:39, `c1_check2.out`). C-2 첫 시험 `run_134207` NG는 이력 — fps 두 값은 같은 녹화의 서로 다른 지표(analyzer `meas_fps` 29.63/29.64, 카메라 `actual_fps` 약 29.45, 후자는 J4 보고서 기재). 조명 후 재실행 `run_140732` verify OK(meas_fps 30.16). C-3(데몬+mb_sim, enable 없음): ① `run_141049` PASS, ② `run_142730` PASS, ③ 첫 실행 `run_142826` VERIFY_FAIL(이력) → **재실행 `run_143745`(14:37~14:38, Wi-Fi 절전 off·조명 고정) PASS**: `c3_sc3_run2.out`에 녹화기 유닛 active running 유지 → 재시작 데몬 `IDLE -> RECORDING` 이어 받음 → `SUMMARY: OK verify run_143745`, meas_fps 30.00/30.00, miss_est 0/0, 이미지 100.2%. C-4 정리 PASS(14:38:37, `c4r_cleanup.out` eMMC 여유 23G). 데몬 SIGKILL(pid 13817) 기록은 보고서 기재. 근거: 산출물 10건 sha256 일치, 원격 `feat/jetson-if4-rx` = `11a7b99`, 테스트 MD 재실행 없음.
+- **J5 (11/10) — 1)·2)·4) 완료, 3) 보류** (verdict DONE, 작업 기록 `WORK-20261110-1629-KAIST-KAIST`가 `RCPT-20261110-1510-KAIST-KAIST` 대체): 1) 재시작 직후 0x430 IDLE 깜빡임 수정, 2) 시험 모드 녹화 중 여유 경고 25 GB, 4) `jetson/README.md` 'Jetson 준비' 절·`uarta-pio.dts`·`extlinux_uartapio.py` → 커밋 `198b173`(`feat/jetson-if4-rx` fast-forward, 원격 tip `198b173` 일치, `11a7b99` 대비 ahead 1·behind 0). 시험(출력 원문): 박스 kaist_trigger 105 passed·if4 41 passed 1 skipped, PC 82 passed 23 skipped·if4 40 passed 2 skipped, shellcheck rc=0·bash -n rc=0. 3) 컬러 `auto_exposure_priority`는 본부장 16:27 지시로 **보류** — realsense-ros 4.58.1 `rs_launch.py`가 해당 launch 인자를 노드에 넘기지 않음(J5 보고서). 현재 장치 값 `False`, `enable_auto_exposure` `True`(16:13 읽기 전용 `ros2 param get`, `a_param.out`). 1) 램프 판단은 펌웨어 소스 기준 [추정].
+- **J6-a (11/10) — 녹화 프로토콜 v2 Jetson 측 구현·시험 완료** (verdict DONE, 작업 기록 `WORK-20261110-1746-KAIST-KAIST`): `kaist_trigger`에 VER 0x02 코덱, REC_CMD/REC_ACK 세션 규칙, 0x704 VER 0x01 10 Hz, RAW→rosbag2 sqlite3, `botbox_msgs`, 키트 v2.3. 새 브랜치 `feat/jetson-rec-v2` `132f552` → `d2d826f`(fast-forward, GitHub compare ahead 1·behind 0). 시험(출력 원문): 박스 kaist_trigger 158 passed, if4 41 passed 1 skipped, 루트 318 passed, shellcheck rc=0, SHA256SUMS v2.3/v2.2/v2.1 OK. PC kaist_trigger 131 passed 27 skipped, if4 40 passed 2 skipped. Jetson·보드 실기 시험 없음.
+  - 원격 `feat/jetson-rec-v2` tip은 현재 `7460a75`(`fix(jetson): RAW queue drops oldest per spec; J6-b install prep`, 2026-11-10 18:09 KST). `d2d826f` 위 1커밋(ahead 1·behind 0). 이 커밋의 작업 기록은 아직 없음 → 내용·시험 [미확인].
 
 ## 다음
-- J4 후속: 실 UART `/dev/ttyTHS1` 연결(메인보드 0x420 이후, `/etc/kaist-trigger.conf` device 변경)·`kaist-trigger.service` enable, SSD 마운트 후 SSD 모드·60분 시험.
+- J6-b(Jetson 실기): rosbag2_py 실기록, `botbox_msgs` colcon build, ros2 bag info/play, MCAP 플러그인 유무, 30분 SSD 녹화 STOP→파일 닫힘·검증 시간(45 s / 30 s), START 지연(D6), 키트 v2.3 설치·실제 UART. 보드 펌웨어는 LEN>8을 받지 못해 업데이트 필요.
+- J4·J5 후속: Jetson 재설치(`11a7b99` → `198b173`)는 본부장 확인 후. 실 UART `/dev/ttyTHS1` 연결(메인보드 0x420 이후, `/etc/kaist-trigger.conf` device 변경)·`kaist-trigger.service` enable, SSD 마운트 후 SSD 모드·60분 시험, 실 UART 연결 뒤 재시작 중 AUT 램프 실기 확인.
+- 결정 필요(J6-a 작업 기록): D4, D6, D7, RAW 큐 drop-newest vs 규격 drop-oldest(원격 `7460a75` 메시지는 drop-oldest 반영으로 보이나 작업 기록 없음 [미확인]). J5 1)과 REC_ACK 새 사양의 관계 [미확인].
 - J3: 적용 후 점검 원문 보관 여부 결정. 메인보드 → `/dev/ttyTHS1` 실기 IF-4는 별도 단계.
-- 열린 질문: 현장 컬러 auto_exposure_priority(어두우면 fps 29.4~29.6으로 verify NG 재발 가능, KAIST 데이터 요구와 함께 결정), NTP 미동기 시 kaist-start 정책, eMMC 시험 20 GB 하한, 데몬 재시작 직후 0x430 IDLE 약 50 ms(재실행에서도 재현).
+- 열린 질문: 현장 컬러 auto_exposure_priority — J5 3)으로 보류(현재 장치 값 `False`, 방식 A 코드는 push하지 않은 로컬 브랜치에만). 어두우면 fps 29.4~29.6으로 verify NG 재발 가능. NTP 미동기 시 kaist-start 정책, 대기 점검 eMMC 20 GB vs 녹화 중 경고 25 GB 정합.
 
 ## 막힌 것
 - SSD `/data` 미마운트 → eMMC 시험 녹화가 키트 20 GB 하한에 걸릴 수 있음(C-2 재실행 21→19 GB low_space 정지 관측).
 - Jetson 링크 불안정(13:56~14:01 손실, 14:11:57~14:22:54 SSH 끊김), 원인 [미확인] — Wi-Fi 절전 off 뒤 끊김 없음, 절전 원인은 [추정].
-- 카메라 fps 저하(29.4~29.5, C-2 첫 NG·C-3 ③ 첫 실행) 원인으로 조명·자동 노출은 [추정]. `rgb_camera.auto_exposure_priority` 드라이버 기본값 [미확인].
+- 카메라 fps 저하(29.4~29.5, C-2 첫 NG·C-3 ③ 첫 실행) 원인으로 조명·자동 노출은 [추정]. 현재 `rgb_camera.auto_exposure_priority` 값은 `False`(16:13 확인), 변경 방식은 J5 3) 보류.
