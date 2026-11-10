@@ -73,6 +73,12 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - IF-4: USB-CDC 우선(기획). L1 직결형 필수 안전: HW 비상정지·지령 상한·통신 단절 정지.
 - 대표 결정 D1–D4·체크 1–14는 v0.11 미결 절과 동일 축.
 
+## UF1 UWB 수집 흐름 조사 (2026-11-10 KST · MD 자동 문서화 `RCPT-20261110-1012-BBX-UWB-MOD-UF1A`)
+- [UWB] 근거: BBX 영수증(OBSERVED) + MD 재검증(조사문 sha256 일치, `botbox-uwb-hub` 원격 `main` tip = `14627cb` 일치). verdict PARTIAL, 테스트 없음.
+- [UWB] UF1 A 읽기 전용 조사: 수집 펌웨어 위치는 `TheRobotics-SW/botbox-uwb-hub` `main` @ `14627cb` (02 `feat/collector-v0` 아님).
+- [UWB] **S2 금지**: 수집 보드의 0x701(SYS_HEARTBEAT)·0x241(UWB_RESULT_B)이 메인보드(`kaist-vlm` `4a55c2d`) CAN3 좌측 앵커 슬롯을 덮어씀 → 대책 결정 전 송신 금지(조사문 [확인]).
+- [UWB] 다음: 0x701·0x241 대책 결정 후 S2 재검토, UF1 B/C/D 착수 여부 결정. [미확인]: 수집 보드 CAN1/CAN2 실장 구성, 메인보드 UART7–ST-Link 연결 여부.
+
 ## 9. 노트 목록
 
 > Dataview(제8절)에 안 잡히는 노트·비교표까지 포함한 전체 목록입니다. (2026-10-30 정리)
