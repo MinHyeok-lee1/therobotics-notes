@@ -7,7 +7,7 @@ team:
   - HW
   - SW
 created: 2026-10-26
-updated: 2026-11-05
+updated: 2026-11-10
 tags: []
 ---
 
@@ -110,3 +110,9 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - 11/4 결과 메일·보고서 발송 (fps 선택 요청) / KAIST 4TB SSD 구매 (배송 미정)
 - 다음: 11/6 과수원 사전 답사 → SSD 60분 저장 시험(무압축, 녹화 중 zstd) → 현장 조건
 - 대기: KAIST fps 선택, SSD 배송 일정
+
+### 검토 의견 — Judge (2026-11-03 검토, 2026-11-10 소급 영수증 `RCPT-20261110-1414-JUDGE-KAIST`)
+- 성격: Judge red-team **검토 의견**(판정 CONCERN). 이 의견만으로 진행·완료 상태를 바꾸지 않음.
+- **지금**: 대상 KAIST 프로젝트 `systemd_auto_collect_design.md`(설계 초안). 1차 CRITICAL 1~4와 재검토 CRITICAL A(카메라 Restart가 record 재시작으로 번질 위험)는 Judge 의견상 **설계상 해소**. MD 확인(읽기 전용): 문서 변경 이력에 2026-11-03 V12 실기 확인(systemd 249.11, `PropagatesStopTo` 사용 가능)·CRITICAL A 설계 반영·§4 `ready.ok` 명시 기재 있음.
+- **다음**: V11a(stop 요청 경로)·V11b(SIGKILL→Restart 경로) 실기 시험. PASS 기록 시 Judge 재판정 대상.
+- **막힌 것**: V11a/V11b 실기 결과 없음(문서 기준) — 동작 확정 아님. V11b에서 stop 미전파 시 녹화 잔류 가능성 [추정](Judge 의견, A 범위 밖 잔여 시험).

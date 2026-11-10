@@ -6,7 +6,7 @@ team:
   - HW
   - SW
 created: 2026-10-26
-updated: 2026-11-05
+updated: 2026-11-10
 tags: []
 ---
 
@@ -84,6 +84,20 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - 2026-11-03: 루트 `4a7cacd` 기준 [[UWB_SYSTEM_MASTER_GUIDE]]·[[AI_ENGINEERING_HANDOVER]] 볼트 등록 (문서 동기화. 빌드 tip ≠ `4a7cacd`).
 - 2026-11-04 Handover: 원문 [[UWB_STM32_Handover_20261104]](`03_개발/`) · 관제 축약 [[UWB_STM32_인수인계_20261104]](`99_시스템/AI관제/`). 출하 SHA 보존·연구 경로(`052857fb` @ `codex/pdoa-calibration-impl`) 분리 기록.
 
+
+### 5. MD 자동 문서화 반영 — `RCPT-20261110-1410-UWB-UWB-BASE` (2026-11-10 KST)
+- 근거 등급: 영수증 `evidence_level: OBSERVED`(UWB 봇 작성) + MD 읽기 전용 재검증(2026-11-10 14:1x KST). 영수증 verdict **PARTIAL** → 완료로 기록하지 않음.
+- **지금 (확인된 사실, MD 재검증)**
+  - `052857f` (`feat(pdoa): add default-off ADC warning (0x0080) allow flag and 0x08 diagnostic reason bit`, 2026-11-04 17:42 KST) 객체 존재, `codex/pdoa-calibration-impl` 조상, `origin/codex/pdoa-calibration-impl`에 포함.
+  - 같은 브랜치 tip은 `b858d92` (로컬 = `ls-remote` 원격 일치). `052857f` 이후 커밋 14개 존재 — 후속 커밋 내용은 UWB 봇 작업이 아니며 미검토 [미확인]. 위 3항 표의 연구 브랜치 행(`4cd6af7`까지)을 이 tip으로 보완.
+  - `docs/research/pdoa_adc_warning_flag_R_20261104.md`는 `052857f`에 포함, 이후 `2f7365c`에서 갱신.
+  - `uwb-visualization` 미커밋 2파일 `src/pdoa_spatial_view.js`, `stm32_dw3000_uwb_analytics_hub_3page_reality_autoscroll.html`: sha256 영수증 값과 일치, `git status` 수정(M) 상태.
+  - 루트 `docs/research/UWB_STM32_Handover_20261104.md` (`.gitignore` 대상, 비추적): sha256 일치.
+  - 지시 R host unit 결과 파일 `summary.json` 30/30 PASS 확인 (2026-11-04 결과, MD 재실행 아님).
+- **영수증 기재만 (MD 재실행 안 함) [미확인]**: 출하 구성 빌드 SHA 동일성(58160 B), P세션 정면 60초 재생, `uwb-visualization` npm test 148/148.
+- **다음**: `uwb-visualization` 2파일 로컬 커밋 여부 본부장 결정. `run_verification.ps1` Step1의 delivery→visualization 동기화 부작용 재발 방지 검토(영수증 기재).
+- **막힌 것**: 루트 `NEXT_STEPS.md`는 2026-10-20(`4a7cacd`) 기준 `PDoA tuning | FROZEN` 표기 — 11월 HIL PDoA 작업과의 정합 갱신은 UWB 소유·본부장 승인 사항(MD 미수정). `052857f` push 주체 [미확인].
+- 출하 기준선(1항)·출하 태그 변경 없음. 연구 브랜치 진행을 출하 기준선 변경으로 해석하지 않음.
 
 ## 9. 노트 목록
 
