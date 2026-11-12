@@ -1,7 +1,7 @@
 ---
 type: note
 status: 현행
-updated: 2026-11-10
+updated: 2026-11-12
 tags: [시스템, 자동화]
 ---
 # 자동화 및 AI 운영 구성
@@ -14,7 +14,7 @@ tags: [시스템, 자동화]
 | 아침 프로젝트·메일 브리프 | Grok Bot Ibo 루틴 | 평일 09:00 (±30분) | 관제 생존 확인, 프로젝트 진행·막힌 것, 김지윤·진재승 회신 등 메일 요약 |
 | 블로커 레이더 | Grok Bot Ibo 루틴 | 평일 13:30 | 아침 대비 신규·악화 블로커만 알림 |
 | 주간 결산 | Grok Bot Ibo 루틴 | 금 17:00 | 주간 진척·블로커 변화·주요 산출물 목록 |
-| 볼트 자동 커밋·push | Obsidian Git 플러그인 | 약 10분 주기 (Obsidian 실행 중) | `vault: {{date}}` 자동 커밋 후 원격 push (`autoSaveInterval: 10`, `disablePush: false`, 2026-11-10 설정 확인) |
+| 볼트 자동 커밋·push | Obsidian Git 플러그인 2.42.0 | 편집이 멈춘 뒤 60분 (Obsidian 실행 중) | `backup(자동): {{numFiles}} files - {{files}}` 자동 커밋 후 원격 push (`autoBackupAfterFileChange: true`, `autoSaveInterval: 60`, `disablePush: false` — 2026-11-12 data.json 변경, 본부장 승인 절충안. Obsidian 재시작 또는 플러그인 끄기/켜기 후 적용. 이전: 10분 고정 주기·`vault: {{date}}`). `.obsidian/workspace*.json` 레이아웃 파일은 `.gitignore` 등록 |
 | Notion 동기화 | post-commit 훅 | 커밋할 때 | 마일스톤 → Notion DB. Antigravity 커밋은 훅을 건너뛰고 포그라운드로 실행 |
 
 ## 다운로드 자동 정리 규칙
@@ -38,6 +38,7 @@ tags: [시스템, 자동화]
 
 - 숨김(삭제 안 함): Cody, Volt, Scout, Pitch — 1~2주 운영 후 삭제 여부 결정
 - 대외 발송·일정 등록·발주는 모든 Bot이 승인 후에만 한다
+- 에이전트(MD 등)는 볼트 작업이 끝나면 `docs(카테고리): 핵심 변경` 형식으로 명시 경로만 즉시 로컬 커밋한다(자동 커밋이 편집을 흡수하지 않도록). 사람이 직접 고친 문서는 `C:\Users\ryan\dev\tools\vault_commit\vault_commit.bat`(초안, 요약 확인 후 Y/N, push 없음)으로 커밋할 수 있다
 - 볼트는 Obsidian Git이 자동 push하므로 볼트에 쓰는 내용은 원격 공개를 전제로 한다. 코드 저장소 push·Notion 동기화·메일/메시지 발송은 사용자 승인 후
 - MD 자동 문서화 파이프라인 (2026-11-10 채택, Ibo 전달): 큐 `C:\Users\ryan\dev\tools\md_inbox\`(볼트·Git 밖)의 작업 기록(작업 인계서)을 재검증 후 볼트에 반영. 상세 [[Ibo_루틴_및_자동화_운영가이드]] · 원본 `README_IBO_AUTOMATION.md` 8절
   - 처리 대상: 신규 `WORK-*.md`(필드 `work_id`)와 기존 호환 `RCPT-*.md`(필드 `receipt_id`), Drift 리포트 `DRIFT-*.md`. 기존 `RCPT-*` 파일명·ID는 그대로 유지.
