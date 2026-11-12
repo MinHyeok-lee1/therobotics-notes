@@ -6,7 +6,7 @@ team:
   - HW
   - SW
 created: 2026-10-26
-updated: 2026-11-10
+updated: 2026-11-12
 tags: []
 ---
 
@@ -98,6 +98,18 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - **다음**: `uwb-visualization` 2파일 로컬 커밋 여부 본부장 결정. `run_verification.ps1` Step1의 delivery→visualization 동기화 부작용 재발 방지 검토(작업 기록 기재).
 - **막힌 것**: 루트 `NEXT_STEPS.md`는 2026-10-20(`4a7cacd`) 기준 `PDoA tuning | FROZEN` 표기 — 11월 HIL PDoA 작업과의 정합 갱신은 UWB 소유·본부장 승인 사항(MD 미수정). `052857f` push 주체 [미확인].
 - 출하 기준선(1항)·출하 태그 변경 없음. 연구 브랜치 진행을 출하 기준선 변경으로 해석하지 않음.
+
+### 6. MD 자동 문서화 반영 — `WORK-20261112-1753-IBO-UWB` (2026-11-12 17:57 KST)
+- 근거 등급: Ibo 18:00 루틴 관찰 기록(`evidence_level: OBSERVED`, verdict NONE — 완료 판정 없음) + MD 읽기 전용 재검증(커밋 객체·ancestry, 기준선 문서 본문, 측정 집계 원문, BIN sha256). 작업 기록은 YAML 따옴표 안 역슬래시로 엄격 파싱 실패 → 문자열로 판독.
+- **지금 (확인된 사실, MD 재검증)**
+  - `02_stm32-dw3000-g474re` 로컬 `main` 신규 커밋 9건 `f727b6e` → `851c87f` → `80d8c15` → `b29f653` → `1766fc5` → `b9ded1e` → `1731f44` → `5159db2` → `9f68d3c`(2026-11-12 08:59~13:30 KST): 모두 객체 존재·`main` 조상·부모 연속. 현재 로컬 HEAD `9f68d3c`. 내용(커밋 제목): KF replay 출력 격자 간격 검증, hold·recovery 중 거리 신선도 보존, 25 Hz 거리 CAN 계약 강제, CAN 거리 수신 참조 파서·통합 안내, RR 부팅 시 저장 설정 유효성 요구, RR 설정 승인 전 CAN 시작 지연, tick 0 유효 거리 보존, 기준선 동결 문서.
+  - **push 안 됨**: 원격 `main`(`ls-remote`) = `9e7e91d`, 로컬 `main`이 15커밋 앞섬(작업 기록 `pushed: false`와 일치). 그사이 11-11 커밋 `9000e9f`(25 Hz 실험 레인징·N-앵커 RR 통합)·`5e9cf5f`(KF 간격 분석 시험)는 작업 기록 범위 밖 [작업 기록 미기재].
+  - `9f68d3c` = `docs/validation/uwb_ch9_25hz_rr_n1_baseline_20261112.md` 1파일: **CH9 DS-TWR 25 Hz RR N=1 통합 실기 기준선 — 실기 PASS·기준선 동결**(문서 판정). 펌웨어 기준 커밋 `5159db2`(clean). 1TAG(`0027`/COM6, 프리셋 `Product-Release-CH9-25Hz-CAN5Hz-RR`)·1ANCHOR(`0031`/COM5, `0x2001`, `Product-Release-CH9-25Hz-CAN5Hz-1A`). BIN sha256 `EB5581EE…820EA4`(TAG, 59,396 B)·`D71327AC…A3CB17`(ANCHOR, 59,244 B) — MD가 `build/` 파일 해시로 일치 확인.
+  - 60초 결과(측정 집계 `C:/HIL/RR_INTEGRATED_5159DB2_20261112_120901/measurement_summary.json` 원문 확인): TAG `DS_OK` 1,500건·25.0 Hz, ANCHOR 유효 거리 1,500건·25.0 Hz, `dt` 중앙값 40 ms·P95 40 ms(39~41 ms), DIAG_HOLD·COMM_LOST·timeout·RF 진단 오류·USB 오류 각 0.
+  - PASS 범위(문서 기재): 이 두 보드·이 BIN 조합의 RR N=1 DS-TWR 동작과 UART 관측만. **N=2/3 실기, 실제 CAN 송신 성능, 물리 Wake-up은 제외.**
+- **출하 기준선(1항) 변경 아님**: 문서도 정식 출하 기준은 `Product-Release-CH9`(CH9 5 Hz)·`delivery/firmware_product_ch9.bin`이며 위 두 BIN은 25 Hz 실험 기준선이라고 명시. 출하 태그 `v1.0.2-shipping-build-stabilization` 그대로(태그 미변경). 2항 "현재 Product 개발 기준선" HEAD는 `ff5e3da`에서 `9f68d3c`(로컬, 미push)로 이동.
+- **다음**: N=2/3 실기·실제 CAN 송신 성능·물리 Wake-up 검증, 로컬 15커밋 push 여부(저장소 소유·본부장 결정). 메인보드(`botbox-stm32`) 쪽 25 Hz 거리 CAN 수신 연동은 별도.
+- **막힌 것**: 이 커밋들의 작성 주체·시험(빌드·호스트 시험) 원문은 작업 기록에 없음 [미확인]. 루트 `NEXT_STEPS.md`·STATUS 정합 갱신은 UWB 소유(MD 미수정).
 
 ## 9. 노트 목록
 
