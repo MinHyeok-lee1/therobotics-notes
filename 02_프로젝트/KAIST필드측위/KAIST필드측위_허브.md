@@ -117,7 +117,7 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - **다음**: V11a(stop 요청 경로)·V11b(SIGKILL→Restart 경로) 실기 시험. PASS 기록 시 Judge 재판정 대상.
 - **막힌 것**: V11a/V11b 실기 결과 없음(문서 기준) — 동작 확정 아님. V11b에서 stop 미전파 시 녹화 잔류 가능성 [추정](Judge 의견, A 범위 밖 잔여 시험).
 
-## 지금 (2026-11-16 KST 갱신 · MD 자동 문서화 J1~J7, J6-b 현장 실행·J6-c·저장 위치 절·J6-c 2차/현장·J6-d 제안·J6-e-1·도우미 v5·J6-e 계획·11/12 과수원·J6-e B/C/D·키트 v2.6)
+## 지금 (2026-11-16 KST 갱신 · MD 자동 문서화 J1~J7, J6-b 현장 실행·J6-c·저장 위치 절·J6-c 2차/현장·J6-d 제안·J6-e-1·도우미 v5·J6-e 계획·11/12 과수원·J6-e B/C/D·키트 v2.6·J6-e 설치(REPORTED)·계획 G/H)
 - 근거: KAIST 봇 작업 기록 `RCPT-20261109-1645`·`RCPT-20261110-1054`·`RCPT-20261110-1240`·`RCPT-20261110-1408`(-KAIST-KAIST, OBSERVED) + MD 읽기 전용 재검증(원격 `ls-remote`, 산출물 sha256 9건 일치). 테스트 수치는 보고서·로그 원문 기준이며 MD 재실행 없음.
 - **J1~J1c (11/9) — 시뮬 범위 완료** (verdict DONE): `botbox-stm32` `feat/kaist-jetson-link`에 Jetson 녹화 트리거 수신 서비스·키트 v2.2. `b21f0e2` → `c3a2ee7` → `8004a97`, 원격 tip `8004a97` 일치. J1-c 보고서: 박스 pytest 94 passed / PC 71 passed·23 skipped, shellcheck error 0, visudo parsed OK. Jetson 실기 설치·메인보드 왕복은 범위 밖.
 - **J2 (11/10) — 시뮬 범위 완료** (verdict DONE): `feat/jetson-if4-rx`에 IF-4 UART 수신 모니터(`jetson/if4/`), `11a7b99` = 원격 tip 일치. J2 보고서: 박스 if4 42 passed·kaist_trigger 94 passed, PC if4 40 passed·2 skipped. 60초 socket:// 시뮬 PASS는 작업 기록·보고서 기재. 실기 `/dev/ttyTHS1` 수신은 범위 밖.
@@ -146,10 +146,14 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - **J6-e B·C·D 구현·키트 v2.6·도우미 v6 (11/16) — 코드·박스 시험 완료, 젯슨 미설치** (verdict DONE은 코드·블록 작성 범위, 작업 기록 `WORK-20261116-1156-KAIST-KAIST`): `feat/jetson-rec-v2` `b4da016`(부모 `29bcc7c`, B: STOP 끝·검증 뒤 sync 후 최종 REC_ACK, `metadata.yaml` 비거나 없으면 verify NG `index_missing`, C: SSD 모드 삭제 방어, D: `events.csv` 줄마다 fsync·NUL 무시, 키트 v2.6, 도우미 v6) → `2faf442`(부모 `b4da016`, `jetson/j6e/J6e_blocks.txt`만 추가). 원격 tip(`ls-remote`) `2faf442` 일치. E·HB는 블록만(E-1 journald `Storage=persistent`·`SystemMaxUse=500M`, HB-1 읽기 전용 확인) — 이 커밋들에 기능 구현 아님. 박스 시험 원문 확인: `box_pytest_b4da016_kaist_trigger.txt` 265 passed(sha256 일치), `box_pytest_b4da016_if4_root.txt` if4 41 passed 1 skipped·루트 318 passed(sha256 일치). 블록 구문(`bash -n`)은 작업 기록 기재, MD 미재실행. **젯슨에는 설치·블록 실행하지 않음** — 사용자 검토 대기(실기 완료 아님). 블록 순서: D-0(읽기 전용, `run_135043` 원인) → PC-1 → N-1 → S-1 → S-2 → N-H → N-2 → T-1 → HB-1 → E-1 → 재부팅 → N-3, 되돌리기 R-1·R-E. 키트 수정은 원인이 키트일 때만. J6-e-2 WIP stash는 유지·미혼합(작업 기록). 커밋 메시지에 Approved 2026-11-16 11:39 기재.
 - 근거(MD 읽기 전용 재검증, 2026-11-16 11:59 KST): 커밋 2건 로컬 객체 존재·부모 일치. 원격 `feat/jetson-rec-v2` tip `2faf442`(`ls-remote`) = 기재와 일치, `b4da016`은 tip에 포함(ancestor). 산출물 sha256 6건 일치(`kaist_jetson_b4da016.tar`, `J6e_blocks.txt`=저장소 blob, `jetson/tools/kaist` v6, pytest 원문 2건, `STATUS.md` — STATUS는 대조만, 미수정). 젯슨 실기 없음.
 
+- **J6-e 젯슨 설치 (11/16 14:02~14:15, 사용자 VNC, REPORTED, 실측 검증 아님)** (verdict DONE은 설치 보고 반영·계획 갱신 범위, 작업 기록 `WORK-20261116-1421-KAIST-KAIST`, 원시 출력은 사용자 보관·MD 미확인): D-0 원인(나) — `~/.bash_history` 1928행 `kaist clean run_135043`, 당시 설치본은 `da1b3ea`. S-1 백업 `/var/backups/kaist-j6e-20261116_140238`, 해시 4개 일치, 설정 해시 `aea74690…` 유지. S-2 새 해시 7개 일치·권한 0755, 설정 해시 같음, health BOOT → READY. N-H 도우미 v6(`a392d04d`), v5는 `~/.local/bin/kaist.v5.bak`. N-2·HB-1은 생략, S-2 직전 stats `tx_hb`·`hb702_rx` 1분 600씩 → 10 Hz(REPORTED). **T-1** `run_140715` 29.8 s: sync 0.004/0.016 s, `metadata.yaml` 3개 OK, `--cleanup`·삭제 없음, 그러나 grade=NG(color 누락 1/886, consec 1, 0.1129 % > 0.1 %) → FAILED/VERIFY_FAIL → 계획 G. E-1 백업 `/var/backups/kaist-journald-20261116_140943`, persistent 500M, `--flush` 후 재부팅. N-3 `list-boots` 2·`-b -1` 있음, NRestarts 0, FAULT → DEGRADED 10 s, 14:14:28 `kaist-trigger` stop timeout(녹화 아님) → 계획 H.
+- **계획 G·H 추가 (11/16) — 문서 커밋만, 구현 없음**: `feat/jetson-rec-v2` `7f2c41d`(부모 `6e31539`, `jetson/j6e/J6e_plan.md`·`J6e_blocks.txt`만 변경, 코드 변경·시험 없음). 원격 tip(`ls-remote`) `7f2c41d` 일치. PC 사본 sha256은 저장소 blob과 일치. G: 짧은 녹화 비율 기준에 최소 허용치 — 계획 문서 제안은 안 1(`miss_est <= 3`이고 `max_consec <= 1`이면 USABLE). H: 종료 timeout(SIGTERM·`TimeoutStopSec`), 읽기 전용 블록 H-0. 남은 순서 G → H → A → J6-e-2. G·H 구현은 다음 지시 대기.
+- 근거(MD 읽기 전용 재검증, 2026-11-16 14:25 KST): 커밋 `7f2c41d` 로컬 객체 존재·부모 `6e31539` 일치. 원격 `feat/jetson-rec-v2` tip `7f2c41d`(`ls-remote`) = 기재와 일치, `6e31539`·`2faf442`·`b4da016`은 tip에 포함(ancestor). `2faf442`와 `7f2c41d` 사이 중간 커밋 `6e31539`(12:07 KST, `J6e_blocks.txt` S-2에 `analyze_bag_meta.py`·`kit_bag_info.py` 0755 설치 추가)는 별도 작업 기록 없음. 산출물 sha256 3건 일치(`J6e_plan.md` `407696F8…BE2E57`, `J6e_blocks.txt` `C2512422…B3441A`, `STATUS.md` `2C3117BA…FD44E3` — STATUS는 대조만, 미수정). 블록 구문(`bash -n`)은 작업 기록 기재, MD 미재실행. 젯슨 설치 수치·로그는 REPORTED(실측 검증 아님).
+
 ## 다음
-- **대기(1156)**: J6-e 젯슨 설치·블록 실행은 사용자 검토 뒤. D-0(`run_135043` 원인, 읽기 전용) 먼저, 키트 수정은 원인이 키트일 때만. 블록 `J6e_blocks.txt`(`2faf442`). **실기 미실행**.
-- C 원인 [미확인]: `b4da016`에 SSD 모드 삭제 방어는 들어갔으나, `run_135043` 폴더째 삭제 원인은 젯슨 D-0 확인 전. 가설은 설치본·`kaist clean`·시계 되감김(1130 계획 문서).
-- (이력, 1130) J6-e B·C·D 코드는 `b4da016`, 블록은 `2faf442`(커밋 메시지에 Approved 2026-11-16 11:39 기재). A·J6-e-2 나머지·F는 미착수.
+- **결정 필요(1421)**: 계획 G(짧은 녹화 판정 최소 허용치, 문서 제안 안 1=USABLE)와 H(종료 timeout, 블록 H-0 결과 대기). 구현은 다음 지시 대기. 남은 순서 G → H → A → J6-e-2. F는 A와 함께 결정(제안만).
+- (이력, 1421, REPORTED) J6-e 젯슨 설치(14:02~14:15, 사용자 VNC) 및 D-0 원인(`kaist clean run_135043`). 이 기록의 커밋 `7f2c41d`는 문서만, 코드 변경 없음.
+- (이력, 1130·1156) J6-e B·C·D 코드는 `b4da016`, 블록은 `2faf442`→`6e31539`(작업 기록 없음)→`7f2c41d`.
 - 결정 필요(1645): verify 허용 기준 — 프레임 1개 누락으로 NG 판정됨(T-2). J6-e-1 3단계 판정(GOOD/USABLE/NG)이 대안으로 코드·시험 완료(1730, T-2 = GOOD) — **젯슨 설치는 LED 결정 뒤**.
 - 결정 필요(1625·1645): 녹화 중 젯슨이 세션을 혼자 닫을 때 보드 알림 — J6-d 안 B(최종 REC_ACK 자발 송신)+안 A. 본부장 결정·동료 합의·규격 v0.12. 동료 메시지 초안은 `J6d_led_proposal.md` 5절(발송은 사용자 승인 뒤).
 - 30 s 넘는 백그라운드 검증 경로 실기 확인(T-2 검증 1.66 s라 경로를 타지 않음, 1645).
@@ -163,13 +167,15 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - 열린 질문: 현장 컬러 auto_exposure_priority — J5 3)으로 보류(현재 장치 값 `False`, 방식 A 코드는 push하지 않은 로컬 브랜치에만). 어두우면 fps 29.4~29.6으로 verify NG 재발 가능. NTP 미동기 시 kaist-start 정책, 대기 점검 eMMC 20 GB vs 녹화 중 경고 25 GB 정합.
 
 ## 막힌 것
+- (11/16 설치, REPORTED, 1421) T-1 `run_140715` 29.8 s grade=NG — color 누락 1/886(0.1129 % > 0.1 %, consec 1) → FAILED/VERIFY_FAIL. 계획 G(구현 없음).
+- (11/16 설치, REPORTED, 1421) 재부팅 직전 14:14:28 `kaist-trigger` stop timeout(녹화 아님). 계획 H, 블록 H-0 미실행.
 - (11/12 과수원, REPORTED, 1130) 부팅마다 시계 13:48:54, 폴더 시각 겹침 → 계획 A, F.
-- (11/12 과수원, REPORTED, 1130) STOP 직후 전원 차단: `metadata.yaml` 0 B, `bag_meta` 손상, `events.csv` NUL 439 B, 그러나 verify OK(`run_141901`) → 계획 B, D. 저장소 `b4da016`에 대응 코드 있음, **젯슨 미설치**.
-- (11/12 과수원, REPORTED, 1130) `run_135043`(sid `3F588DC4C74840F9`) 폴더째 삭제, SSD 모드 → 계획 C. 계획 문서 기준 저장소 코드에는 폴더째 삭제 경로가 없음. `b4da016`에 SSD 모드 삭제 방어 있음, **젯슨 미설치·D-0 미실행** [미확인].
-- (11/12 과수원, REPORTED, 1130) journald 재부팅 때 소실 → 계획 E. 블록 E-1만 작성, **미실행**.
+- (11/12 과수원, REPORTED, 1130) STOP 직후 전원 차단: `metadata.yaml` 0 B, `bag_meta` 손상, `events.csv` NUL 439 B, 그러나 verify OK(`run_141901`) → 계획 B, D. 저장소 `b4da016` 대응 코드는 11/16 설치 보고(REPORTED, 1421). T-1에서 sync·`metadata.yaml` 3개 OK·삭제 없음(REPORTED).
+- (해소, REPORTED, 1421) `run_135043`(sid `3F588DC4C74840F9`) 폴더째 삭제 — D-0: 사람이 `kaist clean run_135043` 실행(`~/.bash_history` 1928행). 당시 설치본은 `da1b3ea`(키트 원인 아님). `b4da016` 삭제 방어는 11/16 설치 보고(REPORTED).
+- (해소, REPORTED, 1421) journald 재부팅 때 소실 — E-1 persistent 500M, N-3 `list-boots` 2·`-b -1` 있음(사용자 VNC).
 - (11/12 과수원, REPORTED, 1130) 보드 RAW 0x440~0x442 0건 → 보드 쪽.
 - T-2(약 25분 SSD 녹화) verify NG — color 1프레임 누락(miss_est 1). 현장 원인(손실 단계) [미확인] (1645, REPORTED).
-- 보드 HB 0x702 1 Hz(규격 10 Hz) → 보드 쪽 수정 요청 또는 `link_lost_s` 상향 결정 필요(1530·1645: 0x702 한 번 누락으로 2 s 끊김 → 녹화 종료 위험). 1 Hz에서는 프레임 하나만 잃어도 2.0 s에 걸릴 수 있음 [추정](작업 기록 1037).
+- 보드 HB 0x702 1 Hz(규격 10 Hz) 이슈(1530·1645) — 11/16 설치 시 S-2 직전 stats `tx_hb`·`hb702_rx` 1분 600씩 → 10 Hz(REPORTED, 1421, N-2·HB-1 생략). 11/11 1 Hz 관측의 원인 변화 여부는 [미확인].
 - J6-b 현장 [미확인]: 부팅 직후 rc=1 실제 원인(클럭 미고정 또는 키트 파일 없음, 클럭으로 [추정]), 대기 중 health READY/DEGRADED 여부, RAW 수신 0 원인(보드 미구현 [추정]), START 7~8 s 항목별 내역.
 - (해소, REPORTED) SSD `/data` 미마운트 문제 — 11/11 SSD `/dev/nvme0n1p1`·fstab `nofail`·`/data` orin:orin 마운트(본부장 보고, 1530), T-1 SSD 녹화 확인(1645). 이전: eMMC 시험 녹화가 키트 20 GB 하한에 걸릴 수 있음(C-2 재실행 21→19 GB low_space 정지 관측).
 - Jetson 링크 불안정(13:56~14:01 손실, 14:11:57~14:22:54 SSH 끊김), 원인 [미확인] — Wi-Fi 절전 off 뒤 끊김 없음, 절전 원인은 [추정].
