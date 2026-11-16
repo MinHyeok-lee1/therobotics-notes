@@ -65,7 +65,8 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - Git 태그: `v1.0.2-shipping-build-stabilization` (저장소 `02_stm32-dw3000-g474re`)
 - 태그 대상 커밋: `e49567af815828538b7d748a85ac608f0041fba2` (`docs: update task board for Phase J clean provenance delivery rebuild`, 2026-10-02)
 - 산출물: `delivery/firmware_product_ch9.bin`
-- 문서 기준 바이트·SHA-256: [[AI_ENGINEERING_HANDOVER]] 기재값 (58,160 B / `615EEC2487330845A293BAAB1A435BC91434361B0F7265AC12AFE434E1505980`). 본 허브 수정으로 태그·바이너리를 변경하지 않음.
+- 현행 바이트·SHA-256: 58,160 B / `C96F7EF9E0B8BBB4C9226F06DC1B2EBC91A6B9DE0F1B776A044ADB2CA9BBE2D5` (2026-11-02 `9e7e91d`, `chore: CH9 Formal Shipping을 검증된 fde8d4f 산출물로 교체`. MD가 작업 트리와 해당 커밋 blob을 재해시해 일치 확인. `9e7e91d`는 원격 `main` tip과 일치). 본 허브 수정으로 태그·바이너리를 변경하지 않음.
+- 이력: `615EEC2487330845A293BAAB1A435BC91434361B0F7265AC12AFE434E1505980`(56,108 B)는 2026-10-02 출하 태그 대상 `e49567af`·`f68b35d` 산출물. 02 저장소 `docs/task.md` 236·253행에 이전 해시가 남아 있음(저장소 미수정, 불일치만 기록). 해당 행은 git=`f8dce32c4d9a`로 적혀 있으나, 그 커밋의 실제 delivery blob은 56,108 B / `3380BFCA0AC7FDDCE82842291D6995AFA2C7BCFC7B5F30A07EF6A07785E44644`(MD 재해시).
 - 검증: 출하 기준선 **동결 유지**. 아래 연구 경로와 독립.
 
 ### 2. 현재 Product 개발 기준선 (`02` main)
@@ -117,7 +118,7 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - **판정 (1548, VERIFIED, 이민혁 15:48; 1555에서 정리 승인 재확인)**: 25Hz 측정/CAN 5Hz 실험 빌드와 거리 성능 개선은 보류 유지. 개발 목표는 (1) PDoA+TWR 결합 (2) 가림·반사 때 추종 방향이 튀는 문제 (3) 결합 로직 모듈화. TWR 거리는 방향 신뢰도 평가에만 쓰고, 거리 정확도·측정 주기 상향은 독립 목표로 추진하지 않음. Product/Shipping 기준선과 보호 브랜치는 변경하지 않음. hold 한도 255 변경은 증거 저장 후 폐기(`C:\HIL\HOLD_LIMIT_EVIDENCE_20261116`, sha256 3건 MD 일치, 02 clean·delivery 불변 기재).
 - **지금 (확인된 사실)**
   - `02_stm32-dw3000-g474re` 현재 체크아웃·로컬 `main` tip = `a5400ef`(부모 `9f68d3c`, 2026-11-12 18:01, `fix(uwb): validate stored CRC before role recovery`). **로컬만**: 원격 `main`(`ls-remote`) = `9e7e91d`, `codex/hold-window-25hz` 원격 브랜치 없음. 출하 기준선(1항)·출하 태그 변경 아님.
-  - 현재 `delivery/firmware_product_ch9.bin` sha256 `C96F7EF9E0B8BBB4C9226F06DC1B2EBC91A6B9DE0F1B776A044ADB2CA9BBE2D5`(58,160 B, 1545 기재와 일치, MD 재계산). 1항 핸드오버 기재값(`615EEC24…`)과의 차이는 [미확인] — 1항 문구·출하 태그는 변경하지 않음.
+  - 현재 `delivery/firmware_product_ch9.bin` sha256 `C96F7EF9E0B8BBB4C9226F06DC1B2EBC91A6B9DE0F1B776A044ADB2CA9BBE2D5`(58,160 B, 1545·1745·MD 재해시 일치). 1항 현행 해시를 이 값으로 갱신(1745). 이전 기재 `615EEC24…`(56,108 B)는 2026-10-02 이력. 출하 태그는 변경하지 않음. 02 `docs/task.md` 236·253행에 이전 해시가 남아 있음(저장소 미수정).
   - 정리(PF4, 1605, REPORTED): 병합 완료 로컬 브랜치 5개만 삭제. A(캐시·빈 폴더·build)는 실행 환경 정책 차단, experiment 3개는 미병합으로 건너뜀, worktree 5개·아카이브 태그는 보존/미생성, D 보류. 원인은 PF5(1620, REPORTED)에서 확인했고, 1622 지시로 남은 정리는 현 상태로 둠.
 - **결합·가림 기존 기록 (PF6~PF8, REPORTED, MD 원문 재독 없음)**
   - PF6: `codex/fusion-offline-design`에 가림·반사 방향 튐의 명시 기록이 검색되지 않음. 결합 설계는 거리(5Hz 필터) 중심, main 코드 반영 없음(작업 기록).
@@ -125,7 +126,7 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
   - PF8: main NLOS는 단일 프레임 고정 임계, AH2의 롤링·페어별 학습 임계와 다름. `los_conf`는 KF R·UART·품질 HOLD에 사용. PDoA 방향 경로 전달 여부는 [미확인]. AJ0(2026-09-10) 'PDoA 단독 조향 권한 NO-GO'와의 관계(결합이 그 결정 안인지)는 결정권자 확인이 남아 있음.
 - **모듈화 명세-코드 정합 (PF9·PF10 + 본부장 판정(UWB 봇 전달) 17:32)**
   - 방향 enum 일치·0x240 현재 동작(default OFF, 250ms·새 결과만, 최대 4 Hz)은 [[UWB모듈화_허브]] 5절 및 명세 v0.11 md 비고에 반영. `botbox-stm32` `d0677a6`는 **로컬만**(원격 `main` `321ccc1`과 분기). 코드 변경 없음.
-- **결정권자 결정 (1740, UWB 봇 전달, 2026-11-16 17:35)**: 2026-09-10 'PDoA 단독 조향 권한 PRODUCT NO-GO'를 다시 연다. PDoA 단독 좌우 판정 고도화를 시도하고, 안 되면 포기한다. 이전 목표 판정 중 'PDoA 단독 LR 경로는 택하지 않음'(1530·1548 취지)은 이 결정으로 대체. 기준점 `codex/pdoa-calibration-impl` `b858d92`(2026-11-06, AF, 부모 `80c179b`). MD 재검증: 객체 존재, 원격 같은 브랜치 tip과 일치(기록의 pushed:false와 다름 — 원격 `main`에는 없음). 작업 기록 문서 2개 blob 존재, `C:\HIL\PDOA_CAL_AF`·`C:\HIL\PDOA_CAL_M\worktree` 존재. 출하 delivery sha256 `C96F7EF9…BE2D5` 유지(MD 재확인). AF 수치·게이트 기본값·SOFTWARE VERIFIED는 작업 기록 기재, MD 원문 재독 없음. 남은 항목(로봇 장착 후 부호 재확인 등)은 물리 조건 필요. 다음은 PF11(LR 코드·설계 정합, 출력 연결 경로, 읽기 전용).
+- **결정권자 결정 (1740, UWB 봇 전달, 2026-11-16 17:35)**: 2026-09-10 'PDoA 단독 조향 권한 PRODUCT NO-GO'를 다시 연다. PDoA 단독 좌우 판정 고도화를 시도하고, 안 되면 포기한다. 이전 목표 판정 중 'PDoA 단독 LR 경로는 택하지 않음'(1530·1548 취지)은 이 결정으로 대체. 기준점 `codex/pdoa-calibration-impl` `b858d92`(2026-11-06, AF, 부모 `80c179b`). MD 재검증: 객체 존재, 원격 같은 브랜치 tip과 일치(1745에서 기록 `pushed:true`로 정정. push 시점·주체 [미확인]. 원격 `main`에는 없음). 작업 기록 문서 2개 blob 존재, `C:\HIL\PDOA_CAL_AF`·`C:\HIL\PDOA_CAL_M\worktree` 존재. 출하 delivery sha256 `C96F7EF9…BE2D5` 유지(MD 재확인). AF 수치·게이트 기본값·SOFTWARE VERIFIED는 작업 기록 기재, MD 원문 재독 없음. 남은 항목(로봇 장착 후 부호 재확인 등)은 물리 조건 필요. 다음은 PF11(LR 코드·설계 정합, 출력 연결 경로, 읽기 전용).
 - **다음**: PF11. 모듈화 타사 배포 전 주기 재검토. 25Hz 재개는 결정권자 지시 시에만. 로컬 `main`(`a5400ef`) push 여부는 저장소 소유·본부장 결정.
 - **막힌 것**: 루트·02 `NEXT_STEPS.md`·`docs/task.md` 정합 갱신은 UWB 소유(MD 미수정). 책상 보드 2대로는 3앵커 실기·CAN 5Hz 수신 확인 불가(1525).
 
