@@ -6,7 +6,7 @@ team:
   - HW
   - SW
 created: 2026-10-26
-updated: 2026-11-12
+updated: 2026-11-16
 tags: []
 ---
 
@@ -110,6 +110,23 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - **출하 기준선(1항) 변경 아님**: 문서도 정식 출하 기준은 `Product-Release-CH9`(CH9 5 Hz)·`delivery/firmware_product_ch9.bin`이며 위 두 BIN은 25 Hz 실험 기준선이라고 명시. 출하 태그 `v1.0.2-shipping-build-stabilization` 그대로(태그 미변경). 2항 "현재 Product 개발 기준선" HEAD는 `ff5e3da`에서 `9f68d3c`(로컬, 미push)로 이동.
 - **다음**: N=2/3 실기·실제 CAN 송신 성능·물리 Wake-up 검증, 로컬 15커밋 push 여부(저장소 소유·본부장 결정). 메인보드(`botbox-stm32`) 쪽 25 Hz 거리 CAN 수신 연동은 별도.
 - **막힌 것**: 이 커밋들의 작성 주체·시험(빌드·호스트 시험) 원문은 작업 기록에 없음 [미확인]. 루트 `NEXT_STEPS.md`·STATUS 정합 갱신은 UWB 소유(MD 미수정).
+
+
+### 7. MD 자동 문서화 반영 — `WORK-20261116-1525`~`1730` (2026-11-16 17:37 KST)
+- 근거: UWB 봇 작업 기록 17건(시간순) + MD 읽기 전용 재검증. 후속 대기로 대체된 `1615`(PF5 대기)·`1622`(PF6 대기)는 superseded. NEXT_STEPS.md·STATUS는 미수정. 미push 커밋은 로컬만.
+- **판정 (1548, VERIFIED, 이민혁 15:48; 1555에서 정리 승인 재확인)**: 25Hz 측정/CAN 5Hz 실험 빌드와 거리 성능 개선은 보류 유지. 개발 목표는 (1) PDoA+TWR 결합 (2) 가림·반사 때 추종 방향이 튀는 문제 (3) 결합 로직 모듈화. TWR 거리는 방향 신뢰도 평가에만 쓰고, 거리 정확도·측정 주기 상향은 독립 목표로 추진하지 않음. Product/Shipping 기준선과 보호 브랜치는 변경하지 않음. hold 한도 255 변경은 증거 저장 후 폐기(`C:\HIL\HOLD_LIMIT_EVIDENCE_20261116`, sha256 3건 MD 일치, 02 clean·delivery 불변 기재).
+- **지금 (확인된 사실)**
+  - `02_stm32-dw3000-g474re` 현재 체크아웃·로컬 `main` tip = `a5400ef`(부모 `9f68d3c`, 2026-11-12 18:01, `fix(uwb): validate stored CRC before role recovery`). **로컬만**: 원격 `main`(`ls-remote`) = `9e7e91d`, `codex/hold-window-25hz` 원격 브랜치 없음. 출하 기준선(1항)·출하 태그 변경 아님.
+  - 현재 `delivery/firmware_product_ch9.bin` sha256 `C96F7EF9E0B8BBB4C9226F06DC1B2EBC91A6B9DE0F1B776A044ADB2CA9BBE2D5`(58,160 B, 1545 기재와 일치, MD 재계산). 1항 핸드오버 기재값(`615EEC24…`)과의 차이는 [미확인] — 1항 문구·출하 태그는 변경하지 않음.
+  - 정리(PF4, 1605, REPORTED): 병합 완료 로컬 브랜치 5개만 삭제. A(캐시·빈 폴더·build)는 실행 환경 정책 차단, experiment 3개는 미병합으로 건너뜀, worktree 5개·아카이브 태그는 보존/미생성, D 보류. 원인은 PF5(1620, REPORTED)에서 확인했고, 1622 지시로 남은 정리는 현 상태로 둠.
+- **결합·가림 기존 기록 (PF6~PF8, REPORTED, MD 원문 재독 없음)**
+  - PF6: `codex/fusion-offline-design`에 가림·반사 방향 튐의 명시 기록이 검색되지 않음. 결합 설계는 거리(5Hz 필터) 중심, main 코드 반영 없음(작업 기록).
+  - PF7: AH2는 ip_pwr_mean 등 롤링 통계로 가림 분류(BA 약 0.76~0.83 기재). main의 `nlos_score`/`los_conf`와 매핑은 PF8.
+  - PF8: main NLOS는 단일 프레임 고정 임계, AH2의 롤링·페어별 학습 임계와 다름. `los_conf`는 KF R·UART·품질 HOLD에 사용. PDoA 방향 경로 전달 여부는 [미확인]. AJ0(2026-09-10) 'PDoA 단독 조향 권한 NO-GO'와의 관계(결합이 그 결정 안인지)는 결정권자 확인이 남아 있음.
+- **모듈화 명세-코드 정합 (PF9·PF10 + 본부장 판정(UWB 봇 전달) 17:32)**
+  - 방향 enum 일치·0x240 현재 동작(default OFF, 250ms·새 결과만, 최대 4 Hz)은 [[UWB모듈화_허브]] 5절 및 명세 v0.11 md 비고에 반영. `botbox-stm32` `d0677a6`는 **로컬만**(원격 `main` `321ccc1`과 분기). 코드 변경 없음.
+- **다음**: PDoA+TWR 결합이 'PDoA 단독 조향 NO-GO' 안에 있는지 확인(1636). 모듈화 타사 배포 전 주기 재검토. 25Hz 재개는 결정권자 지시 시에만. 로컬 커밋 push 여부는 저장소 소유·본부장 결정.
+- **막힌 것**: 루트·02 `NEXT_STEPS.md`·`docs/task.md` 정합 갱신은 UWB 소유(MD 미수정). 책상 보드 2대로는 3앵커 실기·CAN 5Hz 수신 확인 불가(1525).
 
 ## 9. 노트 목록
 
