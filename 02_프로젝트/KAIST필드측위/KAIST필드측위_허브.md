@@ -117,7 +117,7 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - **다음**: V11a(stop 요청 경로)·V11b(SIGKILL→Restart 경로) 실기 시험. PASS 기록 시 Judge 재판정 대상.
 - **막힌 것**: V11a/V11b 실기 결과 없음(문서 기준) — 동작 확정 아님. V11b에서 stop 미전파 시 녹화 잔류 가능성 [추정](Judge 의견, A 범위 밖 잔여 시험).
 
-## 지금 (2026-11-16 KST 갱신 · MD 자동 문서화 J1~J7, J6-b 현장 실행·J6-c·저장 위치 절·J6-c 2차/현장·J6-d 제안·J6-e-1·도우미 v5·J6-e 계획·11/12 과수원)
+## 지금 (2026-11-16 KST 갱신 · MD 자동 문서화 J1~J7, J6-b 현장 실행·J6-c·저장 위치 절·J6-c 2차/현장·J6-d 제안·J6-e-1·도우미 v5·J6-e 계획·11/12 과수원·J6-e B/C/D·키트 v2.6)
 - 근거: KAIST 봇 작업 기록 `RCPT-20261109-1645`·`RCPT-20261110-1054`·`RCPT-20261110-1240`·`RCPT-20261110-1408`(-KAIST-KAIST, OBSERVED) + MD 읽기 전용 재검증(원격 `ls-remote`, 산출물 sha256 9건 일치). 테스트 수치는 보고서·로그 원문 기준이며 MD 재실행 없음.
 - **J1~J1c (11/9) — 시뮬 범위 완료** (verdict DONE): `botbox-stm32` `feat/kaist-jetson-link`에 Jetson 녹화 트리거 수신 서비스·키트 v2.2. `b21f0e2` → `c3a2ee7` → `8004a97`, 원격 tip `8004a97` 일치. J1-c 보고서: 박스 pytest 94 passed / PC 71 passed·23 skipped, shellcheck error 0, visudo parsed OK. Jetson 실기 설치·메인보드 왕복은 범위 밖.
 - **J2 (11/10) — 시뮬 범위 완료** (verdict DONE): `feat/jetson-if4-rx`에 IF-4 UART 수신 모니터(`jetson/if4/`), `11a7b99` = 원격 tip 일치. J2 보고서: 박스 if4 42 passed·kaist_trigger 94 passed, PC if4 40 passed·2 skipped. 60초 socket:// 시뮬 PASS는 작업 기록·보고서 기재. 실기 `/dev/ttyTHS1` 수신은 범위 밖.
@@ -143,9 +143,13 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - **도우미 v5·J6-e 계획 (11/16) — 커밋·원격 반영, 구현 없음** (verdict DONE은 계획·헬퍼 커밋 범위, 같은 작업 기록): `feat/jetson-rec-v2` `93dbd7a`(부모 `ef3b884`, `jetson/tools/kaist` 모드 100755·LF, sha256 `D5281DD7C49428D265B4263C37BD1CB64B980AE671AE4AFE0D3C09303DF62861`, 함께 `jetson/tools/.gitattributes` 추가) → `29bcc7c`(부모 `93dbd7a`, `jetson/j6e/J6e_plan.md`만 추가, 계획만·구현 없음). 원격 tip(`ls-remote`) `29bcc7c` 일치. PC 사본 `J6_rec_v2_20261110/J6e_plan.md` sha256 `27451DA447A80F8C24508DBCB6ED0ABF9294F7D9703130BE635414347C89B50E` = 저장소 blob. 우선순위 제안: C(SSD 모드 녹화 삭제 금지) > B(STOP 후 sync+metadata 검사) > D(`events.csv` fsync) > E(journald 영구 저장) > A(부팅 번호 정렬) > J6-e-2 나머지. J6-e 구현은 사용자 승인 대기. 작업 기록 기재 시험(박스 `kaist_trigger` `ef3b884` 코드 237 passed 1 skipped, J6-e-2 WIP stash 별도 worktree 248 passed 1 skipped·미커밋)은 MD 이번 재실행 없음.
 - 근거(MD 읽기 전용 재검증, 2026-11-16 11:32 KST): 커밋 2건 로컬 객체 존재·부모 일치. 원격 `feat/jetson-rec-v2` tip `29bcc7c`(`ls-remote`) = 기재와 일치, `93dbd7a`는 tip에 포함(ancestor). 산출물 sha256 3건 일치(`jetson/tools/kaist`, `J6e_plan.md`, `STATUS.md` — STATUS는 대조만, 미수정). 필드 수치·젯슨 수동 변경은 REPORTED(실측 검증 아님).
 
+- **J6-e B·C·D 구현·키트 v2.6·도우미 v6 (11/16) — 코드·박스 시험 완료, 젯슨 미설치** (verdict DONE은 코드·블록 작성 범위, 작업 기록 `WORK-20261116-1156-KAIST-KAIST`): `feat/jetson-rec-v2` `b4da016`(부모 `29bcc7c`, B: STOP 끝·검증 뒤 sync 후 최종 REC_ACK, `metadata.yaml` 비거나 없으면 verify NG `index_missing`, C: SSD 모드 삭제 방어, D: `events.csv` 줄마다 fsync·NUL 무시, 키트 v2.6, 도우미 v6) → `2faf442`(부모 `b4da016`, `jetson/j6e/J6e_blocks.txt`만 추가). 원격 tip(`ls-remote`) `2faf442` 일치. E·HB는 블록만(E-1 journald `Storage=persistent`·`SystemMaxUse=500M`, HB-1 읽기 전용 확인) — 이 커밋들에 기능 구현 아님. 박스 시험 원문 확인: `box_pytest_b4da016_kaist_trigger.txt` 265 passed(sha256 일치), `box_pytest_b4da016_if4_root.txt` if4 41 passed 1 skipped·루트 318 passed(sha256 일치). 블록 구문(`bash -n`)은 작업 기록 기재, MD 미재실행. **젯슨에는 설치·블록 실행하지 않음** — 사용자 검토 대기(실기 완료 아님). 블록 순서: D-0(읽기 전용, `run_135043` 원인) → PC-1 → N-1 → S-1 → S-2 → N-H → N-2 → T-1 → HB-1 → E-1 → 재부팅 → N-3, 되돌리기 R-1·R-E. 키트 수정은 원인이 키트일 때만. J6-e-2 WIP stash는 유지·미혼합(작업 기록). 커밋 메시지에 Approved 2026-11-16 11:39 기재.
+- 근거(MD 읽기 전용 재검증, 2026-11-16 11:59 KST): 커밋 2건 로컬 객체 존재·부모 일치. 원격 `feat/jetson-rec-v2` tip `2faf442`(`ls-remote`) = 기재와 일치, `b4da016`은 tip에 포함(ancestor). 산출물 sha256 6건 일치(`kaist_jetson_b4da016.tar`, `J6e_blocks.txt`=저장소 blob, `jetson/tools/kaist` v6, pytest 원문 2건, `STATUS.md` — STATUS는 대조만, 미수정). 젯슨 실기 없음.
+
 ## 다음
-- **결정 필요(1130)**: J6-e 구현 승인 — 우선순위 제안 C > B > D > E > A > J6-e-2 나머지. 계획만 커밋됨(`29bcc7c`, `jetson/j6e/J6e_plan.md`). 구현 없음.
-- C 원인 [미확인]: 계획 문서 기준 저장소 코드에는 폴더째 삭제 경로가 없음. 젯슨 읽기 전용 확인 필요(설치본·`kaist clean`·시계 되감김 가설).
+- **대기(1156)**: J6-e 젯슨 설치·블록 실행은 사용자 검토 뒤. D-0(`run_135043` 원인, 읽기 전용) 먼저, 키트 수정은 원인이 키트일 때만. 블록 `J6e_blocks.txt`(`2faf442`). **실기 미실행**.
+- C 원인 [미확인]: `b4da016`에 SSD 모드 삭제 방어는 들어갔으나, `run_135043` 폴더째 삭제 원인은 젯슨 D-0 확인 전. 가설은 설치본·`kaist clean`·시계 되감김(1130 계획 문서).
+- (이력, 1130) J6-e B·C·D 코드는 `b4da016`, 블록은 `2faf442`(커밋 메시지에 Approved 2026-11-16 11:39 기재). A·J6-e-2 나머지·F는 미착수.
 - 결정 필요(1645): verify 허용 기준 — 프레임 1개 누락으로 NG 판정됨(T-2). J6-e-1 3단계 판정(GOOD/USABLE/NG)이 대안으로 코드·시험 완료(1730, T-2 = GOOD) — **젯슨 설치는 LED 결정 뒤**.
 - 결정 필요(1625·1645): 녹화 중 젯슨이 세션을 혼자 닫을 때 보드 알림 — J6-d 안 B(최종 REC_ACK 자발 송신)+안 A. 본부장 결정·동료 합의·규격 v0.12. 동료 메시지 초안은 `J6d_led_proposal.md` 5절(발송은 사용자 승인 뒤).
 - 30 s 넘는 백그라운드 검증 경로 실기 확인(T-2 검증 1.66 s라 경로를 타지 않음, 1645).
@@ -160,9 +164,9 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 
 ## 막힌 것
 - (11/12 과수원, REPORTED, 1130) 부팅마다 시계 13:48:54, 폴더 시각 겹침 → 계획 A, F.
-- (11/12 과수원, REPORTED, 1130) STOP 직후 전원 차단: `metadata.yaml` 0 B, `bag_meta` 손상, `events.csv` NUL 439 B, 그러나 verify OK(`run_141901`) → 계획 B, D.
-- (11/12 과수원, REPORTED, 1130) `run_135043`(sid `3F588DC4C74840F9`) 폴더째 삭제, SSD 모드 → 계획 C. 계획 문서 기준 저장소 코드에는 폴더째 삭제 경로가 없음 — 젯슨 설치본·`kaist clean`·시계 되감김 가설, 읽기 전용 확인 필요 [미확인].
-- (11/12 과수원, REPORTED, 1130) journald 재부팅 때 소실 → 계획 E.
+- (11/12 과수원, REPORTED, 1130) STOP 직후 전원 차단: `metadata.yaml` 0 B, `bag_meta` 손상, `events.csv` NUL 439 B, 그러나 verify OK(`run_141901`) → 계획 B, D. 저장소 `b4da016`에 대응 코드 있음, **젯슨 미설치**.
+- (11/12 과수원, REPORTED, 1130) `run_135043`(sid `3F588DC4C74840F9`) 폴더째 삭제, SSD 모드 → 계획 C. 계획 문서 기준 저장소 코드에는 폴더째 삭제 경로가 없음. `b4da016`에 SSD 모드 삭제 방어 있음, **젯슨 미설치·D-0 미실행** [미확인].
+- (11/12 과수원, REPORTED, 1130) journald 재부팅 때 소실 → 계획 E. 블록 E-1만 작성, **미실행**.
 - (11/12 과수원, REPORTED, 1130) 보드 RAW 0x440~0x442 0건 → 보드 쪽.
 - T-2(약 25분 SSD 녹화) verify NG — color 1프레임 누락(miss_est 1). 현장 원인(손실 단계) [미확인] (1645, REPORTED).
 - 보드 HB 0x702 1 Hz(규격 10 Hz) → 보드 쪽 수정 요청 또는 `link_lost_s` 상향 결정 필요(1530·1645: 0x702 한 번 누락으로 2 s 끊김 → 녹화 종료 위험). 1 Hz에서는 프레임 하나만 잃어도 2.0 s에 걸릴 수 있음 [추정](작업 기록 1037).
