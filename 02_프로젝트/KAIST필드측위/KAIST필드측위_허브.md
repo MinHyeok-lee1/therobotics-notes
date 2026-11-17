@@ -117,7 +117,7 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - **다음**: V11a(stop 요청 경로)·V11b(SIGKILL→Restart 경로) 실기 시험. PASS 기록 시 Judge 재판정 대상.
 - **막힌 것**: V11a/V11b 실기 결과 없음(문서 기준) — 동작 확정 아님. V11b에서 stop 미전파 시 녹화 잔류 가능성 [추정](Judge 의견, A 범위 밖 잔여 시험).
 
-## 지금 (2026-11-17 KST 갱신 · MD 자동 문서화 J1~J7, J6-b 현장 실행·J6-c·저장 위치 절·J6-c 2차/현장·J6-d 제안·J6-e-1·도우미 v5·J6-e 계획·11/12 과수원·J6-e B/C/D·키트 v2.6·J6-e 설치(REPORTED)·계획 G/H·J6-e 3차·1단계(REPORTED))
+## 지금 (2026-11-17 KST 갱신 · MD 자동 문서화 J1~J7, J6-b 현장 실행·J6-c·저장 위치 절·J6-c 2차/현장·J6-d 제안·J6-e-1·도우미 v5·J6-e 계획·11/12 과수원·J6-e B/C/D·키트 v2.6·J6-e 설치(REPORTED)·계획 G/H·J6-e 3차·1단계(REPORTED)·IF-4 명세 검토·C9/C10)
 - 근거: KAIST 봇 작업 기록 `RCPT-20261109-1645`·`RCPT-20261110-1054`·`RCPT-20261110-1240`·`RCPT-20261110-1408`(-KAIST-KAIST, OBSERVED) + MD 읽기 전용 재검증(원격 `ls-remote`, 산출물 sha256 9건 일치). 테스트 수치는 보고서·로그 원문 기준이며 MD 재실행 없음.
 - **J1~J1c (11/9) — 시뮬 범위 완료** (verdict DONE): `botbox-stm32` `feat/kaist-jetson-link`에 Jetson 녹화 트리거 수신 서비스·키트 v2.2. `b21f0e2` → `c3a2ee7` → `8004a97`, 원격 tip `8004a97` 일치. J1-c 보고서: 박스 pytest 94 passed / PC 71 passed·23 skipped, shellcheck error 0, visudo parsed OK. Jetson 실기 설치·메인보드 왕복은 범위 밖.
 - **J2 (11/10) — 시뮬 범위 완료** (verdict DONE): `feat/jetson-if4-rx`에 IF-4 UART 수신 모니터(`jetson/if4/`), `11a7b99` = 원격 tip 일치. J2 보고서: 박스 if4 42 passed·kaist_trigger 94 passed, PC if4 40 passed·2 skipped. 60초 socket:// 시뮬 PASS는 작업 기록·보고서 기재. 실기 `/dev/ttyTHS1` 수신은 범위 밖.
@@ -158,8 +158,16 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
   - `kaist selftest`: 젯슨에서 한 줄(읽기 전용, sudo·sleep 없음)로 설치 해시(manifest, 설치 때마다 갱신, 목록 밖 파일 WARN)·유닛·conf·서비스·`/data`·보드 Hz(stats 줄 2개, 미만 SKIP)·health·최근 세션 — 작업 기록 기재, MD 젯슨 미실행.
 - 근거(MD 읽기 전용 재검증, 2026-11-17 09:43 KST): 작업 기록 sha256 `4FB88D186DE4D9128DCF0EB254F0DF7FC4D931DF2CA4F0C41F04A070CFFAC957` 일치. 커밋 7건 로컬 객체 존재·부모 사슬 일치(C7 부모 = C6). 원격 tip `086181f` 일치. 산출물 sha256 4건 일치(`kaist_jetson_c44e0db.tar` `DF69F4C6…DC43F4`, `kaist_jetson_d84cdf9.tar` `7CE3DFCF…15DFA57`, `J6e_blocks.txt` `FAEEA66A…BCB5A0C`, `STATUS.md` `2EF0BC3F…6A2998` — STATUS는 대조만, 미수정). 박스 시험(C3 384 / C5 393 / C6 401 / tests/kaist 3 passed)은 작업 기록 기재, MD 미재실행. 젯슨 설치·시험 수치는 REPORTED.
 
+- **IF-4 명세 v0.11 정합 검토·C9/C10 (1048, 커밋·산출물은 MD 재검증, 젯슨 미실행)** (verdict DONE은 검토·커밋·블록 작성 범위, 작업 기록 `WORK-20261117-1048-KAIST-KAIST`): 읽기 전용 명세 대조 결과는 작업 기록 기재 — HB 배치·노드 ID 일치, KAIST 확장 ID(0x420/0x421/0x430/0x431, 0x440~0x442 UART 전용) v1.0 등록 권고, UART 921600 충족, USB-CDC는 핀 충돌(CAN1·USART1)로 HW 변경 필요. **Q1~Q3 A안은 잠정(KAIST 제안·사용자 미확정)** — 기록에 사용자 판정 근거 없음. 같은 시각(09:58) 이민혁 판정은 PDoA LR NVM save(1000)이며 IF-4 A안 채택 근거로 보지 않음. KAIST Q3 회신 시 재검토 기재.
+  - C9 `ad1d791`(부모 `086181f`, 10:46): 도우미 v9 — 0x702 state 2를 'board alive (fw sends RUN fixed) [state=2]'로 표시, selftest board-err WARN(+10/24h 또는 255, FAIL 아님, relink reset 무시). C10 `d2d7a00`(부모 `ad1d791`, 10:46): 1단계 블록 PC-5·S-11·N-11(녹화 제외)·R-5. 원격 `feat/jetson-rec-v2` tip(`ls-remote`) `d2d7a00` 일치. **C10 블록은 젯슨에서 아직 실행하지 않음**(작업 기록).
+  - ROS 2 브리지 계획(미구현): 별도 노드 `kaist-botbox-bridge`(rclpy)가 서비스 로컬 소켓으로 NAV/HB/OPS를 받아 `/botbox/nav/odom`(`nav_msgs/Odometry`)·`/botbox/nav/state`·`/botbox/ops_state`·`/diagnostics` 발행, seq 하한선 피팅 시각, bag_meta에 함께 녹화. 펌웨어 선행 기재: 0x410(명세), 0x411, SHADOW→0x412, NAV on UART4, `fw_build`/`proto_ver` 번호(UWB 봇 v1.0, 11/30).
+  - 모듈화 허브 겹침: 어제 5절(방향 enum·0x240 주기)과는 모순 없음. 모듈화 허브 'IF-4: USB-CDC 우선(기획)'과 이번 USB-CDC 핀 충돌 지적은 겹치나, 기획 문구는 이번 기록만으로 수정하지 않음.
+- 근거(MD 읽기 전용 재검증, 2026-11-17 10:50 KST): 작업 기록 sha256 `676884D23E7A17DBC6344FEE9B7E22F00401A3D761C961E798636F0DF137F161` 일치. 커밋 2건 존재·부모 일치. 원격 tip `d2d7a00` 일치. 산출물 sha256 일치(`kaist_jetson_ad1d791.tar` `F65669FF…16E5091`, 저장소 `jetson/tools/kaist` `D5FB020A…AAC896`, `MANIFEST.sha256` `E176591E…A7DB6E`, `J6e_blocks.txt` `BD223A29…129B21`). 박스 시험(C9 410 passed 등)은 작업 기록 기재, MD 미재실행. STATUS.md 미수정.
+- **모듈화 허브 5절**: 어제 반영분(enum 일치, 0x240 default OFF·250ms·최대 4 Hz, 명세 5 Hz는 납품 프로파일)과 이번 IF-4 검토는 대상이 달라 모순 없음. 모듈화 허브 미수정.
+
 ## 다음
-- **남은 일 (0941)**: (a) 다음 4단계 변경과 함께 키트 `stop_reason=system_shutdown`, (b) 수정 3(녹화 중 Why)은 다음 녹화에서 확인, (c) 0x702 상태 매핑·`err_count` 1→2는 동료 대기.
+- **남은 일 (1048)**: (a) 사용자가 C10 블록 PC-5/S-11/N-11 실행(1단계, 녹화 없음), (b) ROS 브리지 계획은 펌웨어 선행(0x410·0x411·SHADOW→0x412, UART4 NAV, 번호 체계).
+- **남은 일 (0941, 일부 유지)**: (a) 다음 4단계 변경과 함께 키트 `stop_reason=system_shutdown`, (b) 수정 3(녹화 중 Why)은 다음 녹화에서 확인. (c) 0x702 표시·board-err는 C9 도우미에 반영됐으나 젯슨 미적용·펌웨어/동료 측은 1048 (b)와 연계.
 - (이력, 0941, REPORTED) J6-e 3차(`c44e0db`)·1단계(`d84cdf9`/`086181f`) 설치·시험 통과 보고. 이전 계획 G·H '구현은 다음 지시 대기'(1421)는 이 3차 시험 보고(T-5 GOOD, S-9/N-9 sync=ok)로 대체. 구현 세부는 작업 기록 기재, MD 코드 재독 없음.
 - (이력, 1421, REPORTED) J6-e 젯슨 설치(14:02~14:15, 사용자 VNC) 및 D-0 원인(`kaist clean run_135043`). 이 기록의 커밋 `7f2c41d`는 문서만, 코드 변경 없음.
 - (이력, 1130·1156) J6-e B·C·D 코드는 `b4da016`, 블록은 `2faf442`→`6e31539`(작업 기록 없음)→`7f2c41d`.
