@@ -7,7 +7,7 @@ team:
   - HW
   - SW
 created: 2026-10-26
-updated: 2026-11-16
+updated: 2026-11-17
 tags: []
 ---
 
@@ -117,7 +117,7 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - **다음**: V11a(stop 요청 경로)·V11b(SIGKILL→Restart 경로) 실기 시험. PASS 기록 시 Judge 재판정 대상.
 - **막힌 것**: V11a/V11b 실기 결과 없음(문서 기준) — 동작 확정 아님. V11b에서 stop 미전파 시 녹화 잔류 가능성 [추정](Judge 의견, A 범위 밖 잔여 시험).
 
-## 지금 (2026-11-16 KST 갱신 · MD 자동 문서화 J1~J7, J6-b 현장 실행·J6-c·저장 위치 절·J6-c 2차/현장·J6-d 제안·J6-e-1·도우미 v5·J6-e 계획·11/12 과수원·J6-e B/C/D·키트 v2.6·J6-e 설치(REPORTED)·계획 G/H)
+## 지금 (2026-11-17 KST 갱신 · MD 자동 문서화 J1~J7, J6-b 현장 실행·J6-c·저장 위치 절·J6-c 2차/현장·J6-d 제안·J6-e-1·도우미 v5·J6-e 계획·11/12 과수원·J6-e B/C/D·키트 v2.6·J6-e 설치(REPORTED)·계획 G/H·J6-e 3차·1단계(REPORTED))
 - 근거: KAIST 봇 작업 기록 `RCPT-20261109-1645`·`RCPT-20261110-1054`·`RCPT-20261110-1240`·`RCPT-20261110-1408`(-KAIST-KAIST, OBSERVED) + MD 읽기 전용 재검증(원격 `ls-remote`, 산출물 sha256 9건 일치). 테스트 수치는 보고서·로그 원문 기준이며 MD 재실행 없음.
 - **J1~J1c (11/9) — 시뮬 범위 완료** (verdict DONE): `botbox-stm32` `feat/kaist-jetson-link`에 Jetson 녹화 트리거 수신 서비스·키트 v2.2. `b21f0e2` → `c3a2ee7` → `8004a97`, 원격 tip `8004a97` 일치. J1-c 보고서: 박스 pytest 94 passed / PC 71 passed·23 skipped, shellcheck error 0, visudo parsed OK. Jetson 실기 설치·메인보드 왕복은 범위 밖.
 - **J2 (11/10) — 시뮬 범위 완료** (verdict DONE): `feat/jetson-if4-rx`에 IF-4 UART 수신 모니터(`jetson/if4/`), `11a7b99` = 원격 tip 일치. J2 보고서: 박스 if4 42 passed·kaist_trigger 94 passed, PC if4 40 passed·2 skipped. 60초 socket:// 시뮬 PASS는 작업 기록·보고서 기재. 실기 `/dev/ttyTHS1` 수신은 범위 밖.
@@ -150,8 +150,17 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - **계획 G·H 추가 (11/16) — 문서 커밋만, 구현 없음**: `feat/jetson-rec-v2` `7f2c41d`(부모 `6e31539`, `jetson/j6e/J6e_plan.md`·`J6e_blocks.txt`만 변경, 코드 변경·시험 없음). 원격 tip(`ls-remote`) `7f2c41d` 일치. PC 사본 sha256은 저장소 blob과 일치. G: 짧은 녹화 비율 기준에 최소 허용치 — 계획 문서 제안은 안 1(`miss_est <= 3`이고 `max_consec <= 1`이면 USABLE). H: 종료 timeout(SIGTERM·`TimeoutStopSec`), 읽기 전용 블록 H-0. 남은 순서 G → H → A → J6-e-2. G·H 구현은 다음 지시 대기.
 - 근거(MD 읽기 전용 재검증, 2026-11-16 14:25 KST): 커밋 `7f2c41d` 로컬 객체 존재·부모 `6e31539` 일치. 원격 `feat/jetson-rec-v2` tip `7f2c41d`(`ls-remote`) = 기재와 일치, `6e31539`·`2faf442`·`b4da016`은 tip에 포함(ancestor). `2faf442`와 `7f2c41d` 사이 중간 커밋 `6e31539`(12:07 KST, `J6e_blocks.txt` S-2에 `analyze_bag_meta.py`·`kit_bag_info.py` 0755 설치 추가)는 별도 작업 기록 없음. 산출물 sha256 3건 일치(`J6e_plan.md` `407696F8…BE2E57`, `J6e_blocks.txt` `C2512422…B3441A`, `STATUS.md` `2C3117BA…FD44E3` — STATUS는 대조만, 미수정). 블록 구문(`bash -n`)은 작업 기록 기재, MD 미재실행. 젯슨 설치 수치·로그는 REPORTED(실측 검증 아님).
 
+- **J6-e 3차·1단계 설치·시험 (11/16 17:43·11/17 09:30, 사용자, REPORTED, 실측 검증 아님)** (verdict DONE은 설치·시험 보고 반영 범위, 작업 기록 `WORK-20261117-0941-KAIST-KAIST`, 원시 출력은 사용자 보관·MD 미확인): 3차 설치본 `c44e0db`(백업 `/var/backups/kaist-j6e3-20261116_174340` 기재). 1단계 tar `d84cdf9`, 블록 C7 `086181f`(백업 `/var/backups/kaist-j6e3s1-20261117_093025` 기재). 커밋 사슬 C1 `d174416`(16:36) → C2 `4ddd2f2` → C3 `c44e0db`(17:23, 설치 보고 시각 17:43) → C4 `98840fa` → C5 `3e70b51`(11/17 08:57, 도우미 v8) → C6 `d84cdf9`(09:09, selftest·manifest) → C7 `086181f`(09:10, 부모 `d84cdf9`). 원격 `feat/jetson-rec-v2` tip(`ls-remote`) `086181f` 일치(C1~C6는 ancestor).
+  - sync=fail 원인·해결(REPORTED): 종료 때 `/data`가 서비스와 병렬 언마운트(유닛에 `After=data.mount` 없음) → eMMC 빈 마운트 지점에 닿아 Errno 13. 유닛에 `After=data.mount`만 추가(`Requires` 없음). N-9에서 서비스 정지 18:08:11.920 → `/data` 언마운트 18:08:11.922 기재.
+  - 3차 시험(REPORTED): T-5 `run_B0001-01_175816` 37 s GOOD; T-6/T-6b 이어받기 B0001-02 76 s GOOD, unsolicited 0, 98.3 %는 비율 분모(main bag Duration) 문제·누락 0; T-7/T-7b `camera_or_meta_lost`, unsolicited ACK 2 s 간격, 보드가 수동 버튼에 스스로 닫음(STOP 안 옴); S-9/N-9 SHUTDOWN rc=0 sync=ok, metadata.yaml 3개, boot_no 1→2, AUTOVERIFY GOOD, STOP 결과 유지.
+  - 1단계(REPORTED): 도우미 v8 `dfbafff5`, manifest `07000ef5`, `kaist selftest` OVERALL PASS 8/0/0/0, board-hz 10.0, 수정 1(`run_B0001-04_180707`)·수정 2(`run_B0001-03_180318`) 표시 확인.
+  - 시험 단계 규칙(11/16 도입, 작업 기록): 1 표시/도우미/로그 문구 = 설치 + 짧은 녹화 1번, 2 시작/정지/검증 = + 수동 정지, 3 재시작/이어받기 = + 서비스 재시작 1번, 4 종료 처리/유닛 = + 전원 끄기 1번. 계획마다 맨 앞에 "시험 단계 + 이유".
+  - `kaist selftest`: 젯슨에서 한 줄(읽기 전용, sudo·sleep 없음)로 설치 해시(manifest, 설치 때마다 갱신, 목록 밖 파일 WARN)·유닛·conf·서비스·`/data`·보드 Hz(stats 줄 2개, 미만 SKIP)·health·최근 세션 — 작업 기록 기재, MD 젯슨 미실행.
+- 근거(MD 읽기 전용 재검증, 2026-11-17 09:43 KST): 작업 기록 sha256 `4FB88D186DE4D9128DCF0EB254F0DF7FC4D931DF2CA4F0C41F04A070CFFAC957` 일치. 커밋 7건 로컬 객체 존재·부모 사슬 일치(C7 부모 = C6). 원격 tip `086181f` 일치. 산출물 sha256 4건 일치(`kaist_jetson_c44e0db.tar` `DF69F4C6…DC43F4`, `kaist_jetson_d84cdf9.tar` `7CE3DFCF…15DFA57`, `J6e_blocks.txt` `FAEEA66A…BCB5A0C`, `STATUS.md` `2EF0BC3F…6A2998` — STATUS는 대조만, 미수정). 박스 시험(C3 384 / C5 393 / C6 401 / tests/kaist 3 passed)은 작업 기록 기재, MD 미재실행. 젯슨 설치·시험 수치는 REPORTED.
+
 ## 다음
-- **결정 필요(1421)**: 계획 G(짧은 녹화 판정 최소 허용치, 문서 제안 안 1=USABLE)와 H(종료 timeout, 블록 H-0 결과 대기). 구현은 다음 지시 대기. 남은 순서 G → H → A → J6-e-2. F는 A와 함께 결정(제안만).
+- **남은 일 (0941)**: (a) 다음 4단계 변경과 함께 키트 `stop_reason=system_shutdown`, (b) 수정 3(녹화 중 Why)은 다음 녹화에서 확인, (c) 0x702 상태 매핑·`err_count` 1→2는 동료 대기.
+- (이력, 0941, REPORTED) J6-e 3차(`c44e0db`)·1단계(`d84cdf9`/`086181f`) 설치·시험 통과 보고. 이전 계획 G·H '구현은 다음 지시 대기'(1421)는 이 3차 시험 보고(T-5 GOOD, S-9/N-9 sync=ok)로 대체. 구현 세부는 작업 기록 기재, MD 코드 재독 없음.
 - (이력, 1421, REPORTED) J6-e 젯슨 설치(14:02~14:15, 사용자 VNC) 및 D-0 원인(`kaist clean run_135043`). 이 기록의 커밋 `7f2c41d`는 문서만, 코드 변경 없음.
 - (이력, 1130·1156) J6-e B·C·D 코드는 `b4da016`, 블록은 `2faf442`→`6e31539`(작업 기록 없음)→`7f2c41d`.
 - 결정 필요(1645): verify 허용 기준 — 프레임 1개 누락으로 NG 판정됨(T-2). J6-e-1 3단계 판정(GOOD/USABLE/NG)이 대안으로 코드·시험 완료(1730, T-2 = GOOD) — **젯슨 설치는 LED 결정 뒤**.
