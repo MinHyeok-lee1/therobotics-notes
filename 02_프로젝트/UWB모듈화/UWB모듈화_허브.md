@@ -92,6 +92,12 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - [UWB] MD 재검증(`botbox-stm32` `d0677a6`, 로컬만, 원격 `main`은 `321ccc1`로 분기): `ResultDirection` 0/1/2/3/4 일치, CMake `BOTBOX_UWB_MODULAR_RESULT_ENABLE` 기본 OFF, `uwb_task` `vTaskDelayUntil(250ms)`, publisher는 새 결과일 때만 0x240 송신.
 - 0x240 구현 위치는 02가 아니라 botbox-stm32(작업 기록). 5 Hz 입력 때 250ms 폴링의 누락/합침·실제 버스 간격은 [미확인].
 
+## MD 자동 문서화 — 수집 보드 연계 검토 (2026-11-20 09:52 KST · `WORK-20261120-0946-UWB-UWB-BASE`)
+- [UWB] 0x240은 02(G474) Core에 없고 IF-1 `UWB_RESULT_A`(F767/수집 역할) — 5절·2026-11-16 기재와 정합(02 `fde8d4f`/`a5400ef`/`b858d92` `git grep`, Core 0건).
+- 제안·미확정(BBX 합의 전): IF-0 `0x220+AID`/`0x230+AID`, IF-1 신규 `0x242`. 0x240 배치는 바꾸지 말 것(제안). M2 status 비트·M4 seq·M5 주기(4 vs 5 Hz) 및 0x242의 IF-4 중계 여부는 합의 필요.
+- IF-4 항목(USB-CDC 우선(기획))은 이번 미수정(사용자 결정 대기).
+- 상세·출하 CAN 현황은 [[UWB제품기준선_허브]].
+
 ## 9. 노트 목록
 
 > Dataview(제8절)에 안 잡히는 노트·비교표까지 포함한 전체 목록입니다. (2026-10-30 정리)
