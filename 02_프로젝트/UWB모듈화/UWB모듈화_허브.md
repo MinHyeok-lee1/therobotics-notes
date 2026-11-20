@@ -110,6 +110,11 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - HUB 원격 재확인(MD GitHub `ls-remote`): `botbox-uwb-hub` `main`=`14627cb466b7…`, 태그 `hub-v1.0.0-dev.1` 커밋 `4141d405d8ef…`. HUB 0x244는 태그에만 있고 `main` 미반영, Classic 500k 미설정·플래시·실측 없음 — 소스 줄은 **REPORTED**(BBX). 요건 충족 [미확인]. UF1 S2 송신 금지 유지.
 - 실차 구동 시험 승인 범위는 본부장 결정 대기(작업 기록). IF-4 항목(USB-CDC 우선(기획))은 이번 미수정.
 
+## MD 자동 문서화 — 단일 PDoA 추종 검토 관찰 (2026-11-20 17:56 KST · `WORK-20261120-1753-IBO-BBX`)
+- [BBX] Ibo 18:00 관찰(OBSERVED, verdict 없음, STATUS 미수정). 산출물 `PDoA_single_follow_review_20261120.md` 36,046 B, sha256 `3308D76D5F4E833A0F8638751CEFC262D2A8EE471D6D6E27C6F61C491B7225FC` 일치(BBX, 본부장 요청 t33u, 읽기 전용 검토, **제안·합의 전**).
+- 검토 결론 요지(문서 기재, MD는 파일 해시 확인·본문 요약이며 소스 줄 전수 재검증 아님): 단일 PDoA 추종은 kaist-vlm 계열 IF-1 수신부에 별도 결과 소스로 추가 가능, **출고 origin/main에는 그대로 붙이면 안 됨**. 기존 `0x240`으로는 좌우 추종 불가(direction 3/4는 MID·제자리 회전 매핑). V3는 PC 연구 도구에만 있음. 버스 속도 불일치(main 250 kbps vs kaist-vlm 500 kbps 등)가 선결. 안전 원칙·신규 패킷·IF-4 중계는 **제안·미확정**.
+- IF-4 항목(USB-CDC 우선(기획))은 이번 미수정.
+
 ## 9. 노트 목록
 
 > Dataview(제8절)에 안 잡히는 노트·비교표까지 포함한 전체 목록입니다. (2026-10-30 정리)
