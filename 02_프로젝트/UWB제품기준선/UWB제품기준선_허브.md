@@ -6,7 +6,7 @@ team:
   - HW
   - SW
 created: 2026-10-26
-updated: 2026-11-20
+updated: 2026-11-23
 tags: []
 ---
 
@@ -144,6 +144,15 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
   - 1055 시점 플래시 안 함(작업 기록). 호스트 시험 4구성 PASS·회귀 3종 exit 0은 **REPORTED**(MD 미재실행). 25 Hz 태그 빌드 미실행(작업 기록). 부하 25 Hz 최악 5885 bps(2.35%)는 작업 기록 계산·[추정], MD 미재계산.
   - 기록은 원격 head를 `a7a2467`로 기재했으나, MD `ls-remote`(2026-11-20 17:01 KST) 기준 원격 `codex/if0-pdoa-obs-25hz` tip은 `5f4204b`(13:07:42 KST, IF-0 연구 앵커 CAN 500 kbps). 로컬 tip `0e44bc4`(16:47:13 KST, 링크 상실 시 센터 보정 유지, 부모 `5f4204b`)는 **로컬만**(origin 대비 ahead 1). 중간 `db1ae2b`(11:17:53 KST, 실보드 CAN 검증 준비) 존재. 500 kbps 변경이 HUB 출력 포트 Classic 500k 요건 충족인지는 [미확인](DRIFT-1659).
   - IF0 계약서 sha: 기록의 `E88C687C…`는 불일치. `a7a2467` 트리 문서는 `B3138785…`(12,800 B). `5f4204b`/`0e44bc4` 트리와 프로젝트 사본은 `F0710F1F…`(13,784 B)로 서로 일치.
+- **t66u 인계 점검 (1008, code-read+file-evidence, 읽기 전용, 연구용·미채택, MD 재검증)**: 기록 `WORK-20261123-1008-UWB-UWB-BASE`(10,396 B, sha256 `C0C021B5066F939886F9A3C0586AD9032636C7C4D7108E61CC303BAAFDACD13F` 일치). 코드·빌드·플래시·커밋 없음(작업 기록). **출하 기준선·25 Hz 보류는 해제하지 않음.**
+  - IF-0 워크트리 `C:\HIL\IF0_PDOA_OBS_20261120\02_stm32-dw3000-g474re` HEAD=`0e44bc4`, clean, origin 대비 0/0. MD `ls-remote`(2026-11-23 17:54 KST) 원격 `codex/if0-pdoa-obs-25hz` tip=`0e44bc40e09f60a87f24105a4303ecd4e40fbff4` — 11/20에 로컬만이던 커밋이 원격에 반영됨. 이미지 `build\if0_25hz_anchor_cal_preserve_0e44bc4\…bin` 84,520 B, sha256 `60409115600A51E8B9F058286445A22236D030B792CC27DAD80060F9350DDAB8` 일치. 출하 `C96F7EF9…E2D5` 58,160 B 불변. 02 본트리 는 `codex/hold-window-25hz` `a5400ef`(로컬만) 유지.
+  - 실보드 PASS 센터 영속성(`C:\HIL\PDOA_ANCHOR_CAL_PRESERVE_20261123_093529`, MD가 JSON·PASS 문서 확인): `verification.json` `app_sha`=`60409115…`, page126/cfg 일치. `power_cycle_verification.json` `page126_and_cfg_unchanged_after_both=true`. TAG 컷 gap 85,044.2 ms·첫 D 2026-11-23 09:42:17.662 KST(JSON `00:42:17.662Z`)·V3 67.2 ms, ANCHOR 컷 52,107.6 ms·after_tick 286·09:43:53.002 KST·525.4 ms, 복귀 센터 35,176 m°. precheck는 적용 전 `5f4204b`(app `f6a23e31…`), φ0=35176, gen=1, `physical_sign=0`, COM5, ANCHOR 0x2001, ST-Link `0031001F4142501820353451`.
+  - **주의(MD가 `recording.jsonl` 60354–60538행 재확인)**: PASS 이후 같은 기록, 09:51:53–09:51:55 KST에 `op=center`→`capture`→`save result=OK`, gen=2, φ0=25416, dirty=0. 실행 주체는 기록에 없음. 현재 보드 센터는 사용자 보고(35.176°, 세대 1)와 다를 가능성(보드 직접 조회 안 함).
+  - PDoA 24.59 Hz는 작업 기록 [사용자](파일 근거 미확인). 실제 CAN 25 Hz는 PASS 문서도 미검증.
+  - `uwb-visualization`(개인 레거시, `MinHyeok-lee1/uwb-visualization`): 1008 시점 e1 HEAD `4d45a87349971cbb3c8262295e97c4790a2492f2`는 객체 존재(2026-11-20 16:47:39 KST, 부모 `f1a5e23`). MD `ls-remote` 17:54 기준 원격 `codex/uwb-embedded-e1` tip은 이후 `289b4c7`(1800). `main` 워크트리 `0fd4030`=origin, dirty/미추적 다수(미터치). 회사 계정 저장소는 없음(위치표와 일치).
+  - 코드 검토 요지(작업 기록, MD는 소스 전수 재검증 아님): TAG Standby는 연구 빌드 설정으로 출하 경로를 켤 수 있다는 분석(미구현). 링크 상실 시 φ0 유지는 IF-0 연구 빌드에서만 분리. TAG SN 재시작 시 수신측 폐기 위험. 0x244 연동 빈틈(CAL LR_SIGN≠3, RESTARTED, obs_age/rf_age·sn/seq). 계약 줄 번호 어긋남. `NEXT_STEPS.md`는 11/20 연구 범위 미반영 — **MD 미수정**.
+  - `현재_기준선.md`의 IF-0 원격 tip `5f4204b`는 이 조회로 `0e44bc4`로 이동. 금요 DRIFT가 아니라 기준선 문서는 **미수정**(보고만).
+- **Ibo 18:00 관찰 (1800, OBSERVED, verdict 없음)**: `uwb-visualization-e1` 커밋 3건 존재하고 원격 tip과 일치(Ibo는 pushed unknown, MD `ls-remote`로 **원격 반영 확인**): `101138a`(11/23 14:46, PDoA 멀티패스 연구 종료·실차 인계 기록) → `d03df09`(16:35, Shadow 순번 공백 후 자동 복구) → `289b4c759de6f4d3b5ba93e84fac04e92e635a90`(16:55:59, Action Chunk 독립 연구 이미지, 현재 원격·로컬 tip). 워크트리에 추가 미커밋(`embedded/uwb_action_research` 등)과 `uwb_core.tar` 미추적 — 미터치. HIL `C:\HIL\PDOA_M3_TDOA_20261123_153018\src`는 detached `0e44bc4`, 미커밋(`CMakeLists.txt`, `main.c`, `product_pdoa_poll_tdoa.*`) — **소스 미터치**, 관찰만.
 - **다음**: PF18(center → save → show/Page126 검증 → SWD 리셋 생존 확인 → 5자세 → 출하 복구, Page126 `d0ff1b29…` 일치). 연구 브랜치 reset 때 물리 보정 유지 수정은 PF18 이후 판정 후보(작업 기록). 모듈화 타사 배포 전 주기 재검토. 25Hz 재개는 결정권자 지시 시에만. 로컬 `main`(`a5400ef`) push 여부는 저장소 소유·본부장 결정.
 - **막힌 것**: 루트·02 `NEXT_STEPS.md`·`docs/task.md` 정합 갱신은 UWB 소유(MD 미수정). 책상 보드 2대로는 3앵커 실기·CAN 5Hz 수신 확인 불가(1525).
 

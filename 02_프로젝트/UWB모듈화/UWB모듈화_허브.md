@@ -115,6 +115,10 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - 검토 결론 요지(문서 기재, MD는 파일 해시 확인·본문 요약이며 소스 줄 전수 재검증 아님): 단일 PDoA 추종은 kaist-vlm 계열 IF-1 수신부에 별도 결과 소스로 추가 가능, **출고 origin/main에는 그대로 붙이면 안 됨**. 기존 `0x240`으로는 좌우 추종 불가(direction 3/4는 MID·제자리 회전 매핑). V3는 PC 연구 도구에만 있음. 버스 속도 불일치(main 250 kbps vs kaist-vlm 500 kbps 등)가 선결. 안전 원칙·신규 패킷·IF-4 중계는 **제안·미확정**.
 - IF-4 항목(USB-CDC 우선(기획))은 이번 미수정.
 
+## MD 자동 문서화 — t66u 인계 점검 (2026-11-23 17:57 KST · `WORK-20261123-1008-UWB-UWB-BASE`)
+- [UWB] IF-0 연구 앵커 `0e44bc4`가 원격 tip으로 반영됨(MD `ls-remote`). 센터 영속성 PASS 후 같은 기록에서 센터 재캡처·저장(gen=2, 25.416°)이 확인됨. 상세는 [[UWB제품기준선_허브]].
+- 0x244 v0.2 연동 빈틈은 작업 기록 기재(CAL LR_SIGN≠3 처리, TAG SN 재시작 vs HUB RESTARTED, obs_age 1 ms vs rf_age 4 ms) — **제안·합의 전**, 이번 미확정. IF-4 항목(USB-CDC 우선(기획))은 이번 미수정.
+
 ## 9. 노트 목록
 
 > Dataview(제8절)에 안 잡히는 노트·비교표까지 포함한 전체 목록입니다. (2026-10-30 정리)
