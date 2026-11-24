@@ -116,8 +116,11 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - IF-4 항목(USB-CDC 우선(기획))은 이번 미수정.
 
 ## MD 자동 문서화 — t66u 인계 점검 (2026-11-23 17:57 KST · `WORK-20261123-1008-UWB-UWB-BASE`)
-- [UWB] IF-0 연구 앵커 `0e44bc4`가 원격 tip으로 반영됨(MD `ls-remote`). 센터 영속성 PASS 후 같은 기록에서 센터 재캡처·저장(gen=2, 25.416°)이 확인됨. 상세는 [[UWB제품기준선_허브]].
+- [UWB] IF-0 연구 앵커 `0e44bc4`가 원격 tip으로 반영됨(MD `ls-remote`, 11/23). 센터 영속성 PASS 후 같은 기록에 **세대 2, φ0 25.416°로 저장된 로그가 있으며, 보드 상태는 미확인**(11/24 표기 정정). 상세는 [[UWB제품기준선_허브]].
 - 0x244 v0.2 연동 빈틈은 작업 기록 기재(CAL LR_SIGN≠3 처리, TAG SN 재시작 vs HUB RESTARTED, obs_age 1 ms vs rf_age 4 ms) — **제안·합의 전**, 이번 미확정. IF-4 항목(USB-CDC 우선(기획))은 이번 미수정.
+
+## MD 자동 문서화 — Ibo 관찰 (2026-11-24 17:52 KST · `WORK-20261124-1800-IBO-UWB`)
+- [Ibo] 연구 브랜치 커밋 관측(완료 판정 없음). `codex/product-25hz-acceptance` 원격 tip `1e4463d`(Ibo는 unpushed로 기재했으나 MD `ls-remote`로 원격 반영 확인). IF0 워크트리는 `codex/anchor-pdoa-live-shadow` tip `43b4e6e`. viz-e1 tip `01c53ca`(내용은 UWB [미확인], `289b4c7` 포함 유지). 출하 `9e7e91d`·25 Hz 보류 미해제. 상세는 [[UWB제품기준선_허브]]. IF-4 항목(USB-CDC 우선(기획))은 이번 미수정.
 
 ## 9. 노트 목록
 
