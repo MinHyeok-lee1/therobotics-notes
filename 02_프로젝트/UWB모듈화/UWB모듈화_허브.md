@@ -122,6 +122,9 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 ## MD 자동 문서화 — Ibo 관찰 (2026-11-24 17:52 KST · `WORK-20261124-1800-IBO-UWB`)
 - [Ibo] 연구 브랜치 커밋 관측(완료 판정 없음). `codex/product-25hz-acceptance` 원격 tip `1e4463d`(Ibo는 unpushed로 기재했으나 MD `ls-remote`로 원격 반영 확인). IF0 워크트리는 `codex/anchor-pdoa-live-shadow` tip `43b4e6e`. viz-e1 tip `01c53ca`(내용은 UWB [미확인], `289b4c7` 포함 유지). 출하 `9e7e91d`·25 Hz 보류 미해제. 상세는 [[UWB제품기준선_허브]]. IF-4 항목(USB-CDC 우선(기획))은 이번 미수정.
 
+## MD 자동 문서화 — Ibo 관찰 (2026-11-25 17:59 KST · `WORK-20261125-1800-IBO-UWB`)
+- [Ibo] 연구 브랜치 tip 관측(완료 판정 없음). `codex/anchor-pdoa-live-shadow` 원격 tip `4bdc16b`, `codex/product-25hz-acceptance` 원격 tip `9b4150e`(Ibo는 pushed unknown, MD `ls-remote`로 둘 다 원격 반영 확인). 출하 `9e7e91d`·25 Hz 보류 미해제. 커밋 제목 「개발 기준선 확정」은 연구 문서 메시지일 뿐 출하 기준선 변경 아님. 상세는 [[UWB제품기준선_허브]]. IF-4 항목(USB-CDC 우선(기획))은 이번 미수정.
+
 ## 9. 노트 목록
 
 > Dataview(제8절)에 안 잡히는 노트·비교표까지 포함한 전체 목록입니다. (2026-10-30 정리)
