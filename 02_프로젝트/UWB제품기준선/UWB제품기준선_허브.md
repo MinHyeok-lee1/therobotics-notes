@@ -6,7 +6,7 @@ team:
   - HW
   - SW
 created: 2026-10-26
-updated: 2026-11-26
+updated: 2026-11-27
 tags: []
 ---
 
@@ -168,6 +168,11 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
   - `a1ee3191f02892da3ac1f4a003414d352501e9ef`(09:34:07 KST, 추종 Shadow에 방향 비교 후보 두 종 추가, 부모 `4bdc16b`). Ibo는 워크트리 `C:\HIL\FOLLOWING_DUAL_FRAME_20261126\anchor`, branch `HEAD`, `pushed: unknown`. MD: detached HEAD=`a1ee319`, **워크트리 dirty**(수정 11·미추적 4, 소스 미터치). 동일 SHA는 원격 `codex/anchor-pdoa-live-shadow` tip(IF0 워크트리도 이 tip) → Ibo unknown이나 **shadow 브랜치로는 원격 반영 확인**. 어제 tip `4bdc16b`의 자식 1커밋.
   - `24a891a1154f5a541235ae6b7049986a7f841c43`(15:07:36 KST, ANCHOR 공통 CAN SOF 및 RF 시각 연결). 워크트리 `C:\HIL\FOLLOWING_PHASE7_ANCHOR_20261126`, 브랜치 `codex/following-can-sync-anchor`, clean, 로컬 upstream 미설정. 체인 `a1ee319`→`8eb0757`(14:31, 격리 연구 전송)→`210e385`(14:51, CAN 연구 전송·시계 관측)→`24a891a`. Ibo `pushed: unknown`. MD `ls-remote`에 해당 브랜치/SHA refs 없음 → **로컬만**.
   - `0a226f056ab0fdcd4bf6d421c6c3134da1ba70ca`(14:16:07 KST, UWB 통합 추종 연구 시각화 추가, 부모 `01c53ca`). 워크트리 `C:\HIL\UWB_VIS_PHASE6_20261126`, 브랜치 `codex/following-research-visualization`, clean, upstream 미설정. Ibo `pushed: unknown`. MD `ls-remote`는 `main` `0fd4030`·`codex/uwb-embedded-e1` `01c53ca`만 있고 해당 브랜치 없음 → **로컬만**. 커밋 객체·메시지 확인, 내용(코드)은 [미확인](UWB, `289b4c7` 포함 유지).
+- **Ibo 18:00 관찰 (2026-11-27 1800, OBSERVED, verdict 없음, MD 재검증)**: 기록 `WORK-20261127-1800-IBO-UWB`(824 B, sha256 `ECB01BB7AA30E6EA730B58A439D3353F95920E8C484E841C89948FFF3777330C` 일치, LF). YAML만 있고 본문 없음. **출하 기준선·25 Hz 보류는 해제하지 않음.** 연구 브랜치·워크트리 관측만(미채택). 11/23 09:51 재캡처 표기는 새 근거 없어 유지(세대 2, φ0 25.416°로 저장된 로그가 있으며, 보드 상태는 미확인). 금요일이나 미처리 DRIFT 파일은 없음(`DRIFT-20261120-1659`만 있고 이미 applied) → `현재_기준선.md`는 **미수정**(금요 DRIFT 미도착). 02 원본은 개인 `MinHyeok-lee1/stm32-dw3000-g474re`, viz는 개인 `MinHyeok-lee1/uwb-visualization`(MD `ls-remote` 2026-11-27 17:50 KST).
+  - 출하 `origin/main`은 여전히 `9e7e91d`. `codex/if0-pdoa-obs-25hz` tip은 여전히 `156a278`. `codex/anchor-pdoa-live-shadow` tip은 여전히 `a1ee319`. `codex/product-25hz-acceptance` tip은 여전히 `9b4150e`. `codex/following-can-sync-anchor`는 원격 refs 없음(로컬만 유지).
+  - `d2af3e558f7f3c7cd096875119f0f54d9494566c`(08:56:02 KST, P1 비블로킹 UWB 원시 관측 바이너리 송신, 부모 `bc7bf60` 08:55 통합 PDoA 연구 기준 보존). 워크트리 `C:\HIL\UWB_RAW_P1_20261127\anchor`, 브랜치 `codex/uwb-raw-binary-p1`, clean, upstream 미설정. Ibo `pushed: true (origin/codex/uwb-acquisition-p2p3 contains)` → MD **확인**: `d2af3e5`는 원격 tip `412e128`의 조상. 브랜치 이름 `codex/uwb-raw-binary-p1` 자체는 원격 refs 없음. 어제 shadow tip `a1ee319`의 자손.
+  - `412e128ef7d1fee41b38a2edfcd395b7e4333ebd`(10:40:27 KST, isolated UWB install-mode discovery). 워크트리 `C:\HIL\UWB_ACQUISITION_20261127\anchor`, 브랜치 `codex/uwb-acquisition-p2p3`, clean, upstream 미설정. Ibo `pushed: true (origin/codex/uwb-acquisition-p2p3)` → MD `ls-remote` 원격 tip 동일, **원격 반영 확인**. `a1ee319` 이후 10커밋(`bc7bf60`→`d2af3e5`→`2ecd849` 관측 ABI·수집 엔진 → `55f95f7` 인식·행동 계획 → `0a2d9ea` 런타임 설정 → `639084a` 복수 PDoA 공간 관측 → `deb794a` 공간 합성 평가 → `a9bdc4f` P2 타임스탬프·진단 → `fce33b8` 읽기 전용 장치 관리 → `412e128`).
+  - `8688bc2ee01da763651b5a70ef3e18da02203fa5`(17:36:33 KST, UWB Studio 작업 흐름과 단일 앵커 3D 표시 개선, 부모 `ffd92ba`). 워크트리 `C:\HIL\FOLLOWING_UNIFIED_20261126\visualization`, 브랜치 `codex/pdoa-unified-research`, **dirty**(수정 8·미추적 8, 소스 미터치), upstream 미설정. Ibo `pushed: unknown`. MD `ls-remote`는 `main` `0fd4030`·`codex/uwb-embedded-e1` `01c53ca`만 있고 해당 브랜치 없음 → **로컬만**. `01c53ca` 이후 13커밋. 어제 로컬 `0a226f0`(`codex/following-research-visualization`)과는 형제(공통 조상 `01c53ca`). 커밋 객체·메시지 확인, 내용(코드)은 [미확인](UWB).
 - **다음**: PF18(center → save → show/Page126 검증 → SWD 리셋 생존 확인 → 5자세 → 출하 복구, Page126 `d0ff1b29…` 일치). 연구 브랜치 reset 때 물리 보정 유지 수정은 PF18 이후 판정 후보(작업 기록). 모듈화 타사 배포 전 주기 재검토. 25Hz 재개는 결정권자 지시 시에만. 로컬 `main`(`a5400ef`) push 여부는 저장소 소유·본부장 결정.
 - **막힌 것**: 루트·02 `NEXT_STEPS.md`·`docs/task.md` 정합 갱신은 UWB 소유(MD 미수정). 책상 보드 2대로는 3앵커 실기·CAN 5Hz 수신 확인 불가(1525).
 
