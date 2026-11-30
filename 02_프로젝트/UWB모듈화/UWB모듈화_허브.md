@@ -131,6 +131,9 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 ## MD 자동 문서화 — Ibo 관찰 (2026-11-27 17:52 KST · `WORK-20261127-1800-IBO-UWB`)
 - [Ibo] 연구 브랜치 관측(완료 판정 없음). `codex/uwb-acquisition-p2p3` 원격 tip `412e128`(그 조상 `d2af3e5` 포함, Ibo pushed 기재와 일치). viz `codex/pdoa-unified-research` `8688bc2`는 원격 refs 없음(로컬만, 워크트리 dirty 미터치). 출하 `9e7e91d`·25 Hz 보류 미해제. 금요 DRIFT 미도착으로 `현재_기준선.md` 미수정. 상세는 [[UWB제품기준선_허브]]. IF-4 항목(USB-CDC 우선(기획))은 이번 미수정.
 
+## MD 자동 문서화 — Ibo 관찰 (2026-11-30 17:52 KST · `WORK-20261130-1750-IBO-UWB`)
+- [Ibo] 연구 브랜치 관측(완료 판정 없음). `codex/uwb-acquisition-p2p3` 로컬 tip `8bfbb4a`(원격 tip은 여전히 `412e128`, Ibo `pushed: false`와 일치). viz `codex/pdoa-unified-research` 로컬 tip `358c976`도 원격 refs 없음(로컬만). 두 워크트리 dirty는 미터치. 출하 `9e7e91d`·25 Hz 보류 미해제. `현재_기준선.md` 미수정. 상세는 [[UWB제품기준선_허브]]. IF-4 항목(USB-CDC 우선(기획))은 이번 미수정.
+
 ## 9. 노트 목록
 
 > Dataview(제8절)에 안 잡히는 노트·비교표까지 포함한 전체 목록입니다. (2026-10-30 정리)
