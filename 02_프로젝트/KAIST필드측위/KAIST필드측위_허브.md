@@ -7,7 +7,7 @@ team:
   - HW
   - SW
 created: 2026-10-26
-updated: 2026-11-20
+updated: 2026-12-01
 tags: []
 ---
 
@@ -169,6 +169,11 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 ## MD 자동 문서화 — 1차 수집 일정·C27 산출물 (2026-11-20 17:56 KST · `WORK-20261120-1753-IBO-KAIST`)
 - [KAIST] Ibo 18:00 관찰 기록(OBSERVED, verdict 없음, STATUS 미수정). 1차 수집 일정은 위 3절·공유 캘린더 확인(종료 12:00 임시).
 - C27 산출물 5건 sha256 일치(`J6_rec_v2_20261110`: `JW_blocks.txt` `F9EE164B…23F4`, `JT_blocks.txt` `2DAA2DBB…034C`, `kaist_jetson_c5d5cee.tar` `8331B8EA…8262` 1,945,600 B, `kaist_jetson_bca3bec.tar` `517589C5…45F7`, `kaist_jetson_c22.tar` `41EED048…A19`). 블록 머리말은 C27 화면(kaist-web)만, 11/20 승인(pt53u), 소유자 지시 전 실행 금지. **설치·실행 완료로 보지 않음.**
+
+## MD 자동 문서화 — Ibo 관찰 (2026-12-01 18:00 KST · `WORK-20261201-1755-IBO-KAIST`)
+- [KAIST] Ibo 18:00 관찰 기록(OBSERVED, verdict 없음). `C:\Users\ryan\projects\KAIST\STATUS.md`는 읽기 전용만 확인(mtime 2026-11-20 15:48:01 KST, sha256 `B4E00C2C…7F78CF3`)했고 **미수정**.
+- 산출물 2건 sha256·크기 일치(VERIFIED, mtime 2026-12-01 17:33 KST): `OrinNano/kit_v211_install.sh` `304836DECA96B3114464492804BB98DBE8367CB07A97F63D24B78846E0A9DB12` 54,171 B; `OrinNano/OrinNano_setup_guide_ko.md` `06060059D941F0B38CD697C507E4D30DFD56C1C94B696B3AECB8BDFEF0D53E00` 86,935 B. 가이드 제목은 「KAIST 현장 녹화 키트 — Jetson Orin Nano 재현 셋업 가이드」(작성 2026-12-01, 키트 v2.11 설치 스크립트와 짝).
+- 11/30 1차 수집 관련: 이 기록에는 수집 결과·일정 갱신이 없음. 허브 3절의 11/30 10:00 일정은 11/20 캘린더 확인분 그대로(이번 미재조회). 가이드 본문의 「11/30 필드 배포본」「11/30 필드, KAIST 반납」「11/30 운용 상태」등은 문서 기재(REPORTED/[미확인], MD가 현장·STATUS로 재검증하지 않음). 가이드가 인용한 `7744f6c`·`0722360` 원격 반영·젯슨 실설치·박스 시험 수치도 이번 미검증(REPORTED). 설치·실행 완료로 보지 않음.
 
 ## 다음
 - **남은 일 (1048)**: (a) 사용자가 C10 블록 PC-5/S-11/N-11 실행(1단계, 녹화 없음), (b) ROS 브리지 계획은 펌웨어 선행(0x410·0x411·SHADOW→0x412, UART4 NAV, 번호 체계).

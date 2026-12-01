@@ -137,6 +137,9 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 ## MD 자동 문서화 — UWB 멀티 앵커 연구 (2026-12-01 17:38 KST · `WORK-20261201-1735-UWB-MULTI-ANCHOR`)
 - [UWB] 연구 로컬 커밋 관측(실물 검증 대기, 미채택). TRACK A `codex/multi-anchor-integration` 로컬 tip `ff80757`(원격 tip `73723b9`, 로컬만 2커밋). TRACK B detached `019b954`(로컬만, 미플래시 E0 이미지 sha 확인). 출하 `9e7e91d`·출하 bin `C96F7EF9…` 58,160 B·25 Hz 보류 미해제. 상세는 [[UWB제품기준선_허브]]. IF-4 항목(USB-CDC 우선(기획))은 이번 미수정.
 
+## MD 자동 문서화 — Ibo 관찰 (2026-12-01 18:00 KST · `WORK-20261201-1755-IBO-UWB`)
+- [Ibo] 연구 브랜치 관측(완료 판정 없음). viz `codex/multi-anchor-integration` Ibo 기재 `45748bc`는 확인했으나 재검증 시점 HEAD는 `0c01509`(부모 `45748bc`, 원격 tip `5445cfb` 대비 로컬 5커밋). acquisition-p2p3 로컬 tip `09f116c`(원격 tip 여전히 `412e128`). viz `codex/pdoa-unified-research` 로컬 tip `2b9aaad`(원격 refs 없음, dirty 미터치). 출하 `9e7e91d`·viz `0fd4030`·25 Hz 보류 미해제. 상세는 [[UWB제품기준선_허브]]. IF-4 항목(USB-CDC 우선(기획))은 이번 미수정.
+
 ## 9. 노트 목록
 
 > Dataview(제8절)에 안 잡히는 노트·비교표까지 포함한 전체 목록입니다. (2026-10-30 정리)
