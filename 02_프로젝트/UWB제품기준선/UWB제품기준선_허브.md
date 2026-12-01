@@ -6,7 +6,7 @@ team:
   - HW
   - SW
 created: 2026-10-26
-updated: 2026-11-30
+updated: 2026-12-01
 tags: []
 ---
 
@@ -177,6 +177,11 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
   - 출하 `origin/main`은 여전히 `9e7e91d`. `codex/if0-pdoa-obs-25hz` tip은 여전히 `156a278`. `codex/anchor-pdoa-live-shadow` tip은 여전히 `a1ee319`. `codex/product-25hz-acceptance` tip은 여전히 `9b4150e`.
   - `codex/uwb-acquisition-p2p3`: 원격 tip은 여전히 `412e128`. 로컬 워크트리 `C:\HIL\UWB_ACQUISITION_20261127\anchor` HEAD=`8bfbb4a2b059daed6f787990a53744716e278711`(16:52:03 KST, P2의 POLL·FINAL 개별 RF 오류 진단 추가), 부모 `e171cf6694c3632264045c7c0c6f0d38d06927d9`(15:36:41, 독립 POLL·FINAL 방향 비교 추가, 부모 `412e128`). 체인 확인. Ibo 두 커밋 모두 `pushed: false` → MD `ls-remote`로 **로컬만 확인**. 워크트리 **dirty**(staged/unstaged 다수, 소스 미터치). upstream 미설정.
   - `codex/pdoa-unified-research`: 워크트리 `C:\HIL\FOLLOWING_UNIFIED_20261126\visualization` HEAD=`358c976e076b23d3352eee8fb976144f568f5c08`(16:52:03 KST, 동일 제목), 부모 `5a773667a984fbe6925be9994a95b58819b508fc`(15:36:41, 동일 제목, 부모 `8688bc2`). Ibo 두 커밋 모두 `pushed: false` → MD `ls-remote`는 `main` `0fd4030`·`codex/uwb-embedded-e1` `01c53ca`만 있고 해당 브랜치 없음 → **로컬만**. 워크트리 **dirty**(수정·미추적 다수, 소스 미터치). 커밋 객체·메시지 확인, 내용(코드)은 [미확인](UWB).
+- **UWB 멀티 앵커 연구 (2026-12-01 1735, 작업 기록, MD 재검증)**: 기록 `WORK-20261201-1735-UWB-MULTI-ANCHOR`(3,420 B, sha256 `0DFC8415EBA2123DE555D6A3144AC42BAFD28FB7E82D069CAE42EE1BEA5623DB` 일치, BOM+LF, YAML에 md_state 없음). 기록 표기 status는 「구현 완료(로컬 커밋), 실물 검증 대기」이나 **출하 기준선·25 Hz 보류는 해제하지 않음.** 연구 관측만(미채택). 플래시·실장비 시험 미승인. 11/23 09:51 재캡처 표기는 새 근거 없어 유지(세대 2, φ0 25.416°로 저장된 로그가 있으며, 보드 상태는 미확인). 미처리 DRIFT 없음 → `현재_기준선.md` 미수정. 사용자 결정(t80u, UWB 작업 기록): 로컬 커밋 보존, push 금지, 다중 COM 최우선, E0 초기 RF 기준, 실장비 플래싱 미승인.
+  - 출하 `origin/main`은 여전히 `9e7e91d`. 출하 bin `firmware_product_ch9.bin` sha256 `C96F7EF9E0B8BBB4C9226F06DC1B2EBC91A6B9DE0F1B776A044ADB2CA9BBE2D5` 58,160 B를 02 본트리·TRACK A/B·IF0 워크트리에서 재확인(불변). `if0-pdoa-obs-25hz` tip `156a278`, shadow tip `a1ee319`, product-25hz tip `9b4150e`, acquisition-p2p3 원격 tip `412e128` 유지.
+  - TRACK A: 워크트리 `C:\HIL\MULTI_ANCHOR_20261201\anchor`, 브랜치 `codex/multi-anchor-integration`, HEAD=`ff80757d867560694666c1579e88a98ead0b2c9d`(17:31:18 KST, 플랫폼 Direct Multi-COM 수집 추가), 부모 `054908d`(16:11:56, 플랫폼 기본 포트 8792), 14파일 +2034/−15 일치, clean. 원격 tip은 `73723b9`(15:42:37) → 로컬 2커밋(`054908d`·`ff80757`) **로컬만**(기록의 push 없음과 일치). 합성/재생 검증·LIVE 다중 공간 추정 UNVERIFIED·8792/8788 서비스 상태는 작업 기록(REPORTED, MD 미재현).
+  - TRACK B: 워크트리 `C:\HIL\RF_MULTI_ANCHOR_20261201\anchor` detached HEAD=`019b9547bf62715d58f9408d20eabba05498dce9`(17:13:12 KST, E0 다중 ANCHOR 연구 기준), 부모 `a201715`, 8파일 +409/−71 일치, clean, 원격 refs 없음(**로컬만**). TRACK A와는 `73723b9`에서 분기. 이미지(미플래시, MD sha256 일치): `E0_TAG_N2` `6B3EE08B…056D` 80,572 B, `E0_TAG_N8` `7A8FF0C6…3969` 80,580 B, `A1` `224FDA8A…686C` 111,364 B, `A2` `30385046…D576` 111,364 B, `COMPAT_A2` `6E15997E…3675` 110,468 B. 8대 주기 33.4 ms·최악 약 24.3 Hz와 CH9 공존 위험은 작업 기록 [추정], RF 미검증. hook FAIL 0은 작업 기록(REPORTED).
+  - 승인 대기(작업 기록): COM5 이관 시험, 8792 새 코드 재시작, 연구 보드 3대 E0 플래시·D12 근처 CH9 공존·새 COM 연결. PDoA 단독 조향 NO-GO, Action Chunk NO_ACTION 유지(작업 기록).
 - **다음**: PF18(center → save → show/Page126 검증 → SWD 리셋 생존 확인 → 5자세 → 출하 복구, Page126 `d0ff1b29…` 일치). 연구 브랜치 reset 때 물리 보정 유지 수정은 PF18 이후 판정 후보(작업 기록). 모듈화 타사 배포 전 주기 재검토. 25Hz 재개는 결정권자 지시 시에만. 로컬 `main`(`a5400ef`) push 여부는 저장소 소유·본부장 결정.
 - **막힌 것**: 루트·02 `NEXT_STEPS.md`·`docs/task.md` 정합 갱신은 UWB 소유(MD 미수정). 책상 보드 2대로는 3앵커 실기·CAN 5Hz 수신 확인 불가(1525).
 
