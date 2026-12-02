@@ -200,6 +200,9 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - **다음**: PF18(center → save → show/Page126 검증 → SWD 리셋 생존 확인 → 5자세 → 출하 복구, Page126 `d0ff1b29…` 일치). 연구 브랜치 reset 때 물리 보정 유지 수정은 PF18 이후 판정 후보(작업 기록). 모듈화 타사 배포 전 주기 재검토. 25Hz 재개는 결정권자 지시 시에만. 로컬 `main`(`a5400ef`) push 여부는 저장소 소유·본부장 결정.
 - **막힌 것**: 루트·02 `NEXT_STEPS.md`·`docs/task.md` 정합 갱신은 UWB 소유(MD 미수정). 책상 보드 2대로는 3앵커 실기·CAN 5Hz 수신 확인 불가(1525).
 
+## MD 자동 문서화 — XZ PDoA + Dual-TWR 연구 문서 5종 (2026-12-02 17:57 KST · `WORK-20261202-1750-UWB-XZ-PDOA-DOCS`)
+- [UWB] 원본 5종은 TRACK A `docs/research/`에 untracked(HEAD `20e99df`). 볼트에는 요약만 신규 추가: [[2026-12-02_UWB_XZ_PDOA_Dual_TWR_연구문서]]. 확정 구조는 좌우 분리, A1=X·A2=Z, Y=Dual-TWR(본부장 결정, Ibo 전달). 기존 NO-GO는 해제되지 않음. 보정값 +118519/+174204 gen=1 vs 17.379° gen25 vs −558 mdeg gen25는 충돌(확정 단정 안 함). 합성 계산은 RF 실측 아님. 출하·25 Hz 보류·연구 미채택·재캡처 표기 유지.
+
 ## 9. 노트 목록
 
 > Dataview(제8절)에 안 잡히는 노트·비교표까지 포함한 전체 목록입니다. (2026-11-03 정리)
@@ -215,3 +218,4 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - [[UWB_STM32_Handover_20261104]]
 - [[코드_UWB_고도화_로드맵]]
 - [[코드_UWB_프로젝트_종합정리_및_다음계획]]
+- [[2026-12-02_UWB_XZ_PDOA_Dual_TWR_연구문서]]
