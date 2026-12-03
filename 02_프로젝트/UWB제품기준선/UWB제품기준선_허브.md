@@ -6,7 +6,7 @@ team:
   - HW
   - SW
 created: 2026-10-26
-updated: 2026-12-02
+updated: 2026-12-03
 tags: []
 ---
 
@@ -197,11 +197,17 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
   - 1058: 인계 `C:\HIL\MULTI_ANCHOR_20261201\state\HANDOFF-20261202-1100-PLATFORM-6570fb6-RESEARCH.md` 존재(8,736 B, sha256 `8DB8C191AE29BF51D5DB48C4E06F0C86A7EA60D6FD0E637514B52248B218D811`, 파일 mtime 02:00:16은 기록이 말한 PC 시계 약 9시간 지연과 부합). D12 BIN 109,860 B sha256 `0DCD402639D011FCF37A10F1521672E4600FB8E28F60D04B9A494E4EF634E48E`를 `UWB_STUDIO_20261130\p2-final-sts\d12-verified\stm32-dw3000-g474re-ioc-shell.bin`과 `live-validation\D12\installed.bin`에서 확인(일치). 크기상 범위 끝 `0x0801AD23`, Page126 `0x0807F000`까지 410,332 B 여유(산술 일치). 11/30 `uid.bin` 원시 `19003C00 09503138 43383920`·LE u32 `003C0019 38315009 20393843` 일치(오늘 실측 아님). 보호영역 Page126 4 KB `protected-before/after/final.bin` sha256 `B048D199F4F98F74F061CFB573136836E5A43F335F9878B43381141CBEF8BF2D`로 세 시점 동일(11/30 기록 대조). 오늘 ST-Link/COM5 부재·백업·UID 실측 실패·8792를 `6570fb6`으로 기동·HTTP 200·D12 fixture replay(REPLAY 190, 23.9 Hz, research 0)·쓰기 0건은 **REPORTED**(MD 미재현, 플래싱 없음). 링커 508K 주장은 이번 미재검증(REPORTED).
 - **Ibo 18:00 관찰 (2026-12-02 1800, OBSERVED, verdict 없음, MD 재검증)**: 기록 `WORK-20261202-1800-IBO-UWB-VIS`(427 B, sha256 `EA1D327248841BD8171C5FB5ABDFBBBA6793CB6F3866ED8A0976460CFDC1CA9B` 일치, LF, 열림 `---` 없이 YAML만, `md_state: pending`). **출하 기준선·25 Hz 보류는 해제하지 않음.** 연구 브랜치 관측만(미채택). 11/23 09:51 재캡처 표기는 새 근거 없어 유지(세대 2, φ0 25.416°로 저장된 로그가 있으며, 보드 상태는 미확인). 미처리 DRIFT 없음 → `현재_기준선.md` 미수정.
   - viz 워크트리 `C:\HIL\MULTI_ANCHOR_20261201\visualization` 브랜치 `codex/multi-anchor-integration` HEAD=`7cabfb46174c2292b8f80921059a7fb49ef5724d`(17:38:49 KST, 설치 지도에 로봇 정면 기준 연구 화면 추가, 부모 `1ea0000`) 기록과 일치, 3파일 +153(RobotReferencePanel.tsx 신규 144, MultiAnchorView.tsx +5, api.ts +4), clean. 원격 tip은 여전히 `5445cfb`(15:43:55, 12/1) → 로컬 12커밋 **로컬만**(Ibo `pushed: false`와 일치). viz `origin/main`은 여전히 `0fd4030`. 커밋 내용(코드)은 [미확인](UWB).
+- **Ibo 18:00 관찰 (2026-12-03 1755, OBSERVED, verdict 없음, MD 재검증)**: 기록 `WORK-20261203-1755-IBO-UWB`(594 B, sha256 `ED159BF915A8AA2EBF9F4711DED247D63D6FCA599516D9F150606B5E861F3948` 일치). **출하 기준선·25 Hz 보류는 해제하지 않음.** 연구 브랜치 관측만(미채택). 본부장 발언 근거 없음(Ibo 전달, 완료 판정 없음). 12/2 XZ PDoA 표기 유지(NO-GO 미해제, MCU 보정값 +118519/+174204 gen=1 TBD·충돌, 합성≠RF 실측). 11/23 09:51 재캡처 표기는 새 근거 없어 유지(세대 2, φ0 25.416°로 저장된 로그가 있으며, 보드 상태는 미확인). 오늘은 목요일·미처리 DRIFT 없음 → `현재_기준선.md` 미수정.
+  - TRACK A `C:\HIL\MULTI_ANCHOR_20261201\anchor` 브랜치 `codex/multi-anchor-integration` HEAD=`787e2c1d2aa4df63dcc4509241bef9f57b32f643`(12:15:09 KST, Keep matched dual ranges as the basis of XZ fusion, 부모 `7dbef12`) 기록과 일치, 8파일 +314/−86. 원격 tip은 여전히 `73723b9` → 로컬 17커밋 **로컬만**(Ibo `pushed: false`와 일치). 출하 `origin/main`은 여전히 `9e7e91d`. 12/2 문서화 HEAD `20e99df`의 자손(그 이후 로컬 10커밋, 중간 커밋 본문은 이번 미상술). 워크트리 dirty(12/2 원본 5종 등 untracked 잔존)는 미터치. 커밋 내용(코드)은 [미확인](UWB).
+  - viz `C:\HIL\MULTI_ANCHOR_20261201\visualization` 같은 브랜치 HEAD=`5ed7a1845d2b754d902b2d1c3885d6028b0f6d2b`(12:15:09 KST, Render range-first tracking support and matched range shells, 부모 `9a3f34b`) 기록과 일치, 5파일 +69/−49. 원격 tip은 여전히 `5445cfb` → 로컬 22커밋 **로컬만**. viz `origin/main`은 여전히 `0fd4030`. 12/2 문서화 HEAD `7cabfb4`의 자손(그 이후 로컬 10커밋, 중간 커밋 본문은 이번 미상술). 워크트리 dirty는 미터치. 커밋 내용(코드)은 [미확인](UWB).
 - **다음**: PF18(center → save → show/Page126 검증 → SWD 리셋 생존 확인 → 5자세 → 출하 복구, Page126 `d0ff1b29…` 일치). 연구 브랜치 reset 때 물리 보정 유지 수정은 PF18 이후 판정 후보(작업 기록). 모듈화 타사 배포 전 주기 재검토. 25Hz 재개는 결정권자 지시 시에만. 로컬 `main`(`a5400ef`) push 여부는 저장소 소유·본부장 결정.
 - **막힌 것**: 루트·02 `NEXT_STEPS.md`·`docs/task.md` 정합 갱신은 UWB 소유(MD 미수정). 책상 보드 2대로는 3앵커 실기·CAN 5Hz 수신 확인 불가(1525).
 
 ## MD 자동 문서화 — XZ PDoA + Dual-TWR 연구 문서 5종 (2026-12-02 17:57 KST · `WORK-20261202-1750-UWB-XZ-PDOA-DOCS`)
 - [UWB] 원본 5종은 TRACK A `docs/research/`에 untracked(HEAD `20e99df`). 볼트에는 요약만 신규 추가: [[2026-12-02_UWB_XZ_PDOA_Dual_TWR_연구문서]]. 확정 구조는 좌우 분리, A1=X·A2=Z, Y=Dual-TWR(본부장 결정, Ibo 전달). 기존 NO-GO는 해제되지 않음. 보정값 +118519/+174204 gen=1 vs 17.379° gen25 vs −558 mdeg gen25는 충돌(확정 단정 안 함). 합성 계산은 RF 실측 아님. 출하·25 Hz 보류·연구 미채택·재캡처 표기 유지.
+
+## MD 자동 문서화 — Ibo 관찰 (2026-12-03 17:53 KST · `WORK-20261203-1755-IBO-UWB`)
+- [Ibo] 연구 브랜치 관측(완료 판정 없음). TRACK A `codex/multi-anchor-integration` HEAD `787e2c1`(12:15:09, 부모 `7dbef12`, 8파일 +314/−86, 원격 tip `73723b9` 대비 로컬 17커밋). viz 같은 브랜치 HEAD `5ed7a18`(12:15:09, 부모 `9a3f34b`, 5파일 +69/−49, 원격 tip `5445cfb` 대비 로컬 22커밋). 둘 다 로컬만. 출하 `9e7e91d`·viz `0fd4030`·25 Hz 보류·12/2 XZ PDoA 표기(NO-GO 미해제, 보정값 충돌·TBD, 합성≠RF 실측)·연구 미채택·재캡처 표기 유지. 워크트리 dirty 미터치.
 
 ## 9. 노트 목록
 

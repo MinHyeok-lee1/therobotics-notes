@@ -149,6 +149,9 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 ## MD 자동 문서화 — Ibo 관찰 (2026-12-02 17:55 KST · `WORK-20261202-1800-IBO-UWB-VIS`)
 - [Ibo] 연구 브랜치 관측(완료 판정 없음). viz `codex/multi-anchor-integration` HEAD `7cabfb4`(17:38:49, 부모 `1ea0000`, 3파일 +153, 원격 tip `5445cfb` 대비 로컬 12커밋). 출하 viz `0fd4030`·25 Hz 보류 미해제. 상세는 [[UWB제품기준선_허브]]. IF-4 항목(USB-CDC 우선(기획))은 이번 미수정.
 
+## MD 자동 문서화 — Ibo 관찰 (2026-12-03 17:53 KST · `WORK-20261203-1755-IBO-UWB`)
+- [Ibo] 연구 브랜치 관측(완료 판정 없음). TRACK A `codex/multi-anchor-integration` HEAD `787e2c1`(원격 tip `73723b9` 대비 로컬 17커밋). viz 같은 브랜치 HEAD `5ed7a18`(원격 tip `5445cfb` 대비 로컬 22커밋). 출하 `9e7e91d`·viz `0fd4030`·25 Hz 보류 미해제. 상세는 [[UWB제품기준선_허브]]. IF-4 항목(USB-CDC 우선(기획))은 이번 미수정.
+
 ## 9. 노트 목록
 
 > Dataview(제8절)에 안 잡히는 노트·비교표까지 포함한 전체 목록입니다. (2026-10-30 정리)
