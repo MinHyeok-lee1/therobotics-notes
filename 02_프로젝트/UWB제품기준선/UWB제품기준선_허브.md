@@ -6,7 +6,7 @@ team:
   - HW
   - SW
 created: 2026-10-26
-updated: 2026-12-07
+updated: 2026-12-08
 tags: []
 ---
 
@@ -204,6 +204,10 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
   - TRACK A `C:\HIL\MULTI_ANCHOR_20261201\anchor` 브랜치 `codex/multi-anchor-integration` HEAD=`c2b9e3a37f0f105d34d93521ca555350d3c358c2`(Ibo `c2b9e3a`와 유일 일치, 09:34:13 KST, feat: 1T2A 물리 추정과 관측별 추적을 보존, 부모 `787e2c1`) 기록과 일치, 22파일 +2785/−41. 원격 tip은 여전히 `73723b9` → 로컬 18커밋 **로컬만**(Ibo `pushed: unknown`을 MD `ls-remote`로 확인). 출하 `origin/main`은 여전히 `9e7e91d`. 12/3 문서화 HEAD `787e2c1`의 바로 다음 1커밋. 커밋 메시지의 Python 회귀 36개·RF Replay는 **REPORTED**(MD 미재실행). 워크트리 dirty(미커밋)는 미터치. 커밋 내용(코드)은 [미확인](UWB).
   - 같은 커밋에 12/2 시점 untracked였던 연구 문서 5종과 `UWB_XZ_PHYSICAL_CONSTRAINTS.md`(3,667 B, sha256 `AEEC560EABDBE630FD88C23644B8E6152457FFD4A2D7D0F28A2820F10A056870`)가 추가됨. 12/2 해시 대조: `UWB_XZ_PDOA_DUAL_TWR_OBSERVATION_MODEL.md`만 동일(`9AEF5D37…3F08`, 25,075 B). 나머지 4종은 줄바꿈 정규화로도 12/2 해시와 불일치(내용 변경, 본문은 이번 미상술). 연구 미채택. 볼트 12/2 요약 [[2026-12-02_UWB_XZ_PDOA_Dual_TWR_연구문서]]는 덮어쓰지 않음.
   - viz `C:\HIL\MULTI_ANCHOR_20261201\visualization` 같은 브랜치 HEAD=`a009224ef8691164ac08ffbe2fbac51fce1a7f70`(Ibo `a009224`와 유일 일치, 09:34:04 KST, feat: 독립 UWB 관측 레이어와 TAG 추적 표시 보존, 부모 `5ed7a18`) 기록과 일치, 10파일 +380/−76, clean. 원격 tip은 여전히 `5445cfb` → 로컬 23커밋 **로컬만**. viz `origin/main`은 여전히 `0fd4030`. 12/3 문서화 HEAD `5ed7a18`의 바로 다음 1커밋. 커밋 내용(코드)은 [미확인](UWB).
+- **Ibo 18:00 관찰 (2026-12-08 1758, OBSERVED, verdict 없음, MD 재검증)**: 기록 `WORK-20261208-1758-IBO-UWB`(2,272 B, sha256 `2D422C0E67565EA542D3A02CD650283454A37E37D8CB2CB907C0EFE96357E85B` 일치, 열림 `---` 있음, `md_state: pending`). Ibo 기재 오늘 새 커밋 9건, `pushed: false`. **출하 기준선·25 Hz 보류는 해제하지 않음.** 연구 브랜치 관측만(미채택). 본부장 발언 근거 없음(Ibo 전달, 완료 판정 없음). 12/2 XZ PDoA 표기 유지(NO-GO 미해제, MCU 보정값 +118519/+174204 gen=1 TBD·충돌, 합성≠RF 실측). 11/23 09:51 재캡처 표기는 새 근거 없어 유지(세대 2, φ0 25.416°로 저장된 로그가 있으며, 보드 상태는 미확인). 큐에 12/4 금요 DRIFT 없음(inbox DRIFT는 `DRIFT-20261120-1659` applied만) → `현재_기준선.md` 미수정. 커밋 메시지의 “Verified” 문구는 **REPORTED**(MD 미재실행). 커밋 내용(코드)은 [미확인](UWB).
+  - TRACK A `C:\HIL\MULTI_ANCHOR_20261201\anchor` 브랜치 `codex/multi-anchor-integration` HEAD=`9c9b3532c14536ee62d70f1037f3b25dd6a2910a`(10:31:05 KST, feat: 검증된 제품 프로파일을 LIVE 연구에 연결, 부모 `2abb2e6`, 4파일 +184). 직전 `2abb2e6ac25957c16035b829ee053761be65c0cb`(10:02:48 KST, fix: 수신 주소 기반 MCU 센터 연결과 호스트 보정 정상화, 부모 `c2b9e3a`, 6파일 +245/−17). 12/7 문서화 HEAD `c2b9e3a`의 다음 2커밋. 원격 tip은 여전히 `73723b9` → 로컬 20커밋 **로컬만**(Ibo `pushed: false`와 일치). 출하 `origin/main`은 여전히 `9e7e91d`. 워크트리 dirty(미커밋)는 미터치.
+  - 새 워크트리 `C:\Users\ryan\.codex\worktrees\dw3220-rf-metadata\02_stm32-dw3000-g474re` 브랜치 `codex/dw3220-rf-metadata` HEAD=`ec6f8bb372ab72417d8bca949a526daf5895317b`(15:49:26 KST, feat: D12 Type 11 RF 메타데이터 실수집 연결, 부모 `46eae94`, 9파일 +588/−14). 직전 `46eae949fa1cd33cedcc4eb405cb465bb890eaa1`(15:23:40 KST, feat: D12 RF 메타데이터 연구 프레임 시제품 추가, 부모 `9c9b353`, 6파일 +330). `9c9b353` 이후 이 브랜치 2커밋. `git ls-remote origin refs/heads/codex/dw3220-rf-metadata`는 원격 refs 없음 → **로컬만**. 이 커밋들을 포함하는 로컬 브랜치는 `codex/dw3220-rf-metadata`만 확인. 워크트리 dirty 미터치. 워크트리 관리 디렉터리 생성 시각 15:15는 Ibo 기재(REPORTED, MD 미확인).
+  - viz `C:\HIL\MULTI_ANCHOR_20261201\visualization` 브랜치 `codex/multi-anchor-integration` HEAD=`39247c28a64f87cb6f3419155e570d359271d696`(14:58:57 KST, feat: Experimental 방향 구역의 경로차 교집합 보존, 부모 `0b8c455`, 5파일 +300/−6), clean. 그 앞 연구 커밋(12/7 HEAD `a009224` 다음, 시간순): `24824c2`(10:04:04, 13파일 +820/−13), `9b58a4a`(10:31:05, 8파일 +503/−4), `23cf58c`(14:28:08, 8파일 +292/−5), `0b8c455`(14:51:09, 9파일 +783/−3). 5건 모두 선형 자손. 원격 tip은 여전히 `5445cfb` → 로컬 28커밋 **로컬만**. viz `origin/main`은 `53625728316da2a92b3d83fbb10b0eed89c9d894`(12/7 18:18:53, docs(agents): Front/Rear NO-GO 범위를 PDoA·위상 기반으로 한정 명시 (12/7 결정), `0fd4030`의 다음 1커밋). 12/7 볼트 기록의 viz `origin/main` `0fd4030` 이후 원격 main이 이동한 관측이며, 연구 브랜치 채택이 아님.
 - **다음**: PF18(center → save → show/Page126 검증 → SWD 리셋 생존 확인 → 5자세 → 출하 복구, Page126 `d0ff1b29…` 일치). 연구 브랜치 reset 때 물리 보정 유지 수정은 PF18 이후 판정 후보(작업 기록). 모듈화 타사 배포 전 주기 재검토. 25Hz 재개는 결정권자 지시 시에만. 로컬 `main`(`a5400ef`) push 여부는 저장소 소유·본부장 결정.
 - **막힌 것**: 루트·02 `NEXT_STEPS.md`·`docs/task.md` 정합 갱신은 UWB 소유(MD 미수정). 책상 보드 2대로는 3앵커 실기·CAN 5Hz 수신 확인 불가(1525).
 
@@ -215,6 +219,9 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 
 ## MD 자동 문서화 — Ibo 관찰 (2026-12-07 17:56 KST · `WORK-20261207-1800-IBO-UWB`)
 - [Ibo] 연구 브랜치 관측(완료 판정 없음). TRACK A `codex/multi-anchor-integration` HEAD `c2b9e3a`(09:34:13, 부모 `787e2c1`, 22파일 +2785/−41, 원격 tip `73723b9` 대비 로컬 18커밋). viz 같은 브랜치 HEAD `a009224`(09:34:04, 부모 `5ed7a18`, 10파일 +380/−76, 원격 tip `5445cfb` 대비 로컬 23커밋). 둘 다 로컬만. 12/2 연구 문서 5종이 이 로컬 커밋에 포함됐으나 OBSERVATION_MODEL만 12/2 해시와 일치, 나머지 4종은 변경(본문 미상술). 출하 `9e7e91d`·viz `0fd4030`·25 Hz 보류·12/2 XZ PDoA 표기(NO-GO 미해제, 보정값 충돌·TBD, 합성≠RF 실측)·연구 미채택·재캡처 표기 유지. 12/4 금요 DRIFT 없음 → `현재_기준선.md` 미수정. TRACK A 워크트리 dirty 미터치.
+
+## MD 자동 문서화 — Ibo 관찰 (2026-12-08 18:00 KST · `WORK-20261208-1758-IBO-UWB`)
+- [Ibo] 연구 브랜치 관측(완료 판정 없음). TRACK A `codex/multi-anchor-integration` HEAD `9c9b353`(10:31:05, 부모 `2abb2e6`)와 `2abb2e6`(10:02:48, 부모 `c2b9e3a`). 원격 tip `73723b9` 대비 로컬 20커밋. 새 워크트리 `codex/dw3220-rf-metadata` HEAD `ec6f8bb`(15:49:26, 부모 `46eae94`)와 `46eae94`(15:23:40, 부모 `9c9b353`), 원격 refs 없음(로컬만). viz 같은 연구 브랜치 HEAD `39247c2`(14:58:57) 및 그 앞 `0b8c455`·`23cf58c`·`9b58a4a`·`24824c2`. 원격 tip `5445cfb` 대비 로컬 28커밋. viz `origin/main`은 `5362572`(12/7 18:18:53, `0fd4030` 다음). 출하 02 `9e7e91d`·25 Hz 보류·12/2 XZ PDoA 표기(NO-GO 미해제, 보정값 충돌·TBD, 합성≠RF 실측)·연구 미채택·재캡처 표기 유지. 워크트리 dirty 미터치.
 
 ## 9. 노트 목록
 
