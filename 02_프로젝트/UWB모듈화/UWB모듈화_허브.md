@@ -164,6 +164,9 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 ## MD 자동 문서화 — UWB RF2 Z-PDoA 연구 관측기·Codex 인계 (2026-12-09 18:47 KST · `WORK-20261209-1809-UWB-rf2-zpdoa` 외 1건)
 - [UWB] 고정 RF2 POLL/FINAL 연구 관측기 오프라인 비교 1회(`WORK-20261209-1809-UWB-rf2-zpdoa`)와 C 원형 결합 관측기 Codex 인계 문서(`WORK-20261209-1822-UWB-rf2-zpdoa-handoff`). 두 기록 모두 YAML에 `md_state` 없음(18:00 연쇄 이후 적재). 기록 status는 완료로 적혀 있으나 verdict 없음 → MD는 완료로 올리지 않음. 산출물 zip 2건·입력 사본 해시 일치(확인). 기록 표기 「사용자 승인, PASS_WITH_LIMITATIONS」: C 원형 결합 + FINAL 무효 시 POLL 유지 채택, B·D 비채택. 수치는 `REPORT.md` 기재(REPORTED). 출하 02 `9e7e91d`·25 Hz 보류 미해제. 상세는 [[UWB제품기준선_허브]]. IF-4 항목(USB-CDC 우선(기획))은 이번 미수정.
 
+## MD 자동 문서화 — Ibo 관찰 (2026-12-10 17:53 KST · `WORK-20261210-1800-IBO-UWB`)
+- [Ibo] 연구 브랜치 관측(완료 판정 없음). TRACK A `codex/multi-anchor-integration` HEAD `f0e92e5`, 원격 tip도 `f0e92e5`. viz 같은 브랜치 HEAD `57f1700`, 원격 tip도 `57f1700`. Ibo `pushed: unknown`을 MD `ls-remote`로 원격 반영 확인. 출하 02 `9e7e91d`·viz `origin/main` `5362572`·25 Hz 보류 미해제. 상세는 [[UWB제품기준선_허브]]. IF-4 항목(USB-CDC 우선(기획))은 이번 미수정.
+
 ## 9. 노트 목록
 
 > Dataview(제8절)에 안 잡히는 노트·비교표까지 포함한 전체 목록입니다. (2026-10-30 정리)
