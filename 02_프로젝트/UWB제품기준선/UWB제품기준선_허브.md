@@ -245,6 +245,24 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 ## MD 자동 문서화 — Ibo 관찰 (2026-12-10 17:53 KST · `WORK-20261210-1800-IBO-UWB`)
 - [Ibo] 연구 브랜치 관측(완료 판정 없음). TRACK A `codex/multi-anchor-integration` HEAD `f0e92e5`(10:57:54, 부모 `9c9b353`, 5파일 +233/−3, clean). 원격 tip도 `f0e92e5`(Ibo `pushed: unknown`, MD `ls-remote`로 원격 반영 확인). viz 같은 브랜치 HEAD `57f1700`(17:45:23, 부모 `3e9cfa7`, 6파일 +346/−38). 원격 tip도 `57f1700`. 12/9 HEAD `9044897` 이후 viz 13커밋. 출하 02 `9e7e91d`·viz `origin/main` `5362572`·25 Hz 보류·12/2 XZ PDoA 표기(NO-GO 미해제, 보정값 충돌·TBD, 합성≠RF 실측)·연구 미채택·재캡처 표기 유지. 목요일·미처리 DRIFT 없음. viz dirty 미터치.
 
+## MD 자동 문서화 — UWB A2 RF2 적용·재확인, A1 고정 포트·CPERR (2026-12-10 17:56 KST · `WORK-20261210-0928` 외 3건)
+- [UWB] 기록 4건 모두 YAML에 `md_state` 없음. 기록 status가 「완료」여도 verdict 필드 없음 → MD는 완료로 기록하지 않음. 연구 결과 채택 아님. 본부장 발언 근거 없음.
+- [UWB] `WORK-20261210-0928-UWB-a2-rf2-apply` (2,269 B, sha256 `F81C36D1238A0ADFA471A11C0DFD254ADDE2C80E5EF99DA17C043D2C08EAB080`, LF). 기록 status 「완료 (RF2 유지, 복구 미실행)」. 사용자 지시 표기 [t103u], 본부장 발언 근거 없음.
+  - 증거 폴더 `C:\Users\ryan\deliverables\a2-rf2-apply-20261210\` 존재. A2 `after.bin`·`recheck\flash-now.bin` 각 524,288 B, 전체 sha256 `88402A5B2F1DBEC5256F66C8637C3377BF94E46A3CC5581CE1F7D19502C3B7A8` 일치(VERIFIED). 앞 99,640 B sha256 `FBBA29C6FCED228DA5D18E7E73F1D715473A34A131CEF73138D1F1662DE81265` = 기록의 RF2 이미지 `fbba29c6…de81265`(VERIFIED). 적용 전 `pre\flash-before.bin` 전체 `07E88C7E…AE2A6`. 보호 영역 끝 4 KB(`0x0807F000`) sha256 `BB935D25…198F`가 적용 전·후·재확인 동일(VERIFIED). `uid.bin` 12 B = `1b003c000950313843383920`(파일, VERIFIED, 오늘 실측 아님).
+  - 수치(기록·README 기재, REPORTED, MD 미재계산): 수신율 A2 24.80–24.96 Hz, A1 24.96–25.00 Hz. 거리 유효율 A2 99.8%(996/998), A1 89.4%(894/1000). POLL·FINAL 유효 100%. C/A 원형σ 비 0.649–0.743. +118.519° 미적용. STS 256은 [미확인].
+- [UWB] `WORK-20261210-0941-UWB-a2-rf2-recheck` (1,228 B, sha256 `EE8FFEB83A8352006C41E42B69551A0B366B9CD355731EE2F5B88E7A57B40575`, LF). 기록 status 「완료 (조치 없음, RF2 유지)」. [t104u].
+  - `recheck\flash-now.bin` 전체 해시가 09:22 after와 동일(VERIFIED). `frame-counts.json`(VERIFIED 파일 내용): COM5 Type 13 1125, Type 11 키 없음(0), `type13_port` 2 = 1125. COM6 Type 11 80. 기록의 「COM5 type11=1184는 적용 전 누적」은 REPORTED.
+  - LIVE 수치(기록, REPORTED): A2 24.96–25.00 Hz·거리 500/500, A1 25.00–25.06 Hz·거리 451/501(90.0%). 재적용·리셋·복구 없음(기록).
+- [UWB] `WORK-20261210-1535-UWB-a1-fixed-port-validation` (1,116 B, sha256 `4510DB6F25C9882574C5A7B2D4A82D35665E227515B425544A80BABA02CB54C2`, LF). 기록에 status·verdict 없음.
+  - 증거 `C:\Users\ryan\deliverables\a1-fixed-port-validation-20261210\` 존재. 백업 `flash-before.bin`·`preflight-flash.bin` 전체 sha256 `446D5CBB19FD3327F4491805EB072855A1AB67028A603B8916762FEE205294FE` = 기록 `446d5cbb…`(VERIFIED). 적용 후 `flash-after.bin` 전체 `55FD1D91F86C551196C21EE44B6A75C18FFAEBDA84CBA916D58E1EBF28174242`(VERIFIED). 프로그램 구간(섹터 0–52, 앞 108,544 B) 밖은 적용 전·후 동일(VERIFIED). 끝 4 KB 보호 영역 `A6E5BBCA…B5BF` 동일(VERIFIED).
+  - 프로그램 SHA `67d8be3b418c79e12cbc79c2710405b17bad22d26dfaaaed1122f15e2c60c36c`는 `apply.log`(UTF-16)와 `results.json`에 기재. 그 해시의 이미지 파일은 증거 폴더에서 찾지 못함 → 이미지 파일 [미확인], 로그 문구는 REPORTED.
+  - git `codex/a1-final-diagnostic-gate` 워크트리 HEAD `84503eaf5e0a03e2b45000029df0d180a3efdb91`(13:35:19 KST, feat: A1 FINAL STS 해석 수정 및 고정 포트 전환 추가). 원격 tip `ls-remote`도 `84503ea`. 연구 브랜치, 채택 아님.
+  - 수치(기록, REPORTED): A1 정상 거리 유효율 B1 RF1 43.0%, A RF2 18.4%, B2 RF1 47.2%. FINAL STS 통과 0/250 → 500/500. 관측률 25 Hz 유지(기록). 모드별 RESP 여유 미측정.
+- [UWB] `WORK-20261210-1640-UWB-a1-cperr-resp-ring` (1,031 B, sha256 `A8532012BC0307EDD536CAB387DCD03CA7B5FD889A7499B989E9E3EEE9318A83`, LF). 제목은 펌웨어 항목 범위 변경으로 중단. [t110u].
+  - 증거 `C:\Users\ryan\deliverables\a1-cperr-resp-ring-20261210\` 존재. `cperr_frames.jsonl` 2,500행, `cperr_results.json`의 `sanity_research_equals_offline` n=13 equal=13(VERIFIED 파일 내용).
+  - 판정 계약·거리·PDoA 해석(기록, REPORTED): mask 2/4/6 = POLL/FINAL/양쪽 CPERR. 정상 거리와 POLL 위상은 CPERR을 쓰지 않음. FINAL 위상 후보는 FINAL CPERR이 있으면 차단. 진단 거리 중앙값 이동 30 mm 이내, σMAD 17–50 mm. 정확도 미검증. RESP 링 펌웨어·빌드·커밋은 중단, 소스 수정 없음(기록).
+- [MD] 출하 기준선·25 Hz 보류·12/2 XZ PDoA 표기(NO-GO 미해제, MCU 보정값 +118519/+174204 gen=1 TBD·충돌, 합성≠RF 실측)·연구 미채택·재캡처 표기 유지. 목요일·미처리 DRIFT 없음 → `현재_기준선.md` 미수정. `.bak-oneline` 미터치.
+
 ## 9. 노트 목록
 
 > Dataview(제8절)에 안 잡히는 노트·비교표까지 포함한 전체 목록입니다. (2026-11-03 정리)
