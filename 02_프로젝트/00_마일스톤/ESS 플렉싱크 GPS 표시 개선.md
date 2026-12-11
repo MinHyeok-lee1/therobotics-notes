@@ -2,7 +2,7 @@
 type: milestone
 title: "ESS 플렉싱크 GPS 표시 개선"
 project: "ESS운반차"
-status: In Progress
+status: Backlog
 priority: "Medium"
 start_date: 2026-10-19
 end_date: 2026-11-20
@@ -25,6 +25,10 @@ gantt
     진행            :a1, 2026-10-19, 2026-11-20
     마무리          :milestone, m1, 2026-11-20, 0d
 ```
+
+## 현재 상황
+
+- 2026-12-11: 중단 처리(12/11 본부장 결정, Ibo 전달). 11/17 GPS 마감 리스크 제외 이후 추가 진행 없음
 
 ## 목표와 완료 기준
 

@@ -5,7 +5,7 @@ project: "봇박스M조달"
 status: Backlog
 priority: "High"
 start_date: 2026-10-26
-end_date: 2026-12-31
+end_date: 2027-01-31
 progress: 0
 notion_page_id: "4056575314bb811198d3e5f1fd1f2887"
 created: 2026-10-26
@@ -22,13 +22,14 @@ gantt
     dateFormat YYYY-MM-DD
     axisFormat %m/%d
     section 진행 단계
-    진행            :a1, 2026-10-26, 2026-12-31
-    마무리          :milestone, m1, 2026-12-31, 0d
+    진행            :a1, 2026-10-26, 2027-01-31
+    마무리          :milestone, m1, 2027-01-31, 0d
 ```
 
 ## 현재 상황
 
 - 2026-10-30: **기획 단계**. 서류만 진행. 제품 기획·PoC 후, 서류 사양에 맞춰 필요할 때 작업.
+- 2026-12-11: 2027-01로 연기 — 일자 미정(2027-01 중). end_date 2027-01-31은 임시 입력 (12/11 본부장 결정, Ibo 전달).
 
 ## 목표와 완료 기준
 
