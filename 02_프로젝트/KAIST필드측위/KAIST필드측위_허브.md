@@ -7,7 +7,7 @@ team:
   - HW
   - SW
 created: 2026-10-26
-updated: 2026-12-01
+updated: 2026-12-11
 tags: []
 ---
 
@@ -174,6 +174,12 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
 - [KAIST] Ibo 18:00 관찰 기록(OBSERVED, verdict 없음). `C:\Users\ryan\projects\KAIST\STATUS.md`는 읽기 전용만 확인(mtime 2026-11-20 15:48:01 KST, sha256 `B4E00C2C…7F78CF3`)했고 **미수정**.
 - 산출물 2건 sha256·크기 일치(VERIFIED, mtime 2026-12-01 17:33 KST): `OrinNano/kit_v211_install.sh` `304836DECA96B3114464492804BB98DBE8367CB07A97F63D24B78846E0A9DB12` 54,171 B; `OrinNano/OrinNano_setup_guide_ko.md` `06060059D941F0B38CD697C507E4D30DFD56C1C94B696B3AECB8BDFEF0D53E00` 86,935 B. 가이드 제목은 「KAIST 현장 녹화 키트 — Jetson Orin Nano 재현 셋업 가이드」(작성 2026-12-01, 키트 v2.11 설치 스크립트와 짝).
 - 11/30 1차 수집 관련: 이 기록에는 수집 결과·일정 갱신이 없음. 허브 3절의 11/30 10:00 일정은 11/20 캘린더 확인분 그대로(이번 미재조회). 가이드 본문의 「11/30 필드 배포본」「11/30 필드, KAIST 반납」「11/30 운용 상태」등은 문서 기재(REPORTED/[미확인], MD가 현장·STATUS로 재검증하지 않음). 가이드가 인용한 `7744f6c`·`0722360` 원격 반영·젯슨 실설치·박스 시험 수치도 이번 미검증(REPORTED). 설치·실행 완료로 보지 않음.
+
+## MD 자동 문서화 — Ibo 관찰 (2026-12-11 17:57 KST · `WORK-20261211-1755-IBO-KAIST`)
+- [Ibo/KAIST] `WORK-20261211-1755-IBO-KAIST`(1,506 B, sha256 `0981E99C…3E8A`, OBSERVED, verdict NONE). KAIST `STATUS.md` 최종 수정 13:47 KST, 13:22 기록의 sha256_after와 다름 → 이후 재수정.
+- [KAIST] MD 읽기 전용 sha256: 현재 `STATUS.md` `DB793F04…078B`(98,631 B, mtime 13:47:14) = Ibo 기재값. 13:22 기록 `WORK-20261211-1322-KAIST-KAIST`의 sha256_after `07EC37D4…C920` = 백업 `STATUS.md.bak-20261211b`(mtime 13:22:29). `STATUS.md.bak-20261211c` `F685DAB1…7C77`(mtime 13:28:10). 세 값 모두 기록과 일치 — VERIFIED. **STATUS.md 미수정.**
+- [KAIST] 13:22본(bak-b) → 현재 diff: 676→680줄, 삭제 없음. 13:28 수정(+3줄): 「우선순위 (본부장 지시 12/11)」 블록 추가(1) KAIST 최우선 UWB Multi-Anchor 측위, 개발 현황 [미확인]; 2) C25/C27 현장 젯슨 설치·v3 설계 승인·구현은 (1) 이후), v3 설계·C27·C25 줄 끝에 「→ 12/11: UWB Multi-Anchor 측위 완료 후 진행」. 13:47 수정(+1줄): 1) 아래 「최우선 선행 조건 「12/11 본부장 지시」: UWB 앵커를 맵처럼 배치해서 로봇 위치를 실시간으로 표시하는 기능(Multi-Anchor 측위) 개발이 최우선 선행 조건이다.」 추가, 0x241 허브 repo 확인 보류 TODO 끝에 「→ 선행 조건: UWB Multi-Anchor 측위 (12/11 본부장 지시)」. 본부장 지시 내용은 STATUS·작업 기록 기재(REPORTED).
+- [KAIST] `projects/KAIST/WORK-20261211-1322-KAIST-KAIST.md` sha256 `51736548…AF1D` 일치(VERIFIED), md_state pending. md_inbox에는 없음 → 이번 처리 대상 아님, 파일 미수정.
 
 ## 다음
 - **남은 일 (1048)**: (a) 사용자가 C10 블록 PC-5/S-11/N-11 실행(1단계, 녹화 없음), (b) ROS 브리지 계획은 펌웨어 선행(0x410·0x411·SHADOW→0x412, UART4 NAV, 번호 체계).

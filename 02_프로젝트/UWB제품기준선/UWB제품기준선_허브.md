@@ -6,7 +6,7 @@ team:
   - HW
   - SW
 created: 2026-10-26
-updated: 2026-12-10
+updated: 2026-12-11
 tags: []
 ---
 
@@ -262,6 +262,14 @@ TABLE doc_kind AS "종류", version AS "버전", doc_date AS "날짜" FROM "02_�
   - 증거 `C:\Users\ryan\deliverables\a1-cperr-resp-ring-20261210\` 존재. `cperr_frames.jsonl` 2,500행, `cperr_results.json`의 `sanity_research_equals_offline` n=13 equal=13(VERIFIED 파일 내용).
   - 판정 계약·거리·PDoA 해석(기록, REPORTED): mask 2/4/6 = POLL/FINAL/양쪽 CPERR. 정상 거리와 POLL 위상은 CPERR을 쓰지 않음. FINAL 위상 후보는 FINAL CPERR이 있으면 차단. 진단 거리 중앙값 이동 30 mm 이내, σMAD 17–50 mm. 정확도 미검증. RESP 링 펌웨어·빌드·커밋은 중단, 소스 수정 없음(기록).
 - [MD] 출하 기준선·25 Hz 보류·12/2 XZ PDoA 표기(NO-GO 미해제, MCU 보정값 +118519/+174204 gen=1 TBD·충돌, 합성≠RF 실측)·연구 미채택·재캡처 표기 유지. 목요일·미처리 DRIFT 없음 → `현재_기준선.md` 미수정. `.bak-oneline` 미터치.
+
+## MD 자동 문서화 — Ibo 관찰 (2026-12-11 17:57 KST · `WORK-20261211-1755-IBO-UWB`)
+- [Ibo/UWB] `WORK-20261211-1755-IBO-UWB`(3,627 B, sha256 `EFE2F78C…6B75`, OBSERVED, verdict NONE). uwb-visualization `codex/multi-anchor-integration` 12/11 커밋 16건(08:58~17:27).
+- [UWB] 16건 모두 로컬 존재, 부모 사슬 연속(`1bbef5a`←…←`130270a`), 모두 `origin/codex/multi-anchor-integration`에 포함 — VERIFIED. HEAD `130270a`(17:27:32), `ls-remote` 원격 tip도 `130270a` → 원격 반영(Ibo pushed: true와 일치). 커밋 메시지: fix 8건(공간 보정·미리보기·게이트웨이 등), research 8건(Round 6 융합·CH9 관측 융합·G3 방향 선택·TWR 편향 비교 등). 내용은 메시지 기준, MD 코드 검토 없음.
+- [UWB] 12/10 기록 HEAD `57f1700`과 `1bbef5a` 사이에 12/10 저녁 커밋 2건 `9f49cdf`(17:56:45)·`5974163`(18:11:25)이 있고, 볼트 허브·데일리에는 기재 없음(이번 기록 범위 밖, 관찰만).
+- [UWB] TRACK A anchor `codex/multi-anchor-integration` 원격 tip `f0e92e5` 그대로, 12/10 18:00 이후 커밋 없음. 출하 `main` `9e7e91d` 그대로(`ls-remote`) — VERIFIED.
+- [UWB] 미커밋: 기록은 visualization untracked 2·uwb-visualization 17·e1 16(수정 0). MD 현재 집계(`status --porcelain`): visualization untracked 2(수정 0), uwb-visualization untracked 6·수정 12, e1 untracked 8·수정 9 → uwb-visualization·e1은 기록과 다름(집계 방식 차이인지 [미확인]). 워크트리 미터치. 12/11 신규 worktree 없음(HIL 폴더 기준) — 기록과 모순 없음.
+- [MD] 연구 트랙 관찰만, 채택 아님. 완료·채택 판정 없음. 25 Hz 보류·12/2 XZ PDoA 표기(NO-GO 미해제, 보정값 +118519/+174204 gen=1 TBD·충돌, 합성≠RF 실측)·재캡처 표기 유지. 금요일이나 미처리 DRIFT 없음 → `현재_기준선.md` 미수정. 모듈화 허브 IF-4 줄·마일스톤 미수정.
 
 ## 9. 노트 목록
 
