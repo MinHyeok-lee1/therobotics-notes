@@ -2,13 +2,14 @@
 type: milestone
 title: "KAIST 데이터 수집 기체 전달"
 project: "KAIST필드측위"
-status: In Progress
+status: Done
 priority: "High"
 start_date: 2026-09-01
 end_date: 2026-11-30
-progress: 60
+progress: 100
 notion_page_id: "4056575314bb81d58c44c415faec72b4"
 created: 2026-10-26
+updated: 2026-12-11
 tags: [milestone, 일정확인]
 ---
 
@@ -25,6 +26,10 @@ gantt
     진행            :a1, 2026-09-01, 2026-11-30
     마무리          :milestone, m1, 2026-11-30, 0d
 ```
+
+## 현재 상황
+
+- 2026-12-11: Done 처리 — 근거: 11/30 1차 필드 테스트 완료, 이후 젯슨 SSD를 KAIST에 전달, 김지윤 연구원 분석 결과 회신 대기 (12/11 본부장 확인, Ibo 전달; KAIST STATUS.md 12/11 기재와 일치). 10/30 동기화 메모의 우선 경로(공동 테스트)에 해당하는 1차 필드 테스트가 완료되어 완료 처리. 기체 자체의 KAIST 인도 여부는 기록 없음 [미확인].
 
 ## 목표와 완료 기준
 

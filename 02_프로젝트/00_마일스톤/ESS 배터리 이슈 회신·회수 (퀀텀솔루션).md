@@ -2,14 +2,14 @@
 type: milestone
 title: "ESS 배터리 이슈 회신·회수 (퀀텀솔루션)"
 project: "ESS운반차"
-status: In Progress
+status: Backlog
 priority: "High"
 start_date: 2026-10-19
 end_date: 2026-11-23
 progress: 30
 notion_page_id: "4056575314bb81489f68d8a3f5421f0e"
 created: 2026-10-26
-updated: 2026-11-03
+updated: 2026-12-11
 tags: [milestone, 일정확인]
 ---
 
@@ -26,6 +26,10 @@ gantt
     진행            :a1, 2026-10-19, 2026-11-23
     마무리          :milestone, m1, 2026-11-23, 0d
 ```
+
+## 현재 상황
+
+- 2026-12-11: 중단 — 근거: ESS 퀀텀 배터리는 TP 사업 지침에 따라 더 진행하지 않음 (12/11 본부장 확인, Ibo 전달). 상태값 체계(Backlog/In Progress/Audit (Claude)/Done)에 중단 값이 없어 보류 항목(대형 적재함 등)과 같이 Backlog로 표기. 완료 아님, progress 30은 변경하지 않음.
 
 ## 목표와 완료 기준
 
