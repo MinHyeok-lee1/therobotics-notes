@@ -3,8 +3,8 @@ type: note
 status: 진행
 team:
   - 공통
-created: 2026-12-11
-updated: 2026-12-11T00:02:56+09:00
+created: 2026-12-14
+updated: 2026-12-14T09:03:12+09:00
 tags:
   - 시스템/AI관제
 ---
